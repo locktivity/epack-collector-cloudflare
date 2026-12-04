@@ -69,7 +69,7 @@ The coverage reference lists what the collector reads of the Cloudflare API, and
 - A member is someone who has accepted an invitation to the account. Pending invitations are not members.
 - An admin holds Administrator or Super Administrator on the whole account. A role on chosen zones or resources does not make an admin.
 - A member signs in through SSO when their email address is on a domain with an enabled SSO connector that Cloudflare has verified. Every other member is local.
-- A local member's MFA is what Cloudflare's member list reports as two-factor authentication. Cloudflare does not say which method, and counts a code sent by email.
+- A local member's MFA is what Cloudflare's member list reports as two-factor authentication. Cloudflare does not say which method, and counts a code sent by email. It switches that on for a new user by itself, so most members read as having MFA until someone turns it off.
 - MFA is required when the account enforces two-factor authentication for every member.
 - A Cloudflare account has no root account, so the root values read as none.
 - The credentials are the active API tokens the account owns. A token never expires when it has no expiry date. It is unused when it was never used or was last used more than 90 days before the run. It has write access when one of its permission groups has a name ending in Write. It is overdue for rotation when it was issued more than 90 days before the run.

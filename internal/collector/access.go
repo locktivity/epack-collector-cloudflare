@@ -61,15 +61,18 @@ func minutes(raw string) (int, bool) {
 }
 
 // groupIndex resolves the Access groups a rule names. groups is nil when the
-// group list could not be read, and err says why.
+// group list could not be read, and err says why. answers keeps each group's
+// answer once it is worked out, so a chain of nested groups is walked once
+// and not once for every policy that names it.
 type groupIndex struct {
-	groups *cloudflare.AccessGroups
-	err    error
-	byID   map[string]cloudflare.AccessGroup
+	groups  *cloudflare.AccessGroups
+	err     error
+	byID    map[string]cloudflare.AccessGroup
+	answers map[string]verdict
 }
 
 func newGroupIndex(groups *cloudflare.AccessGroups, err error) *groupIndex {
-	index := &groupIndex{groups: groups, err: err, byID: map[string]cloudflare.AccessGroup{}}
+	index := &groupIndex{groups: groups, err: err, byID: map[string]cloudflare.AccessGroup{}, answers: map[string]verdict{}}
 	if groups != nil {
 		for _, g := range groups.Items {
 			index.byID[g.ID] = g
@@ -82,20 +85,41 @@ func newGroupIndex(groups *cloudflare.AccessGroups, err error) *groupIndex {
 // provider group, directly or through an Access group. A rule of a kind the
 // collector does not recognize could name one, so it leaves the answer
 // unsettled unless another rule already settles it.
-func (g *groupIndex) mapped(from cloudflare.Answer, include, require []cloudflare.AccessRule, seen map[string]bool) verdict {
+func (g *groupIndex) mapped(from cloudflare.Answer, include, require []cloudflare.AccessRule) verdict {
+	v, _ := g.walk(from, include, require, map[string]bool{})
+	return v
+}
+
+// ofGroup is mapped for one of the listed groups' own rules. It reads the
+// group's rules as they are listed and never takes a kept answer for the
+// group itself, since an answer is kept by ID and a list can lack its IDs.
+func (g *groupIndex) ofGroup(group cloudflare.AccessGroup) verdict {
+	v, whole := g.walk(g.groups.Answer, group.Include, group.Require, map[string]bool{group.ID: true})
+	if group.ID != "" && (whole || v.is(true)) {
+		g.answers[group.ID] = v
+	}
+	return v
+}
+
+// walk is mapped over one set of rules. seen holds the groups this walk is
+// inside or has passed through. whole is false when the walk skipped one of
+// them, which makes the answer right for where the walk started and not for
+// the group it was reached through.
+func (g *groupIndex) walk(from cloudflare.Answer, include, require []cloudflare.AccessRule, seen map[string]bool) (v verdict, whole bool) {
 	if len(include) == 0 {
 		// Cloudflare takes no policy or group without a rule to include.
-		return unsettled(from.Missing("a rule to include"))
+		return unsettled(from.Missing("a rule to include")), true
 	}
 	if require == nil {
-		return unsettled(from.Missing("require"))
+		return unsettled(from.Missing("require")), true
 	}
+	whole = true
 	var doubt error
 	for _, rule := range slices.Concat(include, require) {
 		kind := rule.Kind()
 		switch {
 		case slices.Contains(groupKinds, kind):
-			return settled(true)
+			return settled(true), true
 		case kind == "group":
 			var ref struct {
 				ID string `json:"id"`
@@ -109,13 +133,12 @@ func (g *groupIndex) mapped(from cloudflare.Answer, include, require []cloudflar
 				doubt = g.err
 			case !ok:
 				doubt = g.groups.Unread("no group with an ID that a rule names")
-			case seen[ref.ID]:
 			default:
-				seen[ref.ID] = true
-				inner := g.mapped(g.groups.Answer, group.Include, group.Require, seen)
+				inner, innerWhole := g.nested(group, seen)
 				if inner.is(true) {
-					return inner
+					return inner, true
 				}
+				whole = whole && innerWhole
 				if !inner.known() {
 					doubt = inner.cause
 				}
@@ -125,9 +148,29 @@ func (g *groupIndex) mapped(from cloudflare.Answer, include, require []cloudflar
 		}
 	}
 	if doubt != nil {
-		return unsettled(doubt)
+		return unsettled(doubt), whole
 	}
-	return settled(false)
+	return settled(false), whole
+}
+
+// nested is the answer for a group a rule names. A group the walk is already
+// inside, as in a loop of groups that name each other, adds nothing to it.
+// The answer is kept when it holds wherever the group is reached from: when
+// it is yes, or when the walk skipped nothing on the way.
+func (g *groupIndex) nested(group cloudflare.AccessGroup, seen map[string]bool) (v verdict, whole bool) {
+	if kept, ok := g.answers[group.ID]; ok {
+		return kept, true
+	}
+	if seen[group.ID] {
+		return settled(false), false
+	}
+	seen[group.ID] = true
+	v, whole = g.walk(g.groups.Answer, group.Include, group.Require, seen)
+	if whole || v.is(true) {
+		g.answers[group.ID] = v
+		return v, true
+	}
+	return v, false
 }
 
 func ruleKinds(lists ...[]cloudflare.AccessRule) []string {
@@ -394,7 +437,7 @@ func rollUpGroups(groups *cloudflare.AccessGroups, index *groupIndex, audit bool
 	mapped, unknown := 0, 0
 	var doubt error
 	for i, g := range groups.Items {
-		v := index.mapped(groups.Answer, g.Include, g.Require, map[string]bool{g.ID: true})
+		v := index.ofGroup(g)
 		rows[i] = Group{ID: g.ID, Name: g.Name, RuleKinds: ruleKinds(g.Include, g.Require, g.Exclude), NamesIdentityProviderGroup: v.value()}
 		switch {
 		case !v.known():
@@ -492,7 +535,7 @@ func rollUpApplications(apps *cloudflare.AccessApps, index *groupIndex, audit bo
 		}
 		for j, p := range policies {
 			asks := requiresMFA(apps.Answer, p)
-			names := index.mapped(apps.Answer, p.Include, p.Require, map[string]bool{})
+			names := index.mapped(apps.Answer, p.Include, p.Require)
 			policy := ApplicationPolicy{
 				ID: p.ID, Name: p.Name, Decision: p.Decision, Precedence: p.Precedence,
 				RequiresMFA: asks.value(), NamesIdentityProviderGroup: names.value(),
