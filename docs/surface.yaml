@@ -1,0 +1,545 @@
+vendor: Cloudflare
+spec:
+  source: https://github.com/cloudflare/api-schemas
+  path: openapi.json
+  revision: 33397eca8a26d5546f12f0f79dd24673e8cf2b47
+  url: https://raw.githubusercontent.com/cloudflare/api-schemas/33397eca8a26d5546f12f0f79dd24673e8cf2b47/openapi.json
+  sha256: 1d45f6a40c521674ca0a1c441fb0e4eaf3dd38431c5b89c2616115239ccec1d8
+scope:
+  methods: [get]
+
+# What the overview's Not Collected section says. Each headline folds one
+# or more not_collected items into a sentence a buyer needs; the coverage
+# reference holds every item.
+overview:
+  - title: Gateway, devices and data loss prevention
+    says: >-
+      Zero Trust Gateway policies, enrolled devices and device posture, Data
+      Loss Prevention, SaaS scanning and user risk scores. Of Zero Trust, the
+      collector reads the organization's settings, identity providers, Access
+      applications, policies and groups, seats, service tokens, requests for
+      temporary access, tunnels and infrastructure targets.
+    items:
+      - "Gateway policies"
+      - "Devices and device posture"
+      - "Data loss prevention and SaaS scanning"
+      - "Zero Trust risk scoring"
+  - title: Firewall rules deployed for the whole account
+    says: >-
+      Rulesets deployed at the account level, which can run managed rules on
+      every zone at once, and every kind of firewall rule besides managed
+      rules, custom rules, rate limiting and HTTP DDoS overrides on each zone.
+      A zone that only an account-level ruleset protects reads as having no
+      managed ruleset.
+    items:
+      - "Account-level rulesets and other firewall rules"
+  - title: Certificates
+    says: >-
+      Edge, custom and client certificates, Authenticated Origin Pulls and
+      custom hostnames. The collector reads five TLS settings on each zone:
+      the SSL mode, the minimum TLS version, HSTS, Always Use HTTPS and TLS
+      1.3.
+    items:
+      - "Certificates and origin TLS"
+  - title: API tokens that members own
+    says: >-
+      The API tokens each member owns, and whether a member has a Global API
+      Key. Cloudflare shows these only to the member. The collector reads the
+      tokens the account owns, and reports whether anyone used a Global API
+      Key in the audit-log window.
+    items:
+      - "Member-owned API tokens and personal settings"
+  - title: Public buckets and developer platform settings
+    says: >-
+      Whether an R2 bucket is public, its CORS and lifecycle rules, and each
+      Worker's settings, bindings and routes. The collector lists Workers
+      scripts, R2 buckets, KV namespaces and D1 databases, and reads each
+      bucket's lock rules.
+    items:
+      - "Storage settings and contents"
+      - "Workers and Pages configuration"
+  - title: Email security and other products
+    says: >-
+      Email Security, network services such as Magic Transit, load balancing,
+      AI Gateway and Cloudflare Registrar.
+    items:
+      - "Email"
+      - "Network services"
+      - "Load balancing, health checks and waiting rooms"
+      - "AI products"
+      - "Domain registration"
+
+# Each item covers the operations under its paths. A path ending in * is a
+# prefix, and the longest one that covers an operation gives its verdict.
+not_collected:
+  - title: "Gateway policies"
+    says: >-
+      Zero Trust Gateway: its DNS, network and HTTP policies, lists,
+      locations, proxy endpoints, certificates and logging settings.
+    paths:
+      - "/accounts/{account_id}/gateway*"
+  - title: "Devices and device posture"
+    says: >-
+      The devices enrolled with the Cloudflare One Client, their profiles and
+      settings, device posture rules and integrations, managed networks,
+      browser extension inventories, and Digital Experience Monitoring tests.
+    paths:
+      - "/accounts/{account_id}/devices*"
+      - "/accounts/{account_id}/dex*"
+      - "/accounts/{account_id}/browser-extension*"
+      - "/zones/{zone_id}/devices*"
+  - title: "Data loss prevention and SaaS scanning"
+    says: >-
+      Data Loss Prevention profiles, datasets and settings, and the
+      application integrations and findings that scan SaaS applications and
+      cloud storage for exposed data.
+    paths:
+      - "/accounts/{account_id}/dlp*"
+      - "/accounts/{account_id}/data-security*"
+      - "/accounts/{account_id}/one/*"
+      - "/accounts/{account_id}/resource-library*"
+  - title: "Zero Trust risk scoring"
+    says: >-
+      User risk scores, the behaviors that raise them, and risk score
+      integrations.
+    paths:
+      - "/accounts/{account_id}/zt_risk_scoring*"
+  - title: "More of Access"
+    says: >-
+      Parts of Access beyond what the collector reads: mTLS certificates and
+      their hostname settings, short-lived certificate authorities, custom
+      pages, tags, bookmarks, signing keys, SAML encryption certificates, MCP
+      server portals, sign-in logs, SCIM update logs, each user's active
+      sessions and last identity, and Access applications addressed by zone.
+      The collector reads the organization's settings, identity providers,
+      applications with their policies, reusable policies, groups, seats,
+      service tokens and requests for temporary access.
+    paths:
+      - "/accounts/{account_id}/access*"
+      - "/accounts/{account_id}/infrastructure/targets/*"
+      - "/zones/{zone_id}/access*"
+      - "/{account_or_zone}/{account_or_zone_id}/access*"
+  - title: "User groups, resource groups and shared resources"
+    says: >-
+      Dashboard user groups and their members, resource groups, the catalog of
+      permission groups, the users and groups provisioned to the dashboard
+      through SCIM, OAuth clients, resources shared with other accounts, and
+      resource tags. The collector reads each member's roles and policies from
+      the member list, and each account token's permission groups from the
+      token list.
+    paths:
+      - "/accounts/{account_id}/iam*"
+      - "/accounts/{account_id}/tokens/*"
+      - "/accounts/{account_id}/members/*"
+      - "/accounts/{account_id}/scim*"
+      - "/accounts/{account_id}/oauth_clients*"
+      - "/accounts/{account_id}/shares*"
+      - "/accounts/{account_id}/tags*"
+      - "/zones/{zone_id}/tags*"
+      - "/{account_or_zone}/{account_or_zone_id}/tags*"
+  - title: "Member-owned API tokens and personal settings"
+    says: >-
+      The API tokens each member owns, and each member's own profile,
+      invitations, account memberships and personal audit log, with the load
+      balancer and IP Access rule settings Cloudflare keeps for a user.
+      Cloudflare shows these only to the member, so a token the account owns
+      cannot read them. The collector reads the tokens the account owns.
+    paths:
+      - "/user*"
+      - "/memberships*"
+  - title: "Organizations and tenants"
+    says: >-
+      The organization or tenant above the account: its accounts, members and
+      audit log, and the account's own profile.
+    paths:
+      - "/organizations*"
+      - "/tenants*"
+      - "/accounts/{account_id}/organizations*"
+      - "/accounts/{account_id}/profile*"
+      - "/accounts"
+  - title: "Tunnel routes and connectors"
+    says: >-
+      Private network routes, virtual networks, subnets and hostname routes,
+      WARP Connector tunnels, each tunnel's connections and connectors, tunnel
+      hostnames, and connectivity settings. The collector lists the account's
+      Cloudflare Tunnels and reads the ingress rules of each one whose
+      configuration Cloudflare holds. It never reads a tunnel's token.
+    paths:
+      - "/accounts/{account_id}/teamnet*"
+      - "/accounts/{account_id}/zerotrust*"
+      - "/accounts/{account_id}/warp_connector*"
+      - "/accounts/{account_id}/tunnels*"
+      - "/accounts/{account_id}/cfd_tunnel/*"
+      - "/accounts/{account_id}/connectivity*"
+  - title: "Network services"
+    says: >-
+      Magic Transit and Magic WAN tunnels, routes and sites, advanced DDoS
+      protection for networks, Magic Network Monitoring, packet captures,
+      Network Interconnect, IP address management, regional services, endpoint
+      health checks and Spectrum applications.
+    paths:
+      - "/accounts/{account_id}/magic*"
+      - "/accounts/{account_id}/mnm*"
+      - "/accounts/{account_id}/pcaps*"
+      - "/accounts/{account_id}/cni*"
+      - "/accounts/{account_id}/addressing*"
+      - "/accounts/{account_id}/dls*"
+      - "/accounts/{account_id}/diagnostics*"
+      - "/accounts/{account_id}/networkquality*"
+      - "/zones/{zone_id}/addressing*"
+      - "/zones/{zone_id}/spectrum*"
+  - title: "Account-level rulesets and other firewall rules"
+    says: >-
+      Rulesets deployed for the whole account, every ruleset phase on a zone
+      other than the four the collector reads, ruleset versions, lists, IP
+      Access rules, Zone Lockdown and User Agent Blocking rules, bot
+      management settings, leaked credential checks, content scanning, fraud
+      detection, AI Security for Apps and Turnstile widgets. On each zone the
+      collector reads the entry points for managed rules, custom rules, rate
+      limiting and the HTTP DDoS ruleset. A zone that only an account-level
+      ruleset protects reads as having no managed ruleset.
+    paths:
+      - "/accounts/{account_id}/rulesets*"
+      - "/accounts/{account_id}/rules/*"
+      - "/accounts/{account_id}/firewall*"
+      - "/accounts/{account_id}/challenges*"
+      - "/zones/{zone_id}/rulesets*"
+      - "/zones/{zone_id}/firewall*"
+      - "/zones/{zone_id}/leaked-credential-checks*"
+      - "/zones/{zone_id}/content-upload-scan*"
+      - "/zones/{zone_id}/bot_management*"
+      - "/zones/{zone_id}/fraud_detection*"
+      - "/zones/{zone_id}/ai-security*"
+      - "/zones/{zone_id}/precursor*"
+      - "/{account_or_zone}/{account_or_zone_id}/rulesets*"
+      - "/{account_or_zone}/{account_or_zone_id}/firewall*"
+  - title: "Certificates and origin TLS"
+    says: >-
+      Edge certificates and certificate packs, Universal SSL and Total TLS
+      settings, custom and keyless certificates, client certificates,
+      Authenticated Origin Pulls, per-hostname TLS settings, custom hostnames,
+      certificate signing requests, Origin CA certificates, origin TLS
+      compliance modes and Certificate Transparency alerting. The collector
+      reads five settings on each zone: the SSL mode, the minimum TLS version,
+      HSTS, Always Use HTTPS and TLS 1.3.
+    paths:
+      - "/zones/{zone_id}/ssl*"
+      - "/zones/{zone_id}/custom_certificates*"
+      - "/zones/{zone_id}/keyless_certificates*"
+      - "/zones/{zone_id}/origin_tls_client_auth*"
+      - "/zones/{zone_id}/acm*"
+      - "/zones/{zone_id}/hostnames*"
+      - "/zones/{zone_id}/client_certificates*"
+      - "/zones/{zone_id}/certificate_authorities*"
+      - "/zones/{zone_id}/custom_csrs*"
+      - "/zones/{zone_id}/custom_hostnames*"
+      - "/zones/{zone_id}/dcv_delegation*"
+      - "/zones/{zone_id}/ct*"
+      - "/zones/{zone_id}/settings/origin_tls_compliance_modes*"
+      - "/zones/{zone_id}/settings/auto_origin_tls_kex*"
+      - "/zones/{zone_id}/settings/ssl_automatic_mode*"
+      - "/accounts/{account_id}/mtls_certificates*"
+      - "/accounts/{account_id}/custom_csrs*"
+      - "/{account_or_zone}/{account_or_zone_id}/custom_csrs*"
+      - "/certificates*"
+  - title: "More of API Shield"
+    says: >-
+      API Discovery results, schemas and schema validation settings, token
+      validation rules, labels and API Shield settings. The collector counts
+      the endpoints each zone has saved to Endpoint Management.
+    paths:
+      - "/zones/{zone_id}/api_gateway*"
+      - "/zones/{zone_id}/schema_validation*"
+      - "/zones/{zone_id}/token_validation*"
+  - title: "More of client-side security"
+    says: >-
+      The connections and cookies client-side security has seen, its policies,
+      and each script's details. The collector reads whether monitoring is on
+      for each zone and counts the scripts it has seen.
+    paths:
+      - "/zones/{zone_id}/page_shield*"
+  - title: "More of Security Center"
+    says: >-
+      Insight counts by class, severity and type, an insight's context and
+      history, recent scans, partner integrations and security.txt. The
+      collector lists the insights nobody has archived, for the account and
+      for each zone.
+    paths:
+      - "/accounts/{account_id}/security-center*"
+      - "/accounts/{account_id}/intel/attack-surface-report*"
+      - "/zones/{zone_id}/security-center*"
+      - "/{account_or_zone}/{account_or_zone_id}/security-center*"
+  - title: "DNS settings beyond records"
+    says: >-
+      DNS settings for the account and each zone, internal DNS views, custom
+      and secondary nameservers, zone transfers, DNS Firewall clusters, zone
+      holds and record exports. The collector reads each zone's records and
+      its DNSSEC status.
+    paths:
+      - "/accounts/{account_id}/dns_settings*"
+      - "/accounts/{account_id}/secondary_dns*"
+      - "/accounts/{account_id}/dns_firewall*"
+      - "/accounts/{account_id}/custom_ns*"
+      - "/accounts/{account_id}/dns_records*"
+      - "/zones/{zone_id}/dns_settings*"
+      - "/zones/{zone_id}/secondary_dns*"
+      - "/zones/{zone_id}/custom_ns*"
+      - "/zones/{zone_id}/dns_records/*"
+      - "/zones/{zone_id}/dnssec/*"
+      - "/zones/{zone_id}/hold*"
+      - "/{account_or_zone}/{account_or_zone_id}/dns_settings*"
+      - "/{account_or_zone}/{account_or_zone_id}/custom_ns*"
+      - "/{account_or_zone}/{account_or_zone_id}/dns_records*"
+  - title: "Load balancing, health checks and waiting rooms"
+    says: >-
+      Load balancers, pools and monitors, health checks, Smart Shield settings
+      and waiting rooms.
+    paths:
+      - "/accounts/{account_id}/load_balancers*"
+      - "/accounts/{account_id}/waiting_rooms*"
+      - "/zones/{zone_id}/load_balancers*"
+      - "/zones/{zone_id}/healthchecks*"
+      - "/zones/{zone_id}/smart_shield*"
+      - "/zones/{zone_id}/waiting_rooms*"
+      - "/{account_or_zone}/{account_or_zone_id}/load_balancers*"
+      - "/{account_or_zone}/{account_or_zone_id}/waiting_rooms*"
+  - title: "Workers and Pages configuration"
+    says: >-
+      Each Worker's settings, bindings, secret names, routes, custom domains,
+      versions and deployments, Workers for Platforms namespaces, Durable
+      Objects, Pages projects, builds, Workflows, Containers, Queues,
+      Pipelines, Hyperdrive, Vectorize, feature flags and Secrets Store. The
+      collector lists the account's Workers scripts by name.
+    paths:
+      - "/accounts/{account_id}/workers/*"
+      - "/accounts/{account_id}/pages*"
+      - "/accounts/{account_id}/builds*"
+      - "/accounts/{account_id}/workflows*"
+      - "/accounts/{account_id}/triggers*"
+      - "/accounts/{account_id}/containers*"
+      - "/accounts/{account_id}/secrets_store*"
+      - "/accounts/{account_id}/queues*"
+      - "/accounts/{account_id}/hyperdrive*"
+      - "/accounts/{account_id}/vectorize*"
+      - "/accounts/{account_id}/pipelines*"
+      - "/accounts/{account_id}/event_subscriptions*"
+      - "/accounts/{account_id}/k2*"
+      - "/accounts/{account_id}/artifacts*"
+      - "/accounts/{account_id}/flagship*"
+      - "/accounts/{account_id}/browser-rendering*"
+      - "/accounts/{account_id}/analytics_engine*"
+      - "/zones/{zone_id}/workers*"
+      - "/zones/{zone_id}/snippets*"
+      - "/subscriptions*"
+  - title: "Storage settings and contents"
+    says: >-
+      Each R2 bucket's settings beyond its lock rules: whether it is public
+      through an r2.dev address or a custom domain, its CORS policy, lifecycle
+      rules and event notifications. Also the objects in a bucket, data
+      catalogs, migration jobs, the keys in a KV namespace and a D1 database's
+      details. The collector lists buckets, KV namespaces and D1 databases,
+      and reads each bucket's lock rules.
+    paths:
+      - "/accounts/{account_id}/r2/buckets/*"
+      - "/accounts/{account_id}/event_notifications*"
+      - "/accounts/{account_id}/slurper*"
+      - "/accounts/{account_id}/storage/kv/namespaces/*"
+      - "/accounts/{account_id}/d1/database/*"
+      - "/accounts/{account_id}/r2-catalog*"
+      - "/accounts/{account_id}/basin-catalog*"
+  - title: "AI products"
+    says: >-
+      Workers AI, AI Gateway with its guardrail policies and logs, AI Search
+      and agent memory.
+    paths:
+      - "/accounts/{account_id}/ai/*"
+      - "/accounts/{account_id}/ai-gateway*"
+      - "/accounts/{account_id}/ai-search*"
+      - "/accounts/{account_id}/autorag*"
+      - "/accounts/{account_id}/agent-memory*"
+  - title: "Email"
+    says: >-
+      Email Security settings, detections and investigations, Email Routing
+      rules and addresses, Email Sending, and each zone's email authentication
+      records as Cloudflare evaluates them.
+    paths:
+      - "/accounts/{account_id}/email-security*"
+      - "/accounts/{account_id}/email/*"
+      - "/zones/{zone_id}/email*"
+      - "/{account_or_zone}/{account_or_zone_id}/email*"
+  - title: "Domain registration"
+    says: >-
+      Domains registered through Cloudflare Registrar, with their
+      registration, lock and renewal settings.
+    paths:
+      - "/accounts/{account_id}/registrar/*"
+  - title: "Log retention and export settings"
+    says: >-
+      The Logpull retention setting, the Customer Metadata Boundary setting,
+      Log Explorer datasets, Instant Logs jobs, Logpush transformers, and each
+      Logpush job read one at a time with the fields it can export. The
+      collector lists the Logpush jobs on the account and on each zone.
+    paths:
+      - "/accounts/{account_id}/logs/control*"
+      - "/accounts/{account_id}/logs/explorer*"
+      - "/accounts/{account_id}/logpush/*"
+      - "/zones/{zone_id}/logs/control*"
+      - "/zones/{zone_id}/logs/explorer*"
+      - "/zones/{zone_id}/logpush/*"
+      - "/{account_or_zone}/{account_or_zone_id}/logs/explorer*"
+      - "/{account_or_zone}/{account_or_zone_id}/logpush/*"
+  - title: "Notification destinations, silences and history"
+    says: >-
+      The account's lists of webhook and PagerDuty destinations, notification
+      silences, the history of alerts sent, the catalog of alert types, and
+      single policies and webhooks. The collector lists the account's
+      notification policies, with the email addresses and webhooks each one
+      sends to.
+    paths:
+      - "/accounts/{account_id}/alerting*"
+  - title: "Abuse reports and brand protection"
+    says: >-
+      Abuse reports filed against the account's sites, and Brand Protection
+      queries and matches.
+    paths:
+      - "/accounts/{account_id}/abuse-reports*"
+      - "/accounts/{account_id}/brand-protection*"
+      - "/live*"
+      - "/ready*"
+      - "/signed-url*"
+  - title: "Vulnerability scanning products"
+    says: >-
+      The API vulnerability scanner's targets, credentials and scans, Managed
+      Defense vulnerability discovery, and Cloudforce One network scans of the
+      account's own addresses.
+    paths:
+      - "/accounts/{account_id}/vuln_scanner*"
+      - "/accounts/{account_id}/managed-defense*"
+      - "/accounts/{account_id}/cloudforce-one/scans*"
+  - title: "CWS policies and workloads"
+    says: >-
+      The product Cloudflare's API calls CWS: its workloads, deployments,
+      policies and policy sets, Rego modules, domain access lists and
+      basic-auth credentials.
+    paths:
+      - "/accounts/{account_id}/cws*"
+
+irrelevant:
+  - reason: >-
+      Internet measurement and threat intelligence, which describe the
+      internet at large and not the account's settings
+    paths:
+      - "/radar*"
+      - "/ips*"
+      - "/accounts/{account_id}/cloudforce-one*"
+      - "/accounts/{account_id}/intel*"
+      - "/accounts/{account_id}/urlscanner*"
+      - "/accounts/{account_id}/botnet_feed*"
+      - "/zones/{zone_id}/intel*"
+      - "/{account_or_zone}/{account_or_zone_id}/intel*"
+  - reason: >-
+      Billing, plans, subscriptions, entitlements and usage
+    paths:
+      - "/accounts/{account_id}/billing*"
+      - "/accounts/{account_id}/billable*"
+      - "/accounts/{account_id}/payment-methods*"
+      - "/accounts/{account_id}/receipts*"
+      - "/accounts/{account_id}/subscriptions*"
+      - "/accounts/{account_id}/entitlements*"
+      - "/accounts/{account_id}/pay-per-crawl*"
+      - "/accounts/{account_id}/pay-per-use*"
+      - "/accounts/{account_id}/monetization*"
+      - "/accounts/{account_id}/observability*"
+      - "/accounts/{account_id}/settings/ut-billing*"
+      - "/zones/{zone_id}/subscription*"
+      - "/zones/{zone_id}/available_plans*"
+      - "/zones/{zone_id}/available_rate_plans*"
+      - "/zones/{zone_id}/entitlements*"
+      - "/zones/{zone_id}/pay-per-crawl*"
+      - "/zones/{zone_id}/pay-per-use*"
+      - "/zones/{zone_id}/monetization*"
+      - "/{account_or_zone}/{account_or_zone_id}/subscriptions*"
+      - "/{account_or_zone}/{account_or_zone_id}/entitlements*"
+      - "/{account_or_zone}/{account_or_zone_id}/pay-per-use*"
+      - "/{account_or_zone}/{account_or_zone_id}/monetization*"
+      - "/billing*"
+  - reason: >-
+      Images, video and real-time media products, which hold content
+    paths:
+      - "/accounts/{account_id}/images*"
+      - "/accounts/{account_id}/stream*"
+      - "/accounts/{account_id}/realtime*"
+      - "/accounts/{account_id}/calls*"
+      - "/accounts/{account_id}/moq*"
+      - "/accounts/{account_id}/settings/transformations*"
+      - "/zones/{zone_id}/images*"
+  - reason: >-
+      Analytics, reports and the contents of logs
+    paths:
+      - "/accounts/{account_id}/analytics/*"
+      - "/accounts/{account_id}/rum*"
+      - "/accounts/{account_id}/logs/list*"
+      - "/accounts/{account_id}/logs/retrieve*"
+      - "/accounts/{account_id}/r2/metrics*"
+      - "/accounts/{account_id}/reporting*"
+      - "/accounts/{account_id}/field_extractors*"
+      - "/accounts/{account_id}/d1/insights*"
+      - "/zones/{zone_id}/analytics*"
+      - "/zones/{zone_id}/speed_api*"
+      - "/zones/{zone_id}/logs/received*"
+      - "/zones/{zone_id}/logs/rayids*"
+      - "/zones/{zone_id}/observability*"
+      - "/zones/{zone_id}/spectrum/analytics*"
+      - "/zones/{zone_id}/settings/rum*"
+      - "/analytics*"
+  - reason: >-
+      Other ways to read the audit log, which the collector reads in its
+      current form
+    paths:
+      - "/accounts/{account_id}/audit_logs*"
+      - "/accounts/{account_id}/logs/audit/*"
+  - reason: >-
+      Caching, routing, page delivery and branding settings, which shape
+      performance and appearance and not security
+    paths:
+      - "/accounts/{account_id}/argo*"
+      - "/accounts/{account_id}/custom_pages*"
+      - "/zones/{zone_id}/cache*"
+      - "/zones/{zone_id}/argo*"
+      - "/zones/{zone_id}/pagerules*"
+      - "/zones/{zone_id}/url_normalization*"
+      - "/zones/{zone_id}/managed_headers*"
+      - "/zones/{zone_id}/cloud_connector*"
+      - "/zones/{zone_id}/web3*"
+      - "/zones/{zone_id}/origin/*"
+      - "/zones/{zone_id}/environments*"
+      - "/zones/{zone_id}/custom_pages*"
+      - "/zones/{zone_id}/ai-audit*"
+      - "/zones/{zone_id}/settings/*"
+      - "/{account_or_zone}/{account_or_zone_id}/custom_pages*"
+  - reason: >-
+      One zone or SSO connector read on its own, which the list the collector
+      reads already gives
+    paths:
+      - "/zones/{zone_id}"
+      - "/accounts/{account_id}/sso_connectors/{sso_connector_id}"
+  - reason: >-
+      Catalogs, templates, feedback and the registrar's sandbox, which hold
+      nothing of the account's
+    paths:
+      - "/cws*"
+      - "/oauth*"
+      - "/v2*"
+      - "/feedback*"
+      - "/accounts/{account_id}/registrar-sandbox*"
+  - reason: >-
+      A second address for a call the collector makes by account or by zone
+    paths:
+      - "/{account_or_zone}/{account_or_zone_id}/access/apps"
+      - "/{account_or_zone}/{account_or_zone_id}/access/groups"
+      - "/{account_or_zone}/{account_or_zone_id}/access/identity_providers"
+      - "/{account_or_zone}/{account_or_zone_id}/access/organizations"
+      - "/{account_or_zone}/{account_or_zone_id}/access/service_tokens"
+      - "/{account_or_zone}/{account_or_zone_id}/logpush/jobs"
+      - "/{account_or_zone}/{account_or_zone_id}/security-center/insights"
+      - "/{account_or_zone}/{account_or_zone_id}/rulesets/phases/{ruleset_phase}/entrypoint"

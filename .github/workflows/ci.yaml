@@ -1,0 +1,24 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  # Tests, including the collectortest suite, lint, release builds,
+  # conformance, and govulncheck. On a pull request it also compares each
+  # scenario's output with the latest release's.
+  collector:
+    uses: locktivity/epack/.github/workflows/collector-ci.yaml@7a747ba7f768e08c7cf03d38e6d11a0bbc8f9055 # v0.13.0
+    with:
+      name: cloudflare
+      conformance-secrets: CLOUDFLARE_API_TOKEN
+      # The collectortest suite runs past Go's ten minutes under the race
+      # detector. TEST_TIMEOUT in the Makefile matches.
+      test-timeout: 30m

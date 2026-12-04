@@ -1,0 +1,802 @@
+{
+  "version": 1,
+  "vendor": "cloudflare",
+  "source": "The account checklist.md, terraform/ and seed/ build: one Free account with Zero Trust Free and one zone on a domain bought for the sandbox. Five members, four who sign in with a password and one on the sandbox domain who signs in through dashboard SSO, a pending invitation, and eight account-owned API tokens. Beside them, for the detailed artifact, the Zero Trust organization, its identity providers, Access groups, policies and applications, service tokens, one seat, tunnels, the zone's settings and rules, notifications, storage and Workers, and the audit-log events the seed scripts make. Cloudflare reports when a token was issued, but a token ages each day, so the roster leaves created_days_ago out, and the members' last sign-ins are unsettled. The expiring token's expires_in_days only has to stay positive until its 2030 expiry.",
+  "placeholders": {
+    "SANDBOX_CLOUDFLARE_ACCOUNT_ID": "0123456789abcdef0123456789abcdef",
+    "SANDBOX_CLOUDFLARE_ZONE_ID": "fedcba9876543210fedcba9876543210",
+    "SANDBOX_CLOUDFLARE_DOMAIN": "example.com",
+    "SANDBOX_CLOUDFLARE_TEAM_DOMAIN": "example-team.cloudflareaccess.com"
+  },
+  "providers": {
+    "access-posture": "cloudflare"
+  },
+  "accounts": {
+    "owner": {
+      "kind": "member",
+      "enabled": true,
+      "roles": [
+        "Super Administrator - All Privileges"
+      ],
+      "logins": "password",
+      "mfa": "totp",
+      "tag": "cf-owner",
+      "case": "Created the account at sign-up (checklist step 1). Super Administrator, with authenticator-app two-factor."
+    },
+    "admin": {
+      "kind": "member",
+      "enabled": true,
+      "roles": [
+        "Administrator"
+      ],
+      "logins": "password",
+      "mfa": "totp",
+      "alias": "1",
+      "terraform": true,
+      "case": "terraform/members.tf invites it, and checklist step 8 accepts. Administrator, which can change every resource but not the members, with authenticator-app two-factor."
+    },
+    "readonly": {
+      "kind": "member",
+      "enabled": true,
+      "roles": [
+        "Administrator Read Only"
+      ],
+      "logins": "password",
+      "alias": "2",
+      "terraform": true,
+      "case": "terraform/members.tf invites it, and checklist step 8 accepts. Read only, with no two-factor. seed/before-collect.sh adds the Analytics role and takes it away again before each collection, for the role-change events."
+    },
+    "zone": {
+      "kind": "member",
+      "enabled": true,
+      "roles": [
+        "Domain Administrator"
+      ],
+      "scope": "zone",
+      "logins": "password",
+      "alias": "3",
+      "case": "Invited by hand on the sandbox zone only (checklist step 8), since the provider cannot make the zone's resource group. Domain Administrator of one zone is not an admin of the account. No two-factor."
+    },
+    "sso": {
+      "kind": "member",
+      "enabled": true,
+      "roles": [
+        "Administrator Read Only"
+      ],
+      "logins": "sso",
+      "local_part": "sso-member",
+      "on": "sandbox_domain",
+      "terraform": true,
+      "case": "An address on the sandbox domain. terraform/members.tf invites it and checklist step 8 accepts with a password, before checklist step 9 enables the SSO connector for that domain. From then on Cloudflare sends it to the identity provider, so its own two-factor no longer counts."
+    }
+  },
+  "unsettled": {
+    "owner": [
+      "signed_in"
+    ],
+    "admin": [
+      "signed_in"
+    ],
+    "readonly": [
+      "signed_in"
+    ],
+    "zone": [
+      "signed_in"
+    ],
+    "sso": [
+      "signed_in"
+    ]
+  },
+  "workspace": {
+    "name": "epack-sandbox",
+    "system_type": "platform",
+    "single_sign_on": true,
+    "mfa_required": false,
+    "enforce_twofactor": false,
+    "case": "The account is renamed epack-sandbox at sign-up (checklist step 1). Two-factor enforcement stays off, its default, so the read-only member can be without it. Terraform does not hold the account: a cloudflare_account resource would let a destroy delete it. seed/check-access.sh reads the setting.",
+    "sso_connector": {
+      "on": "sandbox_domain",
+      "enabled": true,
+      "case": "terraform/members.tf. One dashboard SSO connector for the sandbox domain, verified by a TXT record in the sandbox zone. Never one for the mailbox's domain: an enabled connector moves every Cloudflare user on that email domain to SSO, in every account."
+    },
+    "invitations": {
+      "pending": {
+        "tag": "cf-pending",
+        "roles": [
+          "Administrator Read Only"
+        ],
+        "case": "Never accepted. seed/before-collect.sh creates it again whenever it is missing, and seed/events.sh removes and re-invites it for the member add and remove events. Terraform does not hold it, since the scripts replace it."
+      }
+    },
+    "credentials": {
+      "collector": {
+        "name": "epack-collector",
+        "permissions": "collector",
+        "last_used_days_ago": 0,
+        "collector": true,
+        "groups": [
+          "Account Settings Read",
+          "Account API Tokens Read",
+          "SSO Connector Read",
+          "Zero Trust Read",
+          "Cloudflare Tunnel Read",
+          "Zone Settings Read",
+          "DNS Read",
+          "Zone WAF Read",
+          "HTTP DDoS Managed Ruleset Read",
+          "Workers R2 Storage Read",
+          "Workers KV Storage Read",
+          "D1 Read",
+          "Workers Scripts Read",
+          "Domain API Gateway Read",
+          "Account Security Center Insights Read",
+          "Zone Security Center Insights Read",
+          "Logs Write"
+        ],
+        "case": "seed/credential.sh mints it through the API. Every read group the collector's reads need, as seed/probe-permissions.sh showed by leaving groups out, plus Logs Write, the optional grant, because Cloudflare lists Logpush jobs only to a token that can change them. So it counts as able to write. No expiry, usable from anywhere, used every night."
+      },
+      "plan": {
+        "name": "sandbox-plan",
+        "permissions": "plan",
+        "last_used_days_ago": 0,
+        "terraform": true,
+        "groups": [
+          "Account Settings Read",
+          "Account API Tokens Read",
+          "SSO Connector Read",
+          "Zero Trust Read",
+          "Cloudflare Tunnel Read",
+          "Zone Read",
+          "Zone Settings Read",
+          "DNS Read",
+          "Zone WAF Read",
+          "Account Rulesets Read",
+          "HTTP DDoS Managed Ruleset Read",
+          "Notifications Read",
+          "Workers R2 Storage Read",
+          "Workers KV Storage Read",
+          "D1 Read",
+          "Workers Scripts Read",
+          "Workers Routes Read",
+          "Domain API Gateway Read",
+          "Logs Write"
+        ],
+        "case": "terraform/tokens.tf. The nightly plan's token: read on everything Terraform holds, plus Logs Write, since Cloudflare has no read group for the Logpush job. So it counts as able to write. The environment keeps it as TERRAFORM_CLOUDFLARE_API_TOKEN. Used every night."
+      },
+      "seed": {
+        "name": "sandbox-seed",
+        "permissions": "write",
+        "last_used_days_ago": 0,
+        "terraform": true,
+        "groups": [
+          "Account Settings Write"
+        ],
+        "case": "terraform/tokens.tf. seed/before-collect.sh's token: Account Settings Write only, to keep the pending invitation and to change the read-only member's roles. Used every night."
+      },
+      "reader": {
+        "name": "sandbox-reader",
+        "permissions": "read",
+        "terraform": true,
+        "groups": [
+          "Account Settings Read"
+        ],
+        "case": "terraform/tokens.tf. Read only, no expiry, usable from anywhere. Never used."
+      },
+      "expiring": {
+        "name": "sandbox-expiring",
+        "permissions": "read",
+        "terraform": true,
+        "expires_in_days": 1100,
+        "expire_at": "2030-01-01T00:00:00Z",
+        "groups": [
+          "Account Settings Read"
+        ],
+        "case": "terraform/tokens.tf. Expires at the start of 2030. Never used."
+      },
+      "ip_limited": {
+        "name": "sandbox-ip-limited",
+        "permissions": "read",
+        "terraform": true,
+        "allowed_sources": [
+          "203.0.113.0/24"
+        ],
+        "groups": [
+          "Account Settings Read"
+        ],
+        "case": "terraform/tokens.tf. Usable only from 203.0.113.0/24, a documentation range, so never used."
+      },
+      "writer": {
+        "name": "sandbox-writer",
+        "permissions": "write",
+        "terraform": true,
+        "groups": [
+          "DNS Write"
+        ],
+        "case": "terraform/tokens.tf. DNS Write on the sandbox zone. Never used. seed/events.sh rolls it once, for the token-roll event."
+      },
+      "disabled": {
+        "name": "sandbox-disabled",
+        "permissions": "read",
+        "active": false,
+        "terraform": true,
+        "groups": [
+          "Account Settings Read"
+        ],
+        "case": "terraform/tokens.tf. Status disabled, so it is not a credential."
+      }
+    },
+    "not_listed": {
+      "admin_token": "Checklist step 4 makes a sandbox-admin token for the apply and the seed scripts, and step 17 deletes it, so no run sees it. Made under the owner's profile it is a user token, which the account's token list never holds.",
+      "user_tokens": "Tokens a member makes under their own user, and Global API Keys, appear in no list an account admin can read. Checklist step 11 uses the owner's Global API Key once, for the audit-log event."
+    }
+  },
+  "zero_trust": {
+    "organization": {
+      "session_duration": "12h",
+      "warp_auth_session_duration": "24h",
+      "auto_redirect_to_identity": false,
+      "is_ui_read_only": false,
+      "deny_unmatched_requests": false,
+      "mfa_required_for_all_apps": false,
+      "mfa_allowed_authenticators": [
+        "totp",
+        "security_key"
+      ],
+      "mfa_session_duration": "12h",
+      "user_seat_expiration_inactive_time": "8760h",
+      "case": "terraform/zero_trust.tf, imported after checklist step 2 makes the organization. Independent MFA is set up but not required of every application. The dashboard stays editable and unmatched requests are not denied, so each of those three settings has only its false case. A seat is released after a year without a login."
+    },
+    "identity_providers": {
+      "otp": {
+        "name": "One-time PIN",
+        "type": "onetimepin",
+        "case": "terraform/zero_trust.tf. The seat's login (checklist step 10)."
+      },
+      "oidc": {
+        "name": "Sandbox OIDC",
+        "type": "oidc",
+        "scim": {
+          "enabled": true,
+          "user_deprovision": true,
+          "seat_deprovision": true,
+          "identity_update_behavior": "automatic"
+        },
+        "case": "terraform/zero_trust.tf. A generic OIDC provider at a reserved example domain, as configuration only: nobody can sign in through it. SCIM is on, with sessions revoked and seats removed on deprovisioning."
+      },
+      "saml": {
+        "name": "Sandbox SAML",
+        "type": "saml",
+        "scim": {
+          "enabled": false
+        },
+        "case": "terraform/zero_trust.tf. A generic SAML provider at a reserved example domain, as configuration only, with a groups attribute. SCIM is off."
+      }
+    },
+    "groups": {
+      "engineering": {
+        "name": "engineering",
+        "from": "saml",
+        "attribute_name": "groups",
+        "attribute_value": "engineering",
+        "idp_mapped": true,
+        "case": "terraform/zero_trust.tf. Everyone the SAML provider puts in its engineering group."
+      },
+      "contractors": {
+        "name": "contractors",
+        "from": "oidc",
+        "claim_name": "groups",
+        "claim_value": "contractors",
+        "idp_mapped": true,
+        "case": "terraform/zero_trust.tf. Everyone whose OIDC groups claim holds contractors."
+      },
+      "mailbox": {
+        "name": "sandbox-mailbox",
+        "from": "email",
+        "tag": "cf-seat",
+        "idp_mapped": false,
+        "case": "terraform/zero_trust.tf. One address by name, so not mapped to any identity provider group."
+      }
+    },
+    "policies": {
+      "engineering_mfa": {
+        "name": "engineering-mfa",
+        "decision": "allow",
+        "include_group": "engineering",
+        "require_auth_method": "mfa",
+        "session_duration": "8h",
+        "mfa_required": true,
+        "case": "terraform/zero_trust.tf. Allows the engineering group, and requires the identity provider to report MFA."
+      },
+      "contractors": {
+        "name": "contractors-no-mfa",
+        "decision": "allow",
+        "include_group": "contractors",
+        "mfa_disabled": true,
+        "session_duration": "24h",
+        "mfa_required": false,
+        "case": "terraform/zero_trust.tf. Allows the contractors group and turns independent MFA off for them."
+      },
+      "mailbox": {
+        "name": "mailbox-otp",
+        "decision": "allow",
+        "include_group": "mailbox",
+        "session_duration": "15m",
+        "mfa_required": false,
+        "case": "terraform/zero_trust.tf. Allows the seat's address, with no MFA rule."
+      },
+      "bypass": {
+        "name": "bypass-everyone",
+        "decision": "bypass",
+        "include": "everyone",
+        "case": "terraform/zero_trust.tf. Lets every request through without signing in."
+      },
+      "service": {
+        "name": "service-token",
+        "decision": "non_identity",
+        "include_service_token": "ci_yearly",
+        "case": "terraform/zero_trust.tf. Lets the yearly service token in."
+      },
+      "emergency": {
+        "name": "emergency-approval",
+        "decision": "allow",
+        "include_group": "mailbox",
+        "session_duration": "1h",
+        "mfa_required": false,
+        "purpose_justification_required": true,
+        "purpose_justification_prompt": "Say why you need the emergency console.",
+        "approval_required": true,
+        "approvals_needed": 1,
+        "approver": "approver",
+        "case": "terraform/zero_trust.tf. Allows the seat's address only after it gives a reason and the approver lets it in for a time."
+      },
+      "launcher": {
+        "name": "approver-launcher",
+        "decision": "allow",
+        "include_seat": "approver",
+        "session_duration": "24h",
+        "mfa_required": false,
+        "case": "terraform/zero_trust.tf. Lets the approver into the App Launcher, which is where Access signs an approver in."
+      }
+    },
+    "applications": {
+      "internal": {
+        "name": "internal-app",
+        "type": "self_hosted",
+        "host": "app",
+        "session_duration": "8h",
+        "allowed_idps": [
+          "saml"
+        ],
+        "policies": [
+          "engineering_mfa"
+        ],
+        "mfa_required": true,
+        "case": "terraform/zero_trust.tf. The passing case: one identity provider, an identity-provider group, and MFA required. The tunnel's ingress for the same host requires an Access token."
+      },
+      "status": {
+        "name": "public-status",
+        "type": "self_hosted",
+        "host": "status",
+        "session_duration": "24h",
+        "policies": [
+          "bypass"
+        ],
+        "mfa_required": false,
+        "case": "terraform/zero_trust.tf. The failing case: a bypass policy for everyone. The tunnel's ingress for the same host requires no Access token."
+      },
+      "admin": {
+        "name": "admin-console",
+        "type": "self_hosted",
+        "host": "admin",
+        "session_duration": "15m",
+        "allowed_idps": [
+          "otp"
+        ],
+        "policies": [
+          "mailbox"
+        ],
+        "mfa_required": false,
+        "case": "terraform/zero_trust.tf. A 15 minute session and a one-time PIN login with no MFA rule. The seat signs in here."
+      },
+      "partners": {
+        "name": "partner-portal",
+        "type": "self_hosted",
+        "host": "partners",
+        "session_duration": "24h",
+        "policies": [
+          "contractors",
+          "service"
+        ],
+        "mfa_required": false,
+        "case": "terraform/zero_trust.tf. Two policies in order: contractors with MFA turned off, then a service token."
+      },
+      "ssh": {
+        "name": "prod-ssh",
+        "type": "infrastructure",
+        "target": "prod_db",
+        "port": 22,
+        "protocol": "SSH",
+        "usernames": [
+          "ec2-user"
+        ],
+        "include_from": "saml",
+        "attribute_name": "groups",
+        "attribute_value": "engineering",
+        "case": "terraform/zero_trust.tf. Access for Infrastructure over SSH to one target, for everyone the SAML provider puts in its engineering group, with its policy written inside the application as Cloudflare requires. The policy names the SAML group itself, because an infrastructure application refuses a rule that names an Access group."
+      },
+      "emergency": {
+        "name": "emergency-console",
+        "type": "self_hosted",
+        "host": "emergency",
+        "session_duration": "1h",
+        "allowed_idps": [
+          "otp"
+        ],
+        "policies": [
+          "emergency"
+        ],
+        "mfa_required": false,
+        "case": "terraform/zero_trust.tf. Every sign-in needs a reason and an approver's yes. Checklist step 10 makes two requests here, one denied and one approved."
+      },
+      "launcher": {
+        "name": "App Launcher",
+        "type": "app_launcher",
+        "session_duration": "24h",
+        "allowed_idps": [
+          "otp"
+        ],
+        "policies": [
+          "launcher"
+        ],
+        "mfa_required": false,
+        "case": "terraform/zero_trust.tf. The account's one App Launcher. Cloudflare names it, and signs an approver in against its policy."
+      },
+      "unused": {
+        "name": "unused-app",
+        "type": "self_hosted",
+        "host": "unused",
+        "session_duration": "24h",
+        "policies": [],
+        "mfa_required": null,
+        "case": "terraform/zero_trust.tf. An application with no policy, so nobody can reach it. It is not one people sign in to, and no percentage counts it."
+      }
+    },
+    "service_tokens": {
+      "ci_forever": {
+        "name": "ci-forever",
+        "duration": "forever",
+        "case": "terraform/zero_trust.tf. Never expires, named by no policy, never used."
+      },
+      "ci_yearly": {
+        "name": "ci-yearly",
+        "duration": "8760h",
+        "case": "terraform/zero_trust.tf. Expires a year after it is made, and named by the service-token policy. seed/use-service-token.sh uses it once (checklist step 13), and that last use ages, since nothing uses it again. Apply again before it expires."
+      }
+    },
+    "seats": {
+      "seat": {
+        "tag": "cf-seat",
+        "case": "Checklist step 10 signs in once to admin-console with a one-time PIN, which takes one Access seat. Its last login ages, since nothing signs in again."
+      },
+      "approver": {
+        "tag": "cf-approver",
+        "case": "Checklist step 10 signs in once through the App Launcher with a one-time PIN, to decide the seat holder's access requests. That takes a second Access seat, and its last login ages too."
+      }
+    },
+    "targets": {
+      "prod_db": {
+        "hostname": "prod-db",
+        "ipv4": "10.0.0.10",
+        "virtual_network": "sandbox-vnet",
+        "case": "terraform/zero_trust.tf. An infrastructure target on a private address nothing answers at."
+      }
+    },
+    "made_by_cloudflare": {
+      "identity_provider": {
+        "name": "",
+        "type": "cloudflare",
+        "case": "Cloudflare's own sign-in, which the account lists beside the three terraform/zero_trust.tf makes. It has no name."
+      },
+      "application": {
+        "name": "SSO App",
+        "type": "dash_sso",
+        "allowed_idps": [],
+        "case": "Cloudflare makes it with the dashboard SSO connector (terraform/members.tf). One policy allows the sandbox domain's addresses, and it names no identity provider, so every one the account has can sign in to it."
+      }
+    }
+  },
+  "tunnels": {
+    "remote": {
+      "name": "sandbox-remote",
+      "config_src": "cloudflare",
+      "ingress": [
+        {
+          "host": "app",
+          "service": "http://localhost:8080",
+          "access_required": true,
+          "application": "internal"
+        },
+        {
+          "host": "status",
+          "service": "http://localhost:8081",
+          "access_required": false
+        }
+      ],
+      "case": "terraform/tunnels.tf. Configured in Cloudflare and never run, so its status is inactive. One ingress rule makes cloudflared require an Access token for internal-app, and one does not."
+    },
+    "local": {
+      "name": "sandbox-local",
+      "config_src": "local",
+      "case": "terraform/tunnels.tf. Configured on the origin machine, which does not exist, so Cloudflare holds no ingress rules for it. Never run."
+    }
+  },
+  "zone": {
+    "plan": "free",
+    "settings": {
+      "ssl": "strict",
+      "min_tls_version": "1.2",
+      "always_use_https": "on",
+      "tls_1_3": "on",
+      "automatic_https_rewrites": "off",
+      "security_header": {
+        "enabled": true,
+        "max_age": 15552000,
+        "include_subdomains": false,
+        "preload": false,
+        "nosniff": true
+      }
+    },
+    "dnssec": "active",
+    "custom_rules": [
+      {
+        "ref": "block_admin_paths",
+        "action": "block",
+        "expression": "(http.request.uri.path contains \"/wp-admin\")",
+        "enabled": true
+      },
+      {
+        "ref": "challenge_no_agent",
+        "action": "managed_challenge",
+        "expression": "(http.user_agent eq \"\")",
+        "enabled": false
+      }
+    ],
+    "rate_limit": {
+      "ref": "limit_login",
+      "action": "block",
+      "expression": "(http.request.uri.path eq \"/login\")",
+      "requests_per_period": 20,
+      "period": 10,
+      "mitigation_timeout": 10
+    },
+    "ddos_override": {
+      "sensitivity_level": "medium"
+    },
+    "managed_rulesets": [
+      "Cloudflare Free Managed Ruleset"
+    ],
+    "findings": {
+      "security_txt_not_enabled": {
+        "severity": "low",
+        "case": "The zone has no security.txt set up."
+      },
+      "dmarc_record_missing": {
+        "severity": "low",
+        "case": "Email Routing gives the zone MX records, and it has no DMARC record."
+      },
+      "root_record_missing": {
+        "severity": "low",
+        "case": "The zone has no address record at its apex."
+      },
+      "manage_bot_fight_mode": {
+        "severity": "moderate",
+        "case": "Bot Fight Mode is off. The one finding above low, so no finding is critical."
+      }
+    },
+    "dns_records": {
+      "app": {
+        "type": "CNAME",
+        "to": "tunnel",
+        "proxied": true
+      },
+      "status": {
+        "type": "CNAME",
+        "to": "tunnel",
+        "proxied": true
+      },
+      "admin": {
+        "type": "AAAA",
+        "content": "100::",
+        "proxied": true
+      },
+      "partners": {
+        "type": "AAAA",
+        "content": "100::",
+        "proxied": true
+      },
+      "hooks": {
+        "type": "AAAA",
+        "content": "100::",
+        "proxied": true
+      },
+      "direct": {
+        "type": "A",
+        "content": "192.0.2.10",
+        "proxied": false
+      },
+      "emergency": {
+        "type": "AAAA",
+        "content": "100::",
+        "proxied": true
+      },
+      "unused": {
+        "type": "AAAA",
+        "content": "100::",
+        "proxied": true
+      }
+    },
+    "api_shield_operations": [
+      {
+        "method": "GET",
+        "host": "app",
+        "endpoint": "/api/health"
+      }
+    ],
+    "client_side_security": {
+      "enabled": true
+    },
+    "case": "terraform/zone.tf, and seed/seed.sh for client-side security. One zone, so each setting has one case: strict TLS to the origin, TLS 1.2 at least, Always Use HTTPS, TLS 1.3, and HSTS for six months without subdomains or preload are the passing cases, and Automatic HTTPS Rewrites is off. Two custom rules, one turned off, the one rate limiting rule Free allows, and the HTTP DDoS ruleset at medium sensitivity. The Free Managed Ruleset is Cloudflare's own deployment, which Terraform leaves alone. The direct record is the one that is not proxied."
+  },
+  "notifications": {
+    "webhook": {
+      "name": "sandbox-webhook",
+      "host": "hooks",
+      "case": "terraform/logging.tf. A webhook destination that the sandbox's own Worker answers."
+    },
+    "policies": {
+      "ssl": {
+        "name": "universal-ssl",
+        "alert_type": "universal_ssl_event_type",
+        "enabled": true,
+        "email": "cf-owner",
+        "webhook": true,
+        "case": "terraform/logging.tf. Routed to an email address and to the webhook."
+      },
+      "ddos": {
+        "name": "http-ddos",
+        "alert_type": "dos_attack_l7",
+        "enabled": false,
+        "email": "cf-owner",
+        "webhook": false,
+        "case": "terraform/logging.tf. Turned off, and routed to email only."
+      }
+    },
+    "made_elsewhere": {
+      "expiring_service_token": {
+        "name": "Expiring Service Token Alert",
+        "alert_type": "expiring_service_token_alert",
+        "enabled": true,
+        "email": "cf-owner",
+        "webhook": false,
+        "case": "Cloudflare makes it by itself with the account's first Access service token, and routes it to the owner's email."
+      },
+      "leaked_service_token": {
+        "name": "Leaked Service Token Alert",
+        "alert_type": "leaked_service_token_alert",
+        "enabled": true,
+        "email": "cf-owner",
+        "webhook": false,
+        "case": "Cloudflare makes it by itself with the account's first Access service token, and routes it to the owner's email."
+      },
+      "billing_budget": {
+        "name": "Billing budget alert",
+        "alert_type": "billing_budget_alert",
+        "enabled": true,
+        "email": "cf-owner",
+        "webhook": false,
+        "case": "Checklist step 2 sets it in the dashboard at the card's cap. Routed to the owner's email."
+      }
+    }
+  },
+  "logging": {
+    "logpush": {
+      "audit": {
+        "name": "sandbox-audit-logs",
+        "dataset": "audit_logs",
+        "destination_host": "hooks",
+        "enabled": true,
+        "create": true,
+        "case": "terraform/logging.tf. Sends account audit logs over HTTPS to the sandbox's own Worker, which answers 204 and keeps nothing, so the destination holds no credential. Cloudflare opened Logpush to every plan in 2026. If the apply refuses the job on the Free plan, set create to false (checklist step 7)."
+      }
+    }
+  },
+  "inventory": {
+    "r2_buckets": {
+      "logs": {
+        "name": "epack-sandbox-logs",
+        "lock": {
+          "id": "keep-90-days",
+          "max_age_seconds": 7776000,
+          "enabled": true
+        },
+        "case": "terraform/inventory.tf. Locked: objects cannot be changed or deleted for 90 days."
+      },
+      "assets": {
+        "name": "epack-sandbox-assets",
+        "case": "terraform/inventory.tf. No lock rule."
+      }
+    },
+    "kv_namespaces": {
+      "kv": {
+        "title": "sandbox-kv",
+        "case": "terraform/inventory.tf."
+      }
+    },
+    "d1_databases": {
+      "d1": {
+        "name": "sandbox-d1",
+        "case": "seed/seed.sh, not Terraform: the provider recomputes a database's size and table count on every plan, so a resource for it never plans clean."
+      }
+    },
+    "workers": {
+      "hooks": {
+        "name": "sandbox-hooks",
+        "route_host": "hooks",
+        "case": "terraform/inventory.tf. Answers every request with 204, so the webhook destination has something to reach."
+      }
+    }
+  },
+  "events": {
+    "window_days": 90,
+    "nightly": {
+      "role_change": "seed/before-collect.sh adds the Analytics role to the read-only member and takes it away, so each night adds two member updates.",
+      "invitation": "seed/before-collect.sh invites cf-pending again only when the invitation is missing."
+    },
+    "once": {
+      "member_removed": "seed/events.sh deletes the pending invitation and invites it again (checklist step 13).",
+      "token_rolled": "seed/events.sh rolls sandbox-writer (checklist step 13).",
+      "global_api_key": "seed/global-key-call.sh makes one read with the owner's Global API Key (checklist step 11).",
+      "seat": "The one-time PIN login of checklist step 10.",
+      "access_revoked": "seed/events.sh revokes the seat holder's Access sessions (checklist step 13).",
+      "service_token": "seed/use-service-token.sh asks the partner portal for a page with the yearly service token (checklist step 13).",
+      "access_requests": "Checklist step 10 makes two access requests to emergency-console. The approver denies the first and approves the second."
+    },
+    "case": "Cloudflare documents none of the audit log's strings for these events, so the first recording settles them. The nightly events stay inside the 90 day window. The ones made once leave it 90 days after the checklist, so the expectations may require them only as present or not."
+  },
+  "not_in_sandbox": {
+    "casb": "Findings need a SaaS app connected to Zero Trust, which would change another sandbox's tenant.",
+    "pagerduty": "A PagerDuty destination needs a Business zone.",
+    "dashboard_scim": "SCIM for dashboard members is Enterprise only.",
+    "api_discovery": "API Discovery is Enterprise only.",
+    "client_side_connections": "Connection and cookie monitoring need a Business zone.",
+    "access_logpush": "The access_requests Logpush dataset needs a paid Zero Trust plan.",
+    "paid_waf_rulesets": "The Cloudflare Managed and OWASP rulesets need Pro. One month of Pro records them as a second scenario (checklist, Cost)."
+  },
+  "terms": {
+    "account_kinds": {
+      "member": "member"
+    },
+    "roles": {
+      "Super Administrator - All Privileges": "super_admin",
+      "Administrator": "admin",
+      "Administrator Read Only": "none",
+      "Domain Administrator": "none"
+    },
+    "login_methods": {
+      "password": "local",
+      "sso": "sso"
+    },
+    "mfa_methods": {
+      "totp": "mfa"
+    },
+    "network_sources": {
+      "203.0.113.0/24": "limited"
+    },
+    "workspace_credential_permissions": {
+      "collector": "write",
+      "plan": "write",
+      "read": "read",
+      "write": "write"
+    }
+  }
+}

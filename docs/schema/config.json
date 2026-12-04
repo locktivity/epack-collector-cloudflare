@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "The cloudflare collector's configuration in epack.yaml. The SDK checks it against this schema before Run, and reads the level key itself, so the key is not listed here.",
+  "type": "object",
+  "required": ["account_id"],
+  "additionalProperties": false,
+  "properties": {
+    "account_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 32,
+      "description": "The ID of the Cloudflare account to collect from"
+    },
+    "events_days": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 90,
+      "description": "How many days of the account's audit log to read"
+    }
+  }
+}
