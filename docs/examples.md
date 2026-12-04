@@ -1,6 +1,6 @@
-## Basic Usage
+## Basic usage
 
-Flags and percentages for the whole account, at the default `trust` level:
+The default `trust` level collects flags and percentages for the whole account:
 
 ```yaml
 collectors:
@@ -12,9 +12,9 @@ collectors:
       - CLOUDFLARE_API_TOKEN
 ```
 
-## With Inventories
+## With inventories
 
-At `audit`, the artifact also holds the count behind each percentage and a row for each member, token, application, zone and other item. People appear by ID:
+The `audit` level adds the count behind each percentage and a row for each member, token, application, zone and other item. People appear by ID:
 
 ```yaml
 collectors:
@@ -27,7 +27,7 @@ collectors:
       - CLOUDFLARE_API_TOKEN
 ```
 
-## With a Shorter Audit Log Window
+## With a shorter audit log window
 
 To count the last 30 days of audit-log events instead of 90:
 
@@ -42,9 +42,9 @@ collectors:
       - CLOUDFLARE_API_TOKEN
 ```
 
-## Example Output
+## Example output
 
-For an account with one zone, at the `trust` level, `artifacts/cloudflare.details.json` holds:
+For an account with one zone, `artifacts/cloudflare.details.json` at the `trust` level looks like this:
 
 ```json
 {
@@ -152,7 +152,7 @@ For an account with one zone, at the `trust` level, `artifacts/cloudflare.detail
 }
 ```
 
-`artifacts/cloudflare.access-posture.json` holds the same members, admins and tokens in the normalized form:
+`artifacts/cloudflare.access-posture.json` has the same members, admins and tokens in the normalized form:
 
 ```json
 {
@@ -179,7 +179,7 @@ For an account with one zone, at the `trust` level, `artifacts/cloudflare.detail
 }
 ```
 
-`artifacts/cloudflare.collector-result.json` records each value the collector left out and why. One of its gaps:
+`artifacts/cloudflare.collector-result.json` records each value the collector left out and why. This is one of its gaps:
 
 ```json
 {

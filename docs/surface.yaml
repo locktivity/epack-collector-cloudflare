@@ -27,10 +27,10 @@ overview:
   - title: Firewall rules deployed for the whole account
     says: >-
       Rulesets deployed at the account level, which can run managed rules on
-      every zone at once, and every kind of firewall rule besides managed
-      rules, custom rules, rate limiting and HTTP DDoS overrides on each zone.
-      A zone that only an account-level ruleset protects reads as having no
-      managed ruleset.
+      every zone at once. Also every kind of zone firewall rule other than
+      managed rules, custom rules, rate limiting and HTTP DDoS overrides. A
+      zone that is protected only by an account-level ruleset is reported as
+      having no managed ruleset.
     items:
       - "Account-level rulesets and other firewall rules"
   - title: Certificates
@@ -44,9 +44,9 @@ overview:
   - title: API tokens that members own
     says: >-
       The API tokens each member owns, and whether a member has a Global API
-      Key. Cloudflare shows these only to the member. The collector reads the
-      tokens the account owns, and reports whether anyone used a Global API
-      Key in the audit-log window.
+      Key. Only the member can see these. The collector reads the tokens the
+      account owns, and reports whether anyone used a Global API Key in the
+      audit-log window.
     items:
       - "Member-owned API tokens and personal settings"
   - title: Public buckets and developer platform settings
@@ -142,8 +142,8 @@ not_collected:
       The API tokens each member owns, and each member's own profile,
       invitations, account memberships and personal audit log, with the load
       balancer and IP Access rule settings Cloudflare keeps for a user.
-      Cloudflare shows these only to the member, so a token the account owns
-      cannot read them. The collector reads the tokens the account owns.
+      Only the member can see these, so a token the account owns cannot read
+      them. The collector reads the tokens the account owns.
     paths:
       - "/user*"
       - "/memberships*"
@@ -163,7 +163,7 @@ not_collected:
       WARP Connector tunnels, each tunnel's connections and connectors, tunnel
       hostnames, and connectivity settings. The collector lists the account's
       Cloudflare Tunnels and reads the ingress rules of each one whose
-      configuration Cloudflare holds. It never reads a tunnel's token.
+      configuration Cloudflare stores. It never reads a tunnel's token.
     paths:
       - "/accounts/{account_id}/teamnet*"
       - "/accounts/{account_id}/zerotrust*"
@@ -196,8 +196,8 @@ not_collected:
       management settings, leaked credential checks, content scanning, fraud
       detection, AI Security for Apps and Turnstile widgets. On each zone the
       collector reads the entry points for managed rules, custom rules, rate
-      limiting and the HTTP DDoS ruleset. A zone that only an account-level
-      ruleset protects reads as having no managed ruleset.
+      limiting and the HTTP DDoS ruleset. A zone that is protected only by an
+      account-level ruleset is reported as having no managed ruleset.
     paths:
       - "/accounts/{account_id}/rulesets*"
       - "/accounts/{account_id}/rules/*"

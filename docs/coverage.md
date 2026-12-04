@@ -331,7 +331,7 @@ Dashboard user groups and their members, resource groups, the catalog of permiss
 
 ### Member-owned API tokens and personal settings
 
-The API tokens each member owns, and each member's own profile, invitations, account memberships and personal audit log, with the load balancer and IP Access rule settings Cloudflare keeps for a user. Cloudflare shows these only to the member, so a token the account owns cannot read them. The collector reads the tokens the account owns.
+The API tokens each member owns, and each member's own profile, invitations, account memberships and personal audit log, with the load balancer and IP Access rule settings Cloudflare keeps for a user. Only the member can see these, so a token the account owns cannot read them. The collector reads the tokens the account owns.
 
 - `user'-s-account-memberships-list-memberships` (GET /memberships)
 - `user'-s-account-memberships-membership-details` (GET /memberships/{membership_id})
@@ -385,7 +385,7 @@ The organization or tenant above the account: its accounts, members and audit lo
 
 ### Tunnel routes and connectors
 
-Private network routes, virtual networks, subnets and hostname routes, WARP Connector tunnels, each tunnel's connections and connectors, tunnel hostnames, and connectivity settings. The collector lists the account's Cloudflare Tunnels and reads the ingress rules of each one whose configuration Cloudflare holds. It never reads a tunnel's token.
+Private network routes, virtual networks, subnets and hostname routes, WARP Connector tunnels, each tunnel's connections and connectors, tunnel hostnames, and connectivity settings. The collector lists the account's Cloudflare Tunnels and reads the ingress rules of each one whose configuration Cloudflare stores. It never reads a tunnel's token.
 
 - `cloudflare-tunnel-get-a-cloudflare-tunnel` (GET /accounts/{account_id}/cfd_tunnel/{tunnel_id})
 - `cloudflare-tunnel-list-cloudflare-tunnel-connections` (GET /accounts/{account_id}/cfd_tunnel/{tunnel_id}/connections)
@@ -520,7 +520,7 @@ Magic Transit and Magic WAN tunnels, routes and sites, advanced DDoS protection 
 
 ### Account-level rulesets and other firewall rules
 
-Rulesets deployed for the whole account, every ruleset phase on a zone other than the four the collector reads, ruleset versions, lists, IP Access rules, Zone Lockdown and User Agent Blocking rules, bot management settings, leaked credential checks, content scanning, fraud detection, AI Security for Apps and Turnstile widgets. On each zone the collector reads the entry points for managed rules, custom rules, rate limiting and the HTTP DDoS ruleset. A zone that only an account-level ruleset protects reads as having no managed ruleset.
+Rulesets deployed for the whole account, every ruleset phase on a zone other than the four the collector reads, ruleset versions, lists, IP Access rules, Zone Lockdown and User Agent Blocking rules, bot management settings, leaked credential checks, content scanning, fraud detection, AI Security for Apps and Turnstile widgets. On each zone the collector reads the entry points for managed rules, custom rules, rate limiting and the HTTP DDoS ruleset. A zone that is protected only by an account-level ruleset is reported as having no managed ruleset.
 
 - `accounts-turnstile-widgets-list` (GET /accounts/{account_id}/challenges/widgets)
 - `accounts-turnstile-widget-get` (GET /accounts/{account_id}/challenges/widgets/{sitekey})
