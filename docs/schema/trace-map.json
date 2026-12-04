@@ -11788,36 +11788,36 @@
         "code": [
           {
             "role": "input",
-            "line": "internal/collector/access.go:363"
+            "line": "internal/collector/access.go:406"
           },
           {
             "role": "input",
-            "line": "internal/collector/access.go:365"
+            "line": "internal/collector/access.go:408"
           },
           {
             "role": "input",
-            "line": "internal/collector/access.go:366"
+            "line": "internal/collector/access.go:409"
           },
           {
             "role": "input",
-            "line": "internal/collector/access.go:383"
+            "line": "internal/collector/access.go:426"
           },
           {
             "role": "condition",
-            "line": "internal/collector/access.go:384"
+            "line": "internal/collector/access.go:427"
           },
           {
             "role": "assign",
-            "line": "internal/collector/access.go:388"
+            "line": "internal/collector/access.go:431"
           },
           {
             "role": "helper",
-            "line": "internal/collector/access.go:450",
-            "end": 692
+            "line": "internal/collector/access.go:493",
+            "end": 735
           }
         ],
         "gaps": [
-          "internal/collector/access.go:385"
+          "internal/collector/access.go:428"
         ]
       },
       "/zero_trust/applications/approval_required_count": {
@@ -11844,47 +11844,47 @@
           },
           {
             "role": "input",
-            "line": "internal/collector/access.go:454"
+            "line": "internal/collector/access.go:497"
           },
           {
             "role": "condition",
-            "line": "internal/collector/access.go:459"
+            "line": "internal/collector/access.go:502"
           },
           {
             "role": "condition",
-            "line": "internal/collector/access.go:552"
+            "line": "internal/collector/access.go:595"
           },
           {
             "role": "condition",
-            "line": "internal/collector/access.go:553"
+            "line": "internal/collector/access.go:596"
           },
           {
             "role": "input",
-            "line": "internal/collector/access.go:554"
+            "line": "internal/collector/access.go:597"
           },
           {
             "role": "condition",
-            "line": "internal/collector/access.go:556"
+            "line": "internal/collector/access.go:599"
           },
           {
             "role": "input",
-            "line": "internal/collector/access.go:557"
+            "line": "internal/collector/access.go:600"
           },
           {
             "role": "condition",
-            "line": "internal/collector/access.go:631"
+            "line": "internal/collector/access.go:674"
           },
           {
             "role": "condition",
-            "line": "internal/collector/access.go:637"
+            "line": "internal/collector/access.go:680"
           },
           {
             "role": "assign",
-            "line": "internal/collector/access.go:640"
+            "line": "internal/collector/access.go:683"
           }
         ],
         "gaps": [
-          "internal/collector/access.go:385",
+          "internal/collector/access.go:428",
           "internal/collector/collector.go:171"
         ]
       },
@@ -11908,47 +11908,47 @@
           },
           {
             "role": "input",
-            "line": "internal/collector/access.go:456"
+            "line": "internal/collector/access.go:499"
           },
           {
             "role": "condition",
-            "line": "internal/collector/access.go:459"
+            "line": "internal/collector/access.go:502"
           },
           {
             "role": "condition",
-            "line": "internal/collector/access.go:559"
+            "line": "internal/collector/access.go:602"
           },
           {
             "role": "input",
-            "line": "internal/collector/access.go:560"
+            "line": "internal/collector/access.go:603"
           },
           {
             "role": "input",
-            "line": "internal/collector/access.go:604"
+            "line": "internal/collector/access.go:647"
           },
           {
             "role": "condition",
-            "line": "internal/collector/access.go:606"
+            "line": "internal/collector/access.go:649"
           },
           {
             "role": "condition",
-            "line": "internal/collector/access.go:607"
+            "line": "internal/collector/access.go:650"
           },
           {
             "role": "assign",
-            "line": "internal/collector/access.go:608"
+            "line": "internal/collector/access.go:651"
           },
           {
             "role": "condition",
-            "line": "internal/collector/access.go:611"
+            "line": "internal/collector/access.go:654"
           },
           {
             "role": "assign",
-            "line": "internal/collector/access.go:612"
+            "line": "internal/collector/access.go:655"
           }
         ],
         "gaps": [
-          "internal/collector/access.go:385",
+          "internal/collector/access.go:428",
           "internal/collector/collector.go:171"
         ]
       },
@@ -11976,59 +11976,59 @@
           },
           {
             "role": "input",
-            "line": "internal/collector/access.go:454"
+            "line": "internal/collector/access.go:497"
           },
           {
             "role": "condition",
-            "line": "internal/collector/access.go:459"
+            "line": "internal/collector/access.go:502"
           },
           {
             "role": "condition",
-            "line": "internal/collector/access.go:569"
+            "line": "internal/collector/access.go:612"
           },
           {
             "role": "condition",
-            "line": "internal/collector/access.go:574"
+            "line": "internal/collector/access.go:617"
           },
           {
             "role": "condition",
-            "line": "internal/collector/access.go:585"
+            "line": "internal/collector/access.go:628"
           },
           {
             "role": "condition",
-            "line": "internal/collector/access.go:586"
+            "line": "internal/collector/access.go:629"
           },
           {
             "role": "input",
-            "line": "internal/collector/access.go:587"
+            "line": "internal/collector/access.go:630"
           },
           {
             "role": "condition",
-            "line": "internal/collector/access.go:589"
+            "line": "internal/collector/access.go:632"
           },
           {
             "role": "input",
-            "line": "internal/collector/access.go:590"
+            "line": "internal/collector/access.go:633"
           },
           {
             "role": "condition",
-            "line": "internal/collector/access.go:644"
+            "line": "internal/collector/access.go:687"
           },
           {
             "role": "condition",
-            "line": "internal/collector/access.go:673"
+            "line": "internal/collector/access.go:716"
           },
           {
             "role": "condition",
-            "line": "internal/collector/access.go:680"
+            "line": "internal/collector/access.go:723"
           },
           {
             "role": "assign",
-            "line": "internal/collector/access.go:681"
+            "line": "internal/collector/access.go:724"
           }
         ],
         "gaps": [
-          "internal/collector/access.go:385",
+          "internal/collector/access.go:428",
           "internal/collector/collector.go:171"
         ]
       },
@@ -12056,59 +12056,59 @@
           },
           {
             "role": "input",
-            "line": "internal/collector/access.go:454"
+            "line": "internal/collector/access.go:497"
           },
           {
             "role": "condition",
-            "line": "internal/collector/access.go:459"
+            "line": "internal/collector/access.go:502"
           },
           {
             "role": "condition",
-            "line": "internal/collector/access.go:569"
+            "line": "internal/collector/access.go:612"
           },
           {
             "role": "condition",
-            "line": "internal/collector/access.go:574"
+            "line": "internal/collector/access.go:617"
           },
           {
             "role": "input",
-            "line": "internal/collector/access.go:577"
+            "line": "internal/collector/access.go:620"
           },
           {
             "role": "condition",
-            "line": "internal/collector/access.go:585"
+            "line": "internal/collector/access.go:628"
           },
           {
             "role": "condition",
-            "line": "internal/collector/access.go:586"
+            "line": "internal/collector/access.go:629"
           },
           {
             "role": "input",
-            "line": "internal/collector/access.go:587"
+            "line": "internal/collector/access.go:630"
           },
           {
             "role": "condition",
-            "line": "internal/collector/access.go:589"
+            "line": "internal/collector/access.go:632"
           },
           {
             "role": "input",
-            "line": "internal/collector/access.go:590"
+            "line": "internal/collector/access.go:633"
           },
           {
             "role": "condition",
-            "line": "internal/collector/access.go:644"
+            "line": "internal/collector/access.go:687"
           },
           {
             "role": "condition",
-            "line": "internal/collector/access.go:673"
+            "line": "internal/collector/access.go:716"
           },
           {
             "role": "assign",
-            "line": "internal/collector/access.go:679"
+            "line": "internal/collector/access.go:722"
           }
         ],
         "gaps": [
-          "internal/collector/access.go:385",
+          "internal/collector/access.go:428",
           "internal/collector/collector.go:171"
         ]
       },
@@ -12132,47 +12132,47 @@
           },
           {
             "role": "input",
-            "line": "internal/collector/access.go:454"
+            "line": "internal/collector/access.go:497"
           },
           {
             "role": "condition",
-            "line": "internal/collector/access.go:459"
+            "line": "internal/collector/access.go:502"
           },
           {
             "role": "condition",
-            "line": "internal/collector/access.go:546"
+            "line": "internal/collector/access.go:589"
           },
           {
             "role": "condition",
-            "line": "internal/collector/access.go:547"
+            "line": "internal/collector/access.go:590"
           },
           {
             "role": "input",
-            "line": "internal/collector/access.go:548"
+            "line": "internal/collector/access.go:591"
           },
           {
             "role": "condition",
-            "line": "internal/collector/access.go:549"
+            "line": "internal/collector/access.go:592"
           },
           {
             "role": "input",
-            "line": "internal/collector/access.go:550"
+            "line": "internal/collector/access.go:593"
           },
           {
             "role": "condition",
-            "line": "internal/collector/access.go:631"
+            "line": "internal/collector/access.go:674"
           },
           {
             "role": "condition",
-            "line": "internal/collector/access.go:632"
+            "line": "internal/collector/access.go:675"
           },
           {
             "role": "assign",
-            "line": "internal/collector/access.go:635"
+            "line": "internal/collector/access.go:678"
           }
         ],
         "gaps": [
-          "internal/collector/access.go:385",
+          "internal/collector/access.go:428",
           "internal/collector/collector.go:171"
         ]
       },
@@ -12196,23 +12196,23 @@
           },
           {
             "role": "condition",
-            "line": "internal/collector/access.go:459"
+            "line": "internal/collector/access.go:502"
           },
           {
             "role": "assign",
-            "line": "internal/collector/access.go:476"
+            "line": "internal/collector/access.go:519"
           },
           {
             "role": "condition",
-            "line": "internal/collector/access.go:484"
+            "line": "internal/collector/access.go:527"
           },
           {
             "role": "assign",
-            "line": "internal/collector/access.go:485"
+            "line": "internal/collector/access.go:528"
           }
         ],
         "gaps": [
-          "internal/collector/access.go:385",
+          "internal/collector/access.go:428",
           "internal/collector/collector.go:171"
         ]
       },
@@ -12236,23 +12236,23 @@
           },
           {
             "role": "condition",
-            "line": "internal/collector/access.go:459"
+            "line": "internal/collector/access.go:502"
           },
           {
             "role": "assign",
-            "line": "internal/collector/access.go:476"
+            "line": "internal/collector/access.go:519"
           },
           {
             "role": "condition",
-            "line": "internal/collector/access.go:484"
+            "line": "internal/collector/access.go:527"
           },
           {
             "role": "assign",
-            "line": "internal/collector/access.go:485"
+            "line": "internal/collector/access.go:528"
           }
         ],
         "gaps": [
-          "internal/collector/access.go:385",
+          "internal/collector/access.go:428",
           "internal/collector/collector.go:171"
         ]
       },
@@ -12281,15 +12281,15 @@
           },
           {
             "role": "condition",
-            "line": "internal/collector/access.go:459"
+            "line": "internal/collector/access.go:502"
           },
           {
             "role": "assign",
-            "line": "internal/collector/access.go:476"
+            "line": "internal/collector/access.go:519"
           }
         ],
         "gaps": [
-          "internal/collector/access.go:385",
+          "internal/collector/access.go:428",
           "internal/collector/collector.go:171"
         ]
       },
@@ -12313,20 +12313,20 @@
           },
           {
             "role": "helper",
-            "line": "internal/collector/access.go:350",
-            "end": 358
+            "line": "internal/collector/access.go:393",
+            "end": 401
           },
           {
             "role": "condition",
-            "line": "internal/collector/access.go:459"
+            "line": "internal/collector/access.go:502"
           },
           {
             "role": "assign",
-            "line": "internal/collector/access.go:474"
+            "line": "internal/collector/access.go:517"
           }
         ],
         "gaps": [
-          "internal/collector/access.go:385",
+          "internal/collector/access.go:428",
           "internal/collector/collector.go:171"
         ]
       },
@@ -12350,20 +12350,20 @@
           },
           {
             "role": "helper",
-            "line": "internal/collector/access.go:350",
-            "end": 358
+            "line": "internal/collector/access.go:393",
+            "end": 401
           },
           {
             "role": "condition",
-            "line": "internal/collector/access.go:459"
+            "line": "internal/collector/access.go:502"
           },
           {
             "role": "assign",
-            "line": "internal/collector/access.go:474"
+            "line": "internal/collector/access.go:517"
           }
         ],
         "gaps": [
-          "internal/collector/access.go:385",
+          "internal/collector/access.go:428",
           "internal/collector/collector.go:171"
         ]
       },
@@ -12387,15 +12387,15 @@
           },
           {
             "role": "condition",
-            "line": "internal/collector/access.go:459"
+            "line": "internal/collector/access.go:502"
           },
           {
             "role": "assign",
-            "line": "internal/collector/access.go:474"
+            "line": "internal/collector/access.go:517"
           }
         ],
         "gaps": [
-          "internal/collector/access.go:385",
+          "internal/collector/access.go:428",
           "internal/collector/collector.go:171"
         ]
       },
@@ -12424,15 +12424,15 @@
           },
           {
             "role": "condition",
-            "line": "internal/collector/access.go:459"
+            "line": "internal/collector/access.go:502"
           },
           {
             "role": "assign",
-            "line": "internal/collector/access.go:475"
+            "line": "internal/collector/access.go:518"
           }
         ],
         "gaps": [
-          "internal/collector/access.go:385",
+          "internal/collector/access.go:428",
           "internal/collector/collector.go:171"
         ]
       },
@@ -12461,19 +12461,19 @@
           },
           {
             "role": "condition",
-            "line": "internal/collector/access.go:459"
+            "line": "internal/collector/access.go:502"
           },
           {
             "role": "condition",
-            "line": "internal/collector/access.go:490"
+            "line": "internal/collector/access.go:533"
           },
           {
             "role": "assign",
-            "line": "internal/collector/access.go:491"
+            "line": "internal/collector/access.go:534"
           }
         ],
         "gaps": [
-          "internal/collector/access.go:385",
+          "internal/collector/access.go:428",
           "internal/collector/collector.go:171"
         ]
       },
@@ -12497,15 +12497,15 @@
           },
           {
             "role": "condition",
-            "line": "internal/collector/access.go:459"
+            "line": "internal/collector/access.go:502"
           },
           {
             "role": "assign",
-            "line": "internal/collector/access.go:474"
+            "line": "internal/collector/access.go:517"
           }
         ],
         "gaps": [
-          "internal/collector/access.go:385",
+          "internal/collector/access.go:428",
           "internal/collector/collector.go:171"
         ]
       },
@@ -12529,35 +12529,35 @@
           },
           {
             "role": "condition",
-            "line": "internal/collector/access.go:459"
+            "line": "internal/collector/access.go:502"
           },
           {
             "role": "input",
-            "line": "internal/collector/access.go:478"
+            "line": "internal/collector/access.go:521"
           },
           {
             "role": "condition",
-            "line": "internal/collector/access.go:479"
+            "line": "internal/collector/access.go:522"
           },
           {
             "role": "assign",
-            "line": "internal/collector/access.go:482"
+            "line": "internal/collector/access.go:525"
           },
           {
             "role": "condition",
-            "line": "internal/collector/access.go:493"
+            "line": "internal/collector/access.go:536"
           },
           {
             "role": "input",
-            "line": "internal/collector/access.go:496"
+            "line": "internal/collector/access.go:539"
           },
           {
             "role": "assign",
-            "line": "internal/collector/access.go:518"
+            "line": "internal/collector/access.go:561"
           }
         ],
         "gaps": [
-          "internal/collector/access.go:385",
+          "internal/collector/access.go:428",
           "internal/collector/collector.go:171"
         ]
       },
@@ -12581,31 +12581,31 @@
           },
           {
             "role": "condition",
-            "line": "internal/collector/access.go:459"
+            "line": "internal/collector/access.go:502"
           },
           {
             "role": "input",
-            "line": "internal/collector/access.go:478"
+            "line": "internal/collector/access.go:521"
           },
           {
             "role": "condition",
-            "line": "internal/collector/access.go:479"
+            "line": "internal/collector/access.go:522"
           },
           {
             "role": "input",
-            "line": "internal/collector/access.go:482"
+            "line": "internal/collector/access.go:525"
           },
           {
             "role": "condition",
-            "line": "internal/collector/access.go:493"
+            "line": "internal/collector/access.go:536"
           },
           {
             "role": "assign",
-            "line": "internal/collector/access.go:499"
+            "line": "internal/collector/access.go:542"
           }
         ],
         "gaps": [
-          "internal/collector/access.go:385",
+          "internal/collector/access.go:428",
           "internal/collector/collector.go:171"
         ]
       },
@@ -12629,31 +12629,31 @@
           },
           {
             "role": "condition",
-            "line": "internal/collector/access.go:459"
+            "line": "internal/collector/access.go:502"
           },
           {
             "role": "input",
-            "line": "internal/collector/access.go:478"
+            "line": "internal/collector/access.go:521"
           },
           {
             "role": "condition",
-            "line": "internal/collector/access.go:479"
+            "line": "internal/collector/access.go:522"
           },
           {
             "role": "input",
-            "line": "internal/collector/access.go:482"
+            "line": "internal/collector/access.go:525"
           },
           {
             "role": "condition",
-            "line": "internal/collector/access.go:493"
+            "line": "internal/collector/access.go:536"
           },
           {
             "role": "assign",
-            "line": "internal/collector/access.go:497"
+            "line": "internal/collector/access.go:540"
           }
         ],
         "gaps": [
-          "internal/collector/access.go:385",
+          "internal/collector/access.go:428",
           "internal/collector/collector.go:171"
         ]
       },
@@ -12677,31 +12677,31 @@
           },
           {
             "role": "condition",
-            "line": "internal/collector/access.go:459"
+            "line": "internal/collector/access.go:502"
           },
           {
             "role": "input",
-            "line": "internal/collector/access.go:478"
+            "line": "internal/collector/access.go:521"
           },
           {
             "role": "condition",
-            "line": "internal/collector/access.go:479"
+            "line": "internal/collector/access.go:522"
           },
           {
             "role": "input",
-            "line": "internal/collector/access.go:482"
+            "line": "internal/collector/access.go:525"
           },
           {
             "role": "condition",
-            "line": "internal/collector/access.go:493"
+            "line": "internal/collector/access.go:536"
           },
           {
             "role": "assign",
-            "line": "internal/collector/access.go:497"
+            "line": "internal/collector/access.go:540"
           }
         ],
         "gaps": [
-          "internal/collector/access.go:385",
+          "internal/collector/access.go:428",
           "internal/collector/collector.go:171"
         ]
       },
@@ -12725,31 +12725,31 @@
           },
           {
             "role": "condition",
-            "line": "internal/collector/access.go:459"
+            "line": "internal/collector/access.go:502"
           },
           {
             "role": "input",
-            "line": "internal/collector/access.go:478"
+            "line": "internal/collector/access.go:521"
           },
           {
             "role": "condition",
-            "line": "internal/collector/access.go:479"
+            "line": "internal/collector/access.go:522"
           },
           {
             "role": "input",
-            "line": "internal/collector/access.go:482"
+            "line": "internal/collector/access.go:525"
           },
           {
             "role": "condition",
-            "line": "internal/collector/access.go:493"
+            "line": "internal/collector/access.go:536"
           },
           {
             "role": "assign",
-            "line": "internal/collector/access.go:497"
+            "line": "internal/collector/access.go:540"
           }
         ],
         "gaps": [
-          "internal/collector/access.go:385",
+          "internal/collector/access.go:428",
           "internal/collector/collector.go:171"
         ]
       },
@@ -12779,32 +12779,32 @@
           },
           {
             "role": "condition",
-            "line": "internal/collector/access.go:459"
+            "line": "internal/collector/access.go:502"
           },
           {
             "role": "input",
-            "line": "internal/collector/access.go:478"
+            "line": "internal/collector/access.go:521"
           },
           {
             "role": "condition",
-            "line": "internal/collector/access.go:479"
+            "line": "internal/collector/access.go:522"
           },
           {
             "role": "input",
-            "line": "internal/collector/access.go:482"
+            "line": "internal/collector/access.go:525"
           },
           {
             "role": "condition",
-            "line": "internal/collector/access.go:493"
+            "line": "internal/collector/access.go:536"
           },
           {
             "role": "assign",
-            "line": "internal/collector/access.go:498"
+            "line": "internal/collector/access.go:541"
           }
         ],
         "gaps": [
-          "internal/collector/access.go:385",
-          "internal/collector/access.go:512",
+          "internal/collector/access.go:428",
+          "internal/collector/access.go:555",
           "internal/collector/collector.go:171"
         ]
       },
@@ -12828,31 +12828,31 @@
           },
           {
             "role": "condition",
-            "line": "internal/collector/access.go:459"
+            "line": "internal/collector/access.go:502"
           },
           {
             "role": "input",
-            "line": "internal/collector/access.go:478"
+            "line": "internal/collector/access.go:521"
           },
           {
             "role": "condition",
-            "line": "internal/collector/access.go:479"
+            "line": "internal/collector/access.go:522"
           },
           {
             "role": "input",
-            "line": "internal/collector/access.go:482"
+            "line": "internal/collector/access.go:525"
           },
           {
             "role": "condition",
-            "line": "internal/collector/access.go:493"
+            "line": "internal/collector/access.go:536"
           },
           {
             "role": "assign",
-            "line": "internal/collector/access.go:497"
+            "line": "internal/collector/access.go:540"
           }
         ],
         "gaps": [
-          "internal/collector/access.go:385",
+          "internal/collector/access.go:428",
           "internal/collector/collector.go:171"
         ]
       },
@@ -12881,31 +12881,31 @@
           },
           {
             "role": "condition",
-            "line": "internal/collector/access.go:459"
+            "line": "internal/collector/access.go:502"
           },
           {
             "role": "input",
-            "line": "internal/collector/access.go:478"
+            "line": "internal/collector/access.go:521"
           },
           {
             "role": "condition",
-            "line": "internal/collector/access.go:479"
+            "line": "internal/collector/access.go:522"
           },
           {
             "role": "input",
-            "line": "internal/collector/access.go:482"
+            "line": "internal/collector/access.go:525"
           },
           {
             "role": "condition",
-            "line": "internal/collector/access.go:493"
+            "line": "internal/collector/access.go:536"
           },
           {
             "role": "assign",
-            "line": "internal/collector/access.go:498"
+            "line": "internal/collector/access.go:541"
           }
         ],
         "gaps": [
-          "internal/collector/access.go:385",
+          "internal/collector/access.go:428",
           "internal/collector/collector.go:171"
         ]
       },
@@ -12929,39 +12929,39 @@
           },
           {
             "role": "condition",
-            "line": "internal/collector/access.go:459"
-          },
-          {
-            "role": "input",
-            "line": "internal/collector/access.go:478"
-          },
-          {
-            "role": "condition",
-            "line": "internal/collector/access.go:479"
-          },
-          {
-            "role": "input",
-            "line": "internal/collector/access.go:482"
-          },
-          {
-            "role": "condition",
-            "line": "internal/collector/access.go:493"
-          },
-          {
-            "role": "condition",
-            "line": "internal/collector/access.go:501"
-          },
-          {
-            "role": "condition",
             "line": "internal/collector/access.go:502"
           },
           {
+            "role": "input",
+            "line": "internal/collector/access.go:521"
+          },
+          {
+            "role": "condition",
+            "line": "internal/collector/access.go:522"
+          },
+          {
+            "role": "input",
+            "line": "internal/collector/access.go:525"
+          },
+          {
+            "role": "condition",
+            "line": "internal/collector/access.go:536"
+          },
+          {
+            "role": "condition",
+            "line": "internal/collector/access.go:544"
+          },
+          {
+            "role": "condition",
+            "line": "internal/collector/access.go:545"
+          },
+          {
             "role": "assign",
-            "line": "internal/collector/access.go:503"
+            "line": "internal/collector/access.go:546"
           }
         ],
         "gaps": [
-          "internal/collector/access.go:385",
+          "internal/collector/access.go:428",
           "internal/collector/collector.go:171"
         ]
       },
@@ -12985,83 +12985,83 @@
           },
           {
             "role": "condition",
-            "line": "internal/collector/access.go:229"
+            "line": "internal/collector/access.go:272"
           },
           {
             "role": "input",
-            "line": "internal/collector/access.go:230"
+            "line": "internal/collector/access.go:273"
           },
           {
             "role": "condition",
-            "line": "internal/collector/access.go:231"
+            "line": "internal/collector/access.go:274"
           },
           {
             "role": "input",
-            "line": "internal/collector/access.go:232"
+            "line": "internal/collector/access.go:275"
           },
           {
             "role": "input",
-            "line": "internal/collector/access.go:234"
+            "line": "internal/collector/access.go:277"
           },
           {
             "role": "condition",
-            "line": "internal/collector/access.go:237"
+            "line": "internal/collector/access.go:280"
           },
           {
             "role": "input",
-            "line": "internal/collector/access.go:248"
+            "line": "internal/collector/access.go:291"
           },
           {
             "role": "condition",
-            "line": "internal/collector/access.go:249"
-          },
-          {
-            "role": "condition",
-            "line": "internal/collector/access.go:251"
-          },
-          {
-            "role": "condition",
-            "line": "internal/collector/access.go:254"
-          },
-          {
-            "role": "input",
-            "line": "internal/collector/access.go:255"
-          },
-          {
-            "role": "condition",
-            "line": "internal/collector/access.go:279"
-          },
-          {
-            "role": "condition",
-            "line": "internal/collector/access.go:288"
-          },
-          {
-            "role": "condition",
-            "line": "internal/collector/access.go:289"
-          },
-          {
-            "role": "input",
-            "line": "internal/collector/access.go:290"
-          },
-          {
-            "role": "input",
             "line": "internal/collector/access.go:292"
           },
           {
             "role": "condition",
-            "line": "internal/collector/access.go:459"
+            "line": "internal/collector/access.go:294"
           },
           {
             "role": "condition",
-            "line": "internal/collector/access.go:487"
+            "line": "internal/collector/access.go:297"
+          },
+          {
+            "role": "input",
+            "line": "internal/collector/access.go:298"
+          },
+          {
+            "role": "condition",
+            "line": "internal/collector/access.go:322"
+          },
+          {
+            "role": "condition",
+            "line": "internal/collector/access.go:331"
+          },
+          {
+            "role": "condition",
+            "line": "internal/collector/access.go:332"
+          },
+          {
+            "role": "input",
+            "line": "internal/collector/access.go:333"
+          },
+          {
+            "role": "input",
+            "line": "internal/collector/access.go:335"
+          },
+          {
+            "role": "condition",
+            "line": "internal/collector/access.go:502"
+          },
+          {
+            "role": "condition",
+            "line": "internal/collector/access.go:530"
           },
           {
             "role": "assign",
-            "line": "internal/collector/access.go:488"
+            "line": "internal/collector/access.go:531"
           }
         ],
         "gaps": [
-          "internal/collector/access.go:385",
+          "internal/collector/access.go:428",
           "internal/collector/collector.go:171"
         ]
       },
@@ -13090,15 +13090,15 @@
           },
           {
             "role": "condition",
-            "line": "internal/collector/access.go:459"
+            "line": "internal/collector/access.go:502"
           },
           {
             "role": "assign",
-            "line": "internal/collector/access.go:475"
+            "line": "internal/collector/access.go:518"
           }
         ],
         "gaps": [
-          "internal/collector/access.go:385",
+          "internal/collector/access.go:428",
           "internal/collector/collector.go:171"
         ]
       },
@@ -13122,15 +13122,15 @@
           },
           {
             "role": "condition",
-            "line": "internal/collector/access.go:459"
+            "line": "internal/collector/access.go:502"
           },
           {
             "role": "assign",
-            "line": "internal/collector/access.go:474"
+            "line": "internal/collector/access.go:517"
           }
         ],
         "gaps": [
-          "internal/collector/access.go:385",
+          "internal/collector/access.go:428",
           "internal/collector/collector.go:171"
         ]
       },
@@ -13158,59 +13158,59 @@
           },
           {
             "role": "input",
-            "line": "internal/collector/access.go:454"
+            "line": "internal/collector/access.go:497"
           },
           {
             "role": "condition",
-            "line": "internal/collector/access.go:459"
+            "line": "internal/collector/access.go:502"
           },
           {
             "role": "condition",
-            "line": "internal/collector/access.go:569"
+            "line": "internal/collector/access.go:612"
           },
           {
             "role": "condition",
-            "line": "internal/collector/access.go:574"
+            "line": "internal/collector/access.go:617"
           },
           {
             "role": "condition",
-            "line": "internal/collector/access.go:578"
+            "line": "internal/collector/access.go:621"
           },
           {
             "role": "condition",
-            "line": "internal/collector/access.go:579"
+            "line": "internal/collector/access.go:622"
           },
           {
             "role": "input",
-            "line": "internal/collector/access.go:580"
+            "line": "internal/collector/access.go:623"
           },
           {
             "role": "condition",
-            "line": "internal/collector/access.go:582"
+            "line": "internal/collector/access.go:625"
           },
           {
             "role": "input",
-            "line": "internal/collector/access.go:583"
+            "line": "internal/collector/access.go:626"
           },
           {
             "role": "condition",
-            "line": "internal/collector/access.go:644"
+            "line": "internal/collector/access.go:687"
           },
           {
             "role": "condition",
-            "line": "internal/collector/access.go:661"
+            "line": "internal/collector/access.go:704"
           },
           {
             "role": "condition",
-            "line": "internal/collector/access.go:668"
+            "line": "internal/collector/access.go:711"
           },
           {
             "role": "assign",
-            "line": "internal/collector/access.go:669"
+            "line": "internal/collector/access.go:712"
           }
         ],
         "gaps": [
-          "internal/collector/access.go:385",
+          "internal/collector/access.go:428",
           "internal/collector/collector.go:171"
         ]
       },
@@ -13238,59 +13238,59 @@
           },
           {
             "role": "input",
-            "line": "internal/collector/access.go:454"
+            "line": "internal/collector/access.go:497"
           },
           {
             "role": "condition",
-            "line": "internal/collector/access.go:459"
+            "line": "internal/collector/access.go:502"
           },
           {
             "role": "condition",
-            "line": "internal/collector/access.go:569"
+            "line": "internal/collector/access.go:612"
           },
           {
             "role": "condition",
-            "line": "internal/collector/access.go:574"
+            "line": "internal/collector/access.go:617"
           },
           {
             "role": "input",
-            "line": "internal/collector/access.go:577"
+            "line": "internal/collector/access.go:620"
           },
           {
             "role": "condition",
-            "line": "internal/collector/access.go:578"
+            "line": "internal/collector/access.go:621"
           },
           {
             "role": "condition",
-            "line": "internal/collector/access.go:579"
+            "line": "internal/collector/access.go:622"
           },
           {
             "role": "input",
-            "line": "internal/collector/access.go:580"
+            "line": "internal/collector/access.go:623"
           },
           {
             "role": "condition",
-            "line": "internal/collector/access.go:582"
+            "line": "internal/collector/access.go:625"
           },
           {
             "role": "input",
-            "line": "internal/collector/access.go:583"
+            "line": "internal/collector/access.go:626"
           },
           {
             "role": "condition",
-            "line": "internal/collector/access.go:644"
+            "line": "internal/collector/access.go:687"
           },
           {
             "role": "condition",
-            "line": "internal/collector/access.go:661"
+            "line": "internal/collector/access.go:704"
           },
           {
             "role": "assign",
-            "line": "internal/collector/access.go:667"
+            "line": "internal/collector/access.go:710"
           }
         ],
         "gaps": [
-          "internal/collector/access.go:385",
+          "internal/collector/access.go:428",
           "internal/collector/collector.go:171"
         ]
       },
@@ -13314,47 +13314,47 @@
           },
           {
             "role": "input",
-            "line": "internal/collector/access.go:456"
+            "line": "internal/collector/access.go:499"
           },
           {
             "role": "condition",
-            "line": "internal/collector/access.go:459"
+            "line": "internal/collector/access.go:502"
           },
           {
             "role": "condition",
-            "line": "internal/collector/access.go:564"
+            "line": "internal/collector/access.go:607"
           },
           {
             "role": "input",
-            "line": "internal/collector/access.go:565"
+            "line": "internal/collector/access.go:608"
           },
           {
             "role": "input",
-            "line": "internal/collector/access.go:604"
+            "line": "internal/collector/access.go:647"
           },
           {
             "role": "condition",
-            "line": "internal/collector/access.go:614"
+            "line": "internal/collector/access.go:657"
           },
           {
             "role": "condition",
-            "line": "internal/collector/access.go:615"
+            "line": "internal/collector/access.go:658"
           },
           {
             "role": "assign",
-            "line": "internal/collector/access.go:616"
+            "line": "internal/collector/access.go:659"
           },
           {
             "role": "condition",
-            "line": "internal/collector/access.go:619"
+            "line": "internal/collector/access.go:662"
           },
           {
             "role": "assign",
-            "line": "internal/collector/access.go:620"
+            "line": "internal/collector/access.go:663"
           }
         ],
         "gaps": [
-          "internal/collector/access.go:385",
+          "internal/collector/access.go:428",
           "internal/collector/collector.go:171"
         ]
       },
@@ -13378,103 +13378,103 @@
           },
           {
             "role": "condition",
-            "line": "internal/collector/access.go:229"
+            "line": "internal/collector/access.go:272"
           },
           {
             "role": "condition",
-            "line": "internal/collector/access.go:231"
+            "line": "internal/collector/access.go:274"
           },
           {
             "role": "input",
-            "line": "internal/collector/access.go:232"
+            "line": "internal/collector/access.go:275"
           },
           {
             "role": "condition",
-            "line": "internal/collector/access.go:237"
+            "line": "internal/collector/access.go:280"
           },
           {
             "role": "input",
-            "line": "internal/collector/access.go:248"
+            "line": "internal/collector/access.go:291"
           },
           {
             "role": "condition",
-            "line": "internal/collector/access.go:249"
+            "line": "internal/collector/access.go:292"
           },
           {
             "role": "condition",
-            "line": "internal/collector/access.go:251"
+            "line": "internal/collector/access.go:294"
           },
           {
             "role": "condition",
-            "line": "internal/collector/access.go:254"
+            "line": "internal/collector/access.go:297"
           },
           {
             "role": "input",
-            "line": "internal/collector/access.go:255"
+            "line": "internal/collector/access.go:298"
           },
           {
             "role": "condition",
-            "line": "internal/collector/access.go:279"
+            "line": "internal/collector/access.go:322"
           },
           {
             "role": "condition",
-            "line": "internal/collector/access.go:288"
+            "line": "internal/collector/access.go:331"
           },
           {
             "role": "condition",
-            "line": "internal/collector/access.go:289"
+            "line": "internal/collector/access.go:332"
           },
           {
             "role": "input",
-            "line": "internal/collector/access.go:290"
+            "line": "internal/collector/access.go:333"
           },
           {
             "role": "input",
-            "line": "internal/collector/access.go:454"
+            "line": "internal/collector/access.go:497"
           },
           {
             "role": "input",
-            "line": "internal/collector/access.go:457"
+            "line": "internal/collector/access.go:500"
           },
           {
             "role": "condition",
-            "line": "internal/collector/access.go:459"
+            "line": "internal/collector/access.go:502"
           },
           {
             "role": "condition",
-            "line": "internal/collector/access.go:569"
+            "line": "internal/collector/access.go:612"
           },
           {
             "role": "condition",
-            "line": "internal/collector/access.go:574"
+            "line": "internal/collector/access.go:617"
           },
           {
             "role": "input",
-            "line": "internal/collector/access.go:577"
+            "line": "internal/collector/access.go:620"
           },
           {
             "role": "input",
-            "line": "internal/collector/access.go:595"
+            "line": "internal/collector/access.go:638"
           },
           {
             "role": "condition",
-            "line": "internal/collector/access.go:644"
+            "line": "internal/collector/access.go:687"
           },
           {
             "role": "condition",
-            "line": "internal/collector/access.go:685"
+            "line": "internal/collector/access.go:728"
           },
           {
             "role": "condition",
-            "line": "internal/collector/access.go:688"
+            "line": "internal/collector/access.go:731"
           },
           {
             "role": "assign",
-            "line": "internal/collector/access.go:689"
+            "line": "internal/collector/access.go:732"
           }
         ],
         "gaps": [
-          "internal/collector/access.go:385",
+          "internal/collector/access.go:428",
           "internal/collector/collector.go:171"
         ]
       },
@@ -13498,39 +13498,39 @@
           },
           {
             "role": "input",
-            "line": "internal/collector/access.go:454"
+            "line": "internal/collector/access.go:497"
           },
           {
             "role": "condition",
-            "line": "internal/collector/access.go:459"
+            "line": "internal/collector/access.go:502"
           },
           {
             "role": "condition",
-            "line": "internal/collector/access.go:569"
+            "line": "internal/collector/access.go:612"
           },
           {
             "role": "condition",
-            "line": "internal/collector/access.go:574"
+            "line": "internal/collector/access.go:617"
           },
           {
             "role": "input",
-            "line": "internal/collector/access.go:577"
+            "line": "internal/collector/access.go:620"
           },
           {
             "role": "condition",
-            "line": "internal/collector/access.go:644"
+            "line": "internal/collector/access.go:687"
           },
           {
             "role": "condition",
-            "line": "internal/collector/access.go:657"
+            "line": "internal/collector/access.go:700"
           },
           {
             "role": "assign",
-            "line": "internal/collector/access.go:658"
+            "line": "internal/collector/access.go:701"
           }
         ],
         "gaps": [
-          "internal/collector/access.go:385",
+          "internal/collector/access.go:428",
           "internal/collector/collector.go:171"
         ]
       },
@@ -13554,51 +13554,51 @@
           },
           {
             "role": "input",
-            "line": "internal/collector/access.go:454"
+            "line": "internal/collector/access.go:497"
           },
           {
             "role": "condition",
-            "line": "internal/collector/access.go:459"
+            "line": "internal/collector/access.go:502"
           },
           {
             "role": "condition",
-            "line": "internal/collector/access.go:569"
+            "line": "internal/collector/access.go:612"
           },
           {
             "role": "condition",
-            "line": "internal/collector/access.go:574"
+            "line": "internal/collector/access.go:617"
           },
           {
             "role": "input",
-            "line": "internal/collector/access.go:577"
+            "line": "internal/collector/access.go:620"
           },
           {
             "role": "input",
-            "line": "internal/collector/access.go:604"
+            "line": "internal/collector/access.go:647"
           },
           {
             "role": "condition",
-            "line": "internal/collector/access.go:622"
+            "line": "internal/collector/access.go:665"
           },
           {
             "role": "condition",
-            "line": "internal/collector/access.go:623"
+            "line": "internal/collector/access.go:666"
           },
           {
             "role": "assign",
-            "line": "internal/collector/access.go:624"
+            "line": "internal/collector/access.go:667"
           },
           {
             "role": "condition",
-            "line": "internal/collector/access.go:627"
+            "line": "internal/collector/access.go:670"
           },
           {
             "role": "assign",
-            "line": "internal/collector/access.go:628"
+            "line": "internal/collector/access.go:671"
           }
         ],
         "gaps": [
-          "internal/collector/access.go:385",
+          "internal/collector/access.go:428",
           "internal/collector/collector.go:171"
         ]
       },
@@ -13622,35 +13622,35 @@
           },
           {
             "role": "input",
-            "line": "internal/collector/access.go:452"
+            "line": "internal/collector/access.go:495"
           },
           {
             "role": "condition",
-            "line": "internal/collector/access.go:459"
+            "line": "internal/collector/access.go:502"
           },
           {
             "role": "input",
-            "line": "internal/collector/access.go:473"
+            "line": "internal/collector/access.go:516"
           },
           {
             "role": "input",
-            "line": "internal/collector/access.go:520"
+            "line": "internal/collector/access.go:563"
           },
           {
             "role": "condition",
-            "line": "internal/collector/access.go:599"
+            "line": "internal/collector/access.go:642"
           },
           {
             "role": "input",
-            "line": "internal/collector/access.go:600"
+            "line": "internal/collector/access.go:643"
           },
           {
             "role": "assign",
-            "line": "internal/collector/access.go:601"
+            "line": "internal/collector/access.go:644"
           }
         ],
         "gaps": [
-          "internal/collector/access.go:385",
+          "internal/collector/access.go:428",
           "internal/collector/collector.go:171"
         ]
       },
@@ -14324,32 +14324,32 @@
         "code": [
           {
             "role": "input",
-            "line": "internal/collector/access.go:363"
+            "line": "internal/collector/access.go:406"
           },
           {
             "role": "input",
-            "line": "internal/collector/access.go:365"
+            "line": "internal/collector/access.go:408"
           },
           {
             "role": "input",
-            "line": "internal/collector/access.go:366"
+            "line": "internal/collector/access.go:409"
           },
           {
             "role": "condition",
-            "line": "internal/collector/access.go:367"
+            "line": "internal/collector/access.go:410"
           },
           {
             "role": "assign",
-            "line": "internal/collector/access.go:370"
+            "line": "internal/collector/access.go:413"
           },
           {
             "role": "helper",
-            "line": "internal/collector/access.go:391",
-            "end": 429
+            "line": "internal/collector/access.go:434",
+            "end": 472
           }
         ],
         "gaps": [
-          "internal/collector/access.go:368"
+          "internal/collector/access.go:411"
         ]
       },
       "/zero_trust/groups/groups_present": {
@@ -14372,27 +14372,27 @@
           },
           {
             "role": "input",
-            "line": "internal/collector/access.go:393"
+            "line": "internal/collector/access.go:436"
           },
           {
             "role": "condition",
-            "line": "internal/collector/access.go:396"
+            "line": "internal/collector/access.go:439"
           },
           {
             "role": "input",
-            "line": "internal/collector/access.go:398"
+            "line": "internal/collector/access.go:441"
           },
           {
             "role": "input",
-            "line": "internal/collector/access.go:410"
+            "line": "internal/collector/access.go:453"
           },
           {
             "role": "assign",
-            "line": "internal/collector/access.go:411"
+            "line": "internal/collector/access.go:454"
           }
         ],
         "gaps": [
-          "internal/collector/access.go:368",
+          "internal/collector/access.go:411",
           "internal/collector/collector.go:171"
         ]
       },
@@ -14420,39 +14420,39 @@
           },
           {
             "role": "input",
-            "line": "internal/collector/access.go:394"
+            "line": "internal/collector/access.go:437"
           },
           {
             "role": "condition",
-            "line": "internal/collector/access.go:396"
+            "line": "internal/collector/access.go:439"
           },
           {
             "role": "condition",
-            "line": "internal/collector/access.go:399"
+            "line": "internal/collector/access.go:442"
           },
           {
             "role": "condition",
-            "line": "internal/collector/access.go:406"
+            "line": "internal/collector/access.go:449"
           },
           {
             "role": "input",
-            "line": "internal/collector/access.go:407"
+            "line": "internal/collector/access.go:450"
           },
           {
             "role": "condition",
-            "line": "internal/collector/access.go:417"
+            "line": "internal/collector/access.go:460"
           },
           {
             "role": "condition",
-            "line": "internal/collector/access.go:425"
+            "line": "internal/collector/access.go:468"
           },
           {
             "role": "assign",
-            "line": "internal/collector/access.go:426"
+            "line": "internal/collector/access.go:469"
           }
         ],
         "gaps": [
-          "internal/collector/access.go:368",
+          "internal/collector/access.go:411",
           "internal/collector/collector.go:171"
         ]
       },
@@ -14480,43 +14480,43 @@
           },
           {
             "role": "input",
-            "line": "internal/collector/access.go:393"
+            "line": "internal/collector/access.go:436"
           },
           {
             "role": "input",
-            "line": "internal/collector/access.go:394"
+            "line": "internal/collector/access.go:437"
           },
           {
             "role": "condition",
-            "line": "internal/collector/access.go:396"
+            "line": "internal/collector/access.go:439"
           },
           {
             "role": "input",
-            "line": "internal/collector/access.go:398"
+            "line": "internal/collector/access.go:441"
           },
           {
             "role": "condition",
-            "line": "internal/collector/access.go:399"
+            "line": "internal/collector/access.go:442"
           },
           {
             "role": "condition",
-            "line": "internal/collector/access.go:406"
+            "line": "internal/collector/access.go:449"
           },
           {
             "role": "input",
-            "line": "internal/collector/access.go:407"
+            "line": "internal/collector/access.go:450"
           },
           {
             "role": "condition",
-            "line": "internal/collector/access.go:417"
+            "line": "internal/collector/access.go:460"
           },
           {
             "role": "assign",
-            "line": "internal/collector/access.go:424"
+            "line": "internal/collector/access.go:467"
           }
         ],
         "gaps": [
-          "internal/collector/access.go:368",
+          "internal/collector/access.go:411",
           "internal/collector/collector.go:171"
         ]
       },
@@ -14540,15 +14540,15 @@
           },
           {
             "role": "condition",
-            "line": "internal/collector/access.go:396"
+            "line": "internal/collector/access.go:439"
           },
           {
             "role": "assign",
-            "line": "internal/collector/access.go:398"
+            "line": "internal/collector/access.go:441"
           }
         ],
         "gaps": [
-          "internal/collector/access.go:368",
+          "internal/collector/access.go:411",
           "internal/collector/collector.go:171"
         ]
       },
@@ -14572,15 +14572,15 @@
           },
           {
             "role": "condition",
-            "line": "internal/collector/access.go:396"
+            "line": "internal/collector/access.go:439"
           },
           {
             "role": "assign",
-            "line": "internal/collector/access.go:398"
+            "line": "internal/collector/access.go:441"
           }
         ],
         "gaps": [
-          "internal/collector/access.go:368",
+          "internal/collector/access.go:411",
           "internal/collector/collector.go:171"
         ]
       },
@@ -14609,15 +14609,15 @@
           },
           {
             "role": "condition",
-            "line": "internal/collector/access.go:396"
+            "line": "internal/collector/access.go:439"
           },
           {
             "role": "assign",
-            "line": "internal/collector/access.go:398"
+            "line": "internal/collector/access.go:441"
           }
         ],
         "gaps": [
-          "internal/collector/access.go:368",
+          "internal/collector/access.go:411",
           "internal/collector/collector.go:171"
         ]
       },
@@ -14641,20 +14641,20 @@
           },
           {
             "role": "helper",
-            "line": "internal/collector/access.go:133",
-            "end": 142
+            "line": "internal/collector/access.go:176",
+            "end": 185
           },
           {
             "role": "condition",
-            "line": "internal/collector/access.go:396"
+            "line": "internal/collector/access.go:439"
           },
           {
             "role": "assign",
-            "line": "internal/collector/access.go:398"
+            "line": "internal/collector/access.go:441"
           }
         ],
         "gaps": [
-          "internal/collector/access.go:368",
+          "internal/collector/access.go:411",
           "internal/collector/collector.go:171"
         ]
       },
@@ -14678,31 +14678,31 @@
           },
           {
             "role": "input",
-            "line": "internal/collector/access.go:393"
+            "line": "internal/collector/access.go:436"
           },
           {
             "role": "condition",
-            "line": "internal/collector/access.go:396"
+            "line": "internal/collector/access.go:439"
           },
           {
             "role": "input",
-            "line": "internal/collector/access.go:398"
+            "line": "internal/collector/access.go:441"
           },
           {
             "role": "condition",
-            "line": "internal/collector/access.go:412"
+            "line": "internal/collector/access.go:455"
           },
           {
             "role": "input",
-            "line": "internal/collector/access.go:413"
+            "line": "internal/collector/access.go:456"
           },
           {
             "role": "assign",
-            "line": "internal/collector/access.go:414"
+            "line": "internal/collector/access.go:457"
           }
         ],
         "gaps": [
-          "internal/collector/access.go:368",
+          "internal/collector/access.go:411",
           "internal/collector/collector.go:171"
         ]
       },
@@ -16184,32 +16184,32 @@
         "code": [
           {
             "role": "input",
-            "line": "internal/collector/access.go:363"
+            "line": "internal/collector/access.go:406"
           },
           {
             "role": "input",
-            "line": "internal/collector/access.go:373"
+            "line": "internal/collector/access.go:416"
           },
           {
             "role": "condition",
-            "line": "internal/collector/access.go:374"
+            "line": "internal/collector/access.go:417"
           },
           {
             "role": "condition",
-            "line": "internal/collector/access.go:379"
+            "line": "internal/collector/access.go:422"
           },
           {
             "role": "assign",
-            "line": "internal/collector/access.go:380"
+            "line": "internal/collector/access.go:423"
           },
           {
             "role": "helper",
-            "line": "internal/collector/access.go:431",
-            "end": 448
+            "line": "internal/collector/access.go:474",
+            "end": 491
           }
         ],
         "gaps": [
-          "internal/collector/access.go:377"
+          "internal/collector/access.go:420"
         ]
       },
       "/zero_trust/policies/reusable_count": {
@@ -16232,35 +16232,35 @@
           },
           {
             "role": "input",
-            "line": "internal/collector/access.go:432"
+            "line": "internal/collector/access.go:475"
           },
           {
             "role": "condition",
-            "line": "internal/collector/access.go:433"
+            "line": "internal/collector/access.go:476"
           },
           {
             "role": "condition",
-            "line": "internal/collector/access.go:434"
+            "line": "internal/collector/access.go:477"
           },
           {
             "role": "condition",
-            "line": "internal/collector/access.go:437"
+            "line": "internal/collector/access.go:480"
           },
           {
             "role": "input",
-            "line": "internal/collector/access.go:438"
+            "line": "internal/collector/access.go:481"
           },
           {
             "role": "condition",
-            "line": "internal/collector/access.go:442"
+            "line": "internal/collector/access.go:485"
           },
           {
             "role": "assign",
-            "line": "internal/collector/access.go:446"
+            "line": "internal/collector/access.go:489"
           }
         ],
         "gaps": [
-          "internal/collector/access.go:377",
+          "internal/collector/access.go:420",
           "internal/collector/collector.go:171"
         ]
       },
@@ -21257,356 +21257,356 @@
     "internal/collector/access.go:32": "\t}",
     "internal/collector/access.go:33": "\treturn \u0026v.yes",
     "internal/collector/access.go:34": "}",
-    "internal/collector/access.go:133": "func ruleKinds(lists ...[]cloudflare.AccessRule) []string {",
-    "internal/collector/access.go:134": "\tkinds := []string{}",
-    "internal/collector/access.go:135": "\tfor _, rule := range slices.Concat(lists...) {",
-    "internal/collector/access.go:136": "\t\tif kind := rule.Kind(); kind != \"\" \u0026\u0026 !slices.Contains(kinds, kind) {",
-    "internal/collector/access.go:137": "\t\t\tkinds = append(kinds, kind)",
-    "internal/collector/access.go:138": "\t\t}",
-    "internal/collector/access.go:139": "\t}",
-    "internal/collector/access.go:140": "\tslices.Sort(kinds)",
-    "internal/collector/access.go:141": "\treturn kinds",
-    "internal/collector/access.go:142": "}",
-    "internal/collector/access.go:229": "\tif app.SessionDuration == nil {",
-    "internal/collector/access.go:230": "\t\tf.sessionDoubt = apps.Missing(\"an application's session_duration\")",
-    "internal/collector/access.go:231": "\t} else if m, ok := minutes(*app.SessionDuration); ok {",
-    "internal/collector/access.go:232": "\t\tf.session = m",
-    "internal/collector/access.go:234": "\t\tf.sessionDoubt = apps.Invalid(\"session_duration\", \"is not a duration\")",
-    "internal/collector/access.go:237": "\tif app.Policies == nil {",
-    "internal/collector/access.go:248": "\tvar allow []cloudflare.AccessPolicy",
-    "internal/collector/access.go:249": "\tfor _, p := range *app.Policies {",
-    "internal/collector/access.go:251": "\t\tswitch p.Decision {",
-    "internal/collector/access.go:254": "\t\tcase \"allow\":",
-    "internal/collector/access.go:255": "\t\t\tallow = append(allow, p)",
-    "internal/collector/access.go:279": "\tfor _, p := range allow {",
-    "internal/collector/access.go:288": "\t\tif p.SessionDuration != nil {",
-    "internal/collector/access.go:289": "\t\t\tif m, ok := minutes(*p.SessionDuration); ok {",
-    "internal/collector/access.go:290": "\t\t\t\tf.session = max(f.session, m)",
-    "internal/collector/access.go:292": "\t\t\t\tf.sessionDoubt = apps.Invalid(\"a policy's session_duration\", \"is not a duration\")",
-    "internal/collector/access.go:350": "func hostnames(app cloudflare.AccessApp) []string {",
-    "internal/collector/access.go:351": "\tif app.SelfHostedDomains != nil {",
-    "internal/collector/access.go:352": "\t\treturn slices.Clone(app.SelfHostedDomains)",
-    "internal/collector/access.go:353": "\t}",
-    "internal/collector/access.go:354": "\tif host, _, _ := strings.Cut(app.Domain, \"/\"); host != \"\" {",
-    "internal/collector/access.go:355": "\t\treturn []string{host}",
-    "internal/collector/access.go:356": "\t}",
-    "internal/collector/access.go:357": "\treturn []string{}",
-    "internal/collector/access.go:358": "}",
-    "internal/collector/access.go:363": "\taudit := level.AtLeast(componentsdk.LevelAudit)",
-    "internal/collector/access.go:365": "\tgroups, groupsErr := client.ListAccessGroups(ctx)",
-    "internal/collector/access.go:366": "\tindex := newGroupIndex(groups, groupsErr)",
-    "internal/collector/access.go:367": "\tif groupsErr != nil {",
-    "internal/collector/access.go:368": "\t\tgaps.notCollected(groupsErr, \"/zero_trust/groups\")",
-    "internal/collector/access.go:370": "\t\tout.Groups = rollUpGroups(groups, index, audit, gaps)",
-    "internal/collector/access.go:373": "\tpolicies, err := client.ListAccessPolicies(ctx)",
-    "internal/collector/access.go:374": "\tswitch {",
-    "internal/collector/access.go:377": "\t\t\tgaps.notCollected(err, \"/zero_trust/policies\")",
-    "internal/collector/access.go:379": "\tcase audit:",
-    "internal/collector/access.go:380": "\t\tout.Policies = rollUpPolicies(policies, gaps)",
-    "internal/collector/access.go:383": "\tapps, err := client.ListAccessApps(ctx)",
-    "internal/collector/access.go:384": "\tif err != nil {",
-    "internal/collector/access.go:385": "\t\tgaps.notCollected(err, \"/zero_trust/applications\")",
-    "internal/collector/access.go:388": "\tout.Applications = rollUpApplications(apps, index, audit, orgRequiresMFA, gaps)",
-    "internal/collector/access.go:391": "func rollUpGroups(groups *cloudflare.AccessGroups, index *groupIndex, audit bool, gaps gapLog) *Groups {",
-    "internal/collector/access.go:392": "\tconst at = \"/zero_trust/groups\"",
-    "internal/collector/access.go:393": "\trows := make([]Group, len(groups.Items))",
-    "internal/collector/access.go:394": "\tmapped, unknown := 0, 0",
-    "internal/collector/access.go:395": "\tvar doubt error",
-    "internal/collector/access.go:396": "\tfor i, g := range groups.Items {",
-    "internal/collector/access.go:397": "\t\tv := index.mapped(groups.Answer, g.Include, g.Require, map[string]bool{g.ID: true})",
-    "internal/collector/access.go:398": "\t\trows[i] = Group{ID: g.ID, Name: g.Name, RuleKinds: ruleKinds(g.Include, g.Require, g.Exclude), NamesIdentityProviderGroup: v.value()}",
-    "internal/collector/access.go:399": "\t\tswitch {",
-    "internal/collector/access.go:400": "\t\tcase !v.known():",
-    "internal/collector/access.go:401": "\t\t\tunknown++",
-    "internal/collector/access.go:402": "\t\t\tdoubt = v.cause",
-    "internal/collector/access.go:403": "\t\t\tif audit {",
-    "internal/collector/access.go:404": "\t\t\t\tgaps.notCollected(v.cause, fmt.Sprintf(\"%s/inventory/%d/names_identity_provider_group\", at, i))",
-    "internal/collector/access.go:405": "\t\t\t}",
-    "internal/collector/access.go:406": "\t\tcase v.yes:",
-    "internal/collector/access.go:407": "\t\t\tmapped++",
-    "internal/collector/access.go:408": "\t\t}",
-    "internal/collector/access.go:409": "\t}",
-    "internal/collector/access.go:410": "\tpresent := len(rows) \u003e 0",
-    "internal/collector/access.go:411": "\tout := \u0026Groups{GroupsPresent: present}",
-    "internal/collector/access.go:412": "\tif audit {",
-    "internal/collector/access.go:413": "\t\ttotal := len(rows)",
-    "internal/collector/access.go:414": "\t\tout.TotalCount = \u0026total",
-    "internal/collector/access.go:415": "\t\tout.Inventory = rows",
-    "internal/collector/access.go:416": "\t}",
-    "internal/collector/access.go:417": "\tif unknown \u003e 0 {",
-    "internal/collector/access.go:418": "\t\tgaps.partial(at+\"/identity_provider_mapped_pct\", unknown, doubt)",
-    "internal/collector/access.go:419": "\t\tif audit {",
-    "internal/collector/access.go:420": "\t\t\tgaps.partial(at+\"/identity_provider_mapped_count\", unknown, doubt)",
-    "internal/collector/access.go:421": "\t\t}",
-    "internal/collector/access.go:422": "\t\treturn out",
-    "internal/collector/access.go:423": "\t}",
-    "internal/collector/access.go:424": "\tout.IdentityProviderMappedPct = componentsdk.Percent(mapped, len(rows), componentsdk.RoundDown)",
-    "internal/collector/access.go:425": "\tif audit {",
-    "internal/collector/access.go:426": "\t\tout.IdentityProviderMappedCount = \u0026mapped",
-    "internal/collector/access.go:427": "\t}",
-    "internal/collector/access.go:428": "\treturn out",
-    "internal/collector/access.go:429": "}",
-    "internal/collector/access.go:431": "func rollUpPolicies(policies *cloudflare.AccessPolicies, gaps gapLog) *Policies {",
-    "internal/collector/access.go:432": "\treusable, unknown := 0, 0",
-    "internal/collector/access.go:433": "\tfor _, p := range policies.Items {",
-    "internal/collector/access.go:434": "\t\tswitch {",
-    "internal/collector/access.go:435": "\t\tcase p.Reusable == nil:",
-    "internal/collector/access.go:436": "\t\t\tunknown++",
-    "internal/collector/access.go:437": "\t\tcase *p.Reusable:",
-    "internal/collector/access.go:438": "\t\t\treusable++",
-    "internal/collector/access.go:439": "\t\t}",
-    "internal/collector/access.go:440": "\t}",
-    "internal/collector/access.go:441": "\tout := \u0026Policies{}",
-    "internal/collector/access.go:442": "\tif unknown \u003e 0 {",
-    "internal/collector/access.go:443": "\t\tgaps.partial(\"/zero_trust/policies/reusable_count\", unknown, policies.Missing(\"a policy's reusable\"))",
-    "internal/collector/access.go:444": "\t\treturn out",
-    "internal/collector/access.go:445": "\t}",
-    "internal/collector/access.go:446": "\tout.ReusableCount = \u0026reusable",
-    "internal/collector/access.go:447": "\treturn out",
-    "internal/collector/access.go:448": "}",
-    "internal/collector/access.go:450": "func rollUpApplications(apps *cloudflare.AccessApps, index *groupIndex, audit bool, orgRequiresMFA *bool, gaps gapLog) *Applications {",
-    "internal/collector/access.go:451": "\tconst at = \"/zero_trust/applications\"",
-    "internal/collector/access.go:452": "\trows := make([]Application, len(apps.Items))",
-    "internal/collector/access.go:453": "",
-    "internal/collector/access.go:454": "\tvar signIn, signInUnknown, mfa, mfaUnknown, limited, limitedUnknown, infrastructure, untyped, approval, approvalUnknown int",
-    "internal/collector/access.go:455": "\tvar signInDoubt, mfaDoubt, limitedDoubt, bypassDoubt, openDoubt, sessionDoubt, approvalDoubt error",
-    "internal/collector/access.go:456": "\tbypass, open := false, false",
-    "internal/collector/access.go:457": "\tlongest := 0",
-    "internal/collector/access.go:458": "",
-    "internal/collector/access.go:459": "\tfor i, app := range apps.Items {",
-    "internal/collector/access.go:460": "\t\tvar f appFacts",
-    "internal/collector/access.go:461": "\t\tif orgRequiresMFA == nil {",
-    "internal/collector/access.go:462": "\t\t\t// The organization's own MFA setting was not read, so a policy",
-    "internal/collector/access.go:463": "\t\t\t// that leans on it cannot be settled either way.",
-    "internal/collector/access.go:464": "\t\t\tf = weigh(apps, app, false)",
-    "internal/collector/access.go:465": "\t\t\tif on := weigh(apps, app, true); f.mfa.known() \u0026\u0026 on.mfa.known() \u0026\u0026 f.mfa.yes != on.mfa.yes {",
-    "internal/collector/access.go:466": "\t\t\t\tf.mfa = unsettled(apps.Unread(\"a policy that leans on the organization's MFA setting, which was not read\"))",
-    "internal/collector/access.go:467": "\t\t\t}",
-    "internal/collector/access.go:468": "\t\t} else {",
-    "internal/collector/access.go:469": "\t\t\tf = weigh(apps, app, *orgRequiresMFA)",
-    "internal/collector/access.go:470": "\t\t}",
-    "internal/collector/access.go:471": "\t\trowAt := fmt.Sprintf(\"%s/inventory/%d\", at, i)",
-    "internal/collector/access.go:472": "",
-    "internal/collector/access.go:473": "\t\trow := Application{",
-    "internal/collector/access.go:474": "\t\t\tID: app.ID, Name: app.Name, Type: app.Type, Hostnames: hostnames(app),",
-    "internal/collector/access.go:475": "\t\t\tSignIn: f.signIn.value(), IdentityProviderLimited: f.limited.value(),",
-    "internal/collector/access.go:476": "\t\t\tAllowedIdentityProviderIDs: []string{}, ApprovalRequired: f.approval.value(),",
-    "internal/collector/access.go:477": "\t\t}",
-    "internal/collector/access.go:478": "\t\tvar policies []cloudflare.AccessPolicy",
-    "internal/collector/access.go:479": "\t\tif app.Policies != nil {",
-    "internal/collector/access.go:480": "\t\t\t// A row whose answer lacks the policies holds null there, under",
-    "internal/collector/access.go:481": "\t\t\t// the gap recorded below.",
-    "internal/collector/access.go:482": "\t\t\tpolicies, row.Policies = *app.Policies, []ApplicationPolicy{}",
-    "internal/collector/access.go:483": "\t\t}",
-    "internal/collector/access.go:484": "\t\tif app.AllowedIDPs != nil {",
-    "internal/collector/access.go:485": "\t\t\trow.AllowedIdentityProviderIDs = slices.Clone(*app.AllowedIDPs)",
-    "internal/collector/access.go:486": "\t\t}",
-    "internal/collector/access.go:487": "\t\tif f.sessionDoubt == nil {",
-    "internal/collector/access.go:488": "\t\t\trow.SessionDurationMin = \u0026f.session",
-    "internal/collector/access.go:489": "\t\t}",
-    "internal/collector/access.go:490": "\t\tif f.signIn.is(true) {",
-    "internal/collector/access.go:491": "\t\t\trow.MFARequired = f.mfa.value()",
-    "internal/collector/access.go:492": "\t\t}",
-    "internal/collector/access.go:493": "\t\tfor j, p := range policies {",
-    "internal/collector/access.go:494": "\t\t\tasks := requiresMFA(apps.Answer, p)",
-    "internal/collector/access.go:495": "\t\t\tnames := index.mapped(apps.Answer, p.Include, p.Require, map[string]bool{})",
-    "internal/collector/access.go:496": "\t\t\tpolicy := ApplicationPolicy{",
-    "internal/collector/access.go:497": "\t\t\t\tID: p.ID, Name: p.Name, Decision: p.Decision, Precedence: p.Precedence,",
-    "internal/collector/access.go:498": "\t\t\t\tRequiresMFA: asks.value(), NamesIdentityProviderGroup: names.value(),",
-    "internal/collector/access.go:499": "\t\t\t\tApprovalRequired: p.ApprovalRequired != nil \u0026\u0026 *p.ApprovalRequired,",
-    "internal/collector/access.go:500": "\t\t\t}",
-    "internal/collector/access.go:501": "\t\t\tif p.SessionDuration != nil {",
-    "internal/collector/access.go:502": "\t\t\t\tif m, ok := minutes(*p.SessionDuration); ok {",
-    "internal/collector/access.go:503": "\t\t\t\t\tpolicy.SessionDurationMin = \u0026m",
-    "internal/collector/access.go:504": "\t\t\t\t}",
-    "internal/collector/access.go:505": "\t\t\t}",
-    "internal/collector/access.go:506": "\t\t\tif audit {",
-    "internal/collector/access.go:507": "\t\t\t\tpolicyAt := fmt.Sprintf(\"%s/policies/%d\", rowAt, j)",
-    "internal/collector/access.go:508": "\t\t\t\tif !asks.known() {",
-    "internal/collector/access.go:509": "\t\t\t\t\tgaps.notCollected(asks.cause, policyAt+\"/requires_mfa\")",
-    "internal/collector/access.go:510": "\t\t\t\t}",
-    "internal/collector/access.go:511": "\t\t\t\tif !names.known() {",
-    "internal/collector/access.go:512": "\t\t\t\t\tgaps.notCollected(names.cause, policyAt+\"/names_identity_provider_group\")",
-    "internal/collector/access.go:513": "\t\t\t\t}",
-    "internal/collector/access.go:514": "\t\t\t\tif p.Precedence == nil {",
-    "internal/collector/access.go:515": "\t\t\t\t\tgaps.notCollected(apps.Missing(\"a policy's precedence\"), policyAt+\"/precedence\")",
-    "internal/collector/access.go:516": "\t\t\t\t}",
-    "internal/collector/access.go:517": "\t\t\t}",
-    "internal/collector/access.go:518": "\t\t\trow.Policies = append(row.Policies, policy)",
-    "internal/collector/access.go:519": "\t\t}",
-    "internal/collector/access.go:520": "\t\trows[i] = row",
-    "internal/collector/access.go:521": "",
-    "internal/collector/access.go:522": "\t\tif audit {",
-    "internal/collector/access.go:523": "\t\t\tif !f.signIn.known() {",
-    "internal/collector/access.go:524": "\t\t\t\tgaps.notCollected(f.signIn.cause, rowAt+\"/sign_in\")",
-    "internal/collector/access.go:525": "\t\t\t}",
-    "internal/collector/access.go:526": "\t\t\tswitch {",
-    "internal/collector/access.go:527": "\t\t\tcase !f.signIn.known():",
-    "internal/collector/access.go:528": "\t\t\t\tgaps.notCollected(f.signIn.cause, rowAt+\"/mfa_required\")",
-    "internal/collector/access.go:529": "\t\t\tcase f.signIn.yes \u0026\u0026 !f.mfa.known():",
-    "internal/collector/access.go:530": "\t\t\t\tgaps.notCollected(f.mfa.cause, rowAt+\"/mfa_required\")",
-    "internal/collector/access.go:531": "\t\t\t}",
-    "internal/collector/access.go:532": "\t\t\tif !f.limited.known() {",
-    "internal/collector/access.go:533": "\t\t\t\tgaps.notCollected(f.limited.cause, rowAt+\"/identity_provider_limited\")",
-    "internal/collector/access.go:534": "\t\t\t}",
-    "internal/collector/access.go:535": "\t\t\tif app.Policies == nil {",
-    "internal/collector/access.go:536": "\t\t\t\tgaps.notCollected(apps.Missing(\"an application's policies\"), rowAt+\"/policies\")",
-    "internal/collector/access.go:537": "\t\t\t}",
-    "internal/collector/access.go:538": "\t\t\tif !f.approval.known() {",
-    "internal/collector/access.go:539": "\t\t\t\tgaps.notCollected(f.approval.cause, rowAt+\"/approval_required\")",
-    "internal/collector/access.go:540": "\t\t\t}",
-    "internal/collector/access.go:541": "\t\t\tif f.sessionDoubt != nil {",
-    "internal/collector/access.go:542": "\t\t\t\tgaps.notCollected(f.sessionDoubt, rowAt+\"/session_duration_min\")",
+    "internal/collector/access.go:176": "func ruleKinds(lists ...[]cloudflare.AccessRule) []string {",
+    "internal/collector/access.go:177": "\tkinds := []string{}",
+    "internal/collector/access.go:178": "\tfor _, rule := range slices.Concat(lists...) {",
+    "internal/collector/access.go:179": "\t\tif kind := rule.Kind(); kind != \"\" \u0026\u0026 !slices.Contains(kinds, kind) {",
+    "internal/collector/access.go:180": "\t\t\tkinds = append(kinds, kind)",
+    "internal/collector/access.go:181": "\t\t}",
+    "internal/collector/access.go:182": "\t}",
+    "internal/collector/access.go:183": "\tslices.Sort(kinds)",
+    "internal/collector/access.go:184": "\treturn kinds",
+    "internal/collector/access.go:185": "}",
+    "internal/collector/access.go:272": "\tif app.SessionDuration == nil {",
+    "internal/collector/access.go:273": "\t\tf.sessionDoubt = apps.Missing(\"an application's session_duration\")",
+    "internal/collector/access.go:274": "\t} else if m, ok := minutes(*app.SessionDuration); ok {",
+    "internal/collector/access.go:275": "\t\tf.session = m",
+    "internal/collector/access.go:277": "\t\tf.sessionDoubt = apps.Invalid(\"session_duration\", \"is not a duration\")",
+    "internal/collector/access.go:280": "\tif app.Policies == nil {",
+    "internal/collector/access.go:291": "\tvar allow []cloudflare.AccessPolicy",
+    "internal/collector/access.go:292": "\tfor _, p := range *app.Policies {",
+    "internal/collector/access.go:294": "\t\tswitch p.Decision {",
+    "internal/collector/access.go:297": "\t\tcase \"allow\":",
+    "internal/collector/access.go:298": "\t\t\tallow = append(allow, p)",
+    "internal/collector/access.go:322": "\tfor _, p := range allow {",
+    "internal/collector/access.go:331": "\t\tif p.SessionDuration != nil {",
+    "internal/collector/access.go:332": "\t\t\tif m, ok := minutes(*p.SessionDuration); ok {",
+    "internal/collector/access.go:333": "\t\t\t\tf.session = max(f.session, m)",
+    "internal/collector/access.go:335": "\t\t\t\tf.sessionDoubt = apps.Invalid(\"a policy's session_duration\", \"is not a duration\")",
+    "internal/collector/access.go:393": "func hostnames(app cloudflare.AccessApp) []string {",
+    "internal/collector/access.go:394": "\tif app.SelfHostedDomains != nil {",
+    "internal/collector/access.go:395": "\t\treturn slices.Clone(app.SelfHostedDomains)",
+    "internal/collector/access.go:396": "\t}",
+    "internal/collector/access.go:397": "\tif host, _, _ := strings.Cut(app.Domain, \"/\"); host != \"\" {",
+    "internal/collector/access.go:398": "\t\treturn []string{host}",
+    "internal/collector/access.go:399": "\t}",
+    "internal/collector/access.go:400": "\treturn []string{}",
+    "internal/collector/access.go:401": "}",
+    "internal/collector/access.go:406": "\taudit := level.AtLeast(componentsdk.LevelAudit)",
+    "internal/collector/access.go:408": "\tgroups, groupsErr := client.ListAccessGroups(ctx)",
+    "internal/collector/access.go:409": "\tindex := newGroupIndex(groups, groupsErr)",
+    "internal/collector/access.go:410": "\tif groupsErr != nil {",
+    "internal/collector/access.go:411": "\t\tgaps.notCollected(groupsErr, \"/zero_trust/groups\")",
+    "internal/collector/access.go:413": "\t\tout.Groups = rollUpGroups(groups, index, audit, gaps)",
+    "internal/collector/access.go:416": "\tpolicies, err := client.ListAccessPolicies(ctx)",
+    "internal/collector/access.go:417": "\tswitch {",
+    "internal/collector/access.go:420": "\t\t\tgaps.notCollected(err, \"/zero_trust/policies\")",
+    "internal/collector/access.go:422": "\tcase audit:",
+    "internal/collector/access.go:423": "\t\tout.Policies = rollUpPolicies(policies, gaps)",
+    "internal/collector/access.go:426": "\tapps, err := client.ListAccessApps(ctx)",
+    "internal/collector/access.go:427": "\tif err != nil {",
+    "internal/collector/access.go:428": "\t\tgaps.notCollected(err, \"/zero_trust/applications\")",
+    "internal/collector/access.go:431": "\tout.Applications = rollUpApplications(apps, index, audit, orgRequiresMFA, gaps)",
+    "internal/collector/access.go:434": "func rollUpGroups(groups *cloudflare.AccessGroups, index *groupIndex, audit bool, gaps gapLog) *Groups {",
+    "internal/collector/access.go:435": "\tconst at = \"/zero_trust/groups\"",
+    "internal/collector/access.go:436": "\trows := make([]Group, len(groups.Items))",
+    "internal/collector/access.go:437": "\tmapped, unknown := 0, 0",
+    "internal/collector/access.go:438": "\tvar doubt error",
+    "internal/collector/access.go:439": "\tfor i, g := range groups.Items {",
+    "internal/collector/access.go:440": "\t\tv := index.ofGroup(g)",
+    "internal/collector/access.go:441": "\t\trows[i] = Group{ID: g.ID, Name: g.Name, RuleKinds: ruleKinds(g.Include, g.Require, g.Exclude), NamesIdentityProviderGroup: v.value()}",
+    "internal/collector/access.go:442": "\t\tswitch {",
+    "internal/collector/access.go:443": "\t\tcase !v.known():",
+    "internal/collector/access.go:444": "\t\t\tunknown++",
+    "internal/collector/access.go:445": "\t\t\tdoubt = v.cause",
+    "internal/collector/access.go:446": "\t\t\tif audit {",
+    "internal/collector/access.go:447": "\t\t\t\tgaps.notCollected(v.cause, fmt.Sprintf(\"%s/inventory/%d/names_identity_provider_group\", at, i))",
+    "internal/collector/access.go:448": "\t\t\t}",
+    "internal/collector/access.go:449": "\t\tcase v.yes:",
+    "internal/collector/access.go:450": "\t\t\tmapped++",
+    "internal/collector/access.go:451": "\t\t}",
+    "internal/collector/access.go:452": "\t}",
+    "internal/collector/access.go:453": "\tpresent := len(rows) \u003e 0",
+    "internal/collector/access.go:454": "\tout := \u0026Groups{GroupsPresent: present}",
+    "internal/collector/access.go:455": "\tif audit {",
+    "internal/collector/access.go:456": "\t\ttotal := len(rows)",
+    "internal/collector/access.go:457": "\t\tout.TotalCount = \u0026total",
+    "internal/collector/access.go:458": "\t\tout.Inventory = rows",
+    "internal/collector/access.go:459": "\t}",
+    "internal/collector/access.go:460": "\tif unknown \u003e 0 {",
+    "internal/collector/access.go:461": "\t\tgaps.partial(at+\"/identity_provider_mapped_pct\", unknown, doubt)",
+    "internal/collector/access.go:462": "\t\tif audit {",
+    "internal/collector/access.go:463": "\t\t\tgaps.partial(at+\"/identity_provider_mapped_count\", unknown, doubt)",
+    "internal/collector/access.go:464": "\t\t}",
+    "internal/collector/access.go:465": "\t\treturn out",
+    "internal/collector/access.go:466": "\t}",
+    "internal/collector/access.go:467": "\tout.IdentityProviderMappedPct = componentsdk.Percent(mapped, len(rows), componentsdk.RoundDown)",
+    "internal/collector/access.go:468": "\tif audit {",
+    "internal/collector/access.go:469": "\t\tout.IdentityProviderMappedCount = \u0026mapped",
+    "internal/collector/access.go:470": "\t}",
+    "internal/collector/access.go:471": "\treturn out",
+    "internal/collector/access.go:472": "}",
+    "internal/collector/access.go:474": "func rollUpPolicies(policies *cloudflare.AccessPolicies, gaps gapLog) *Policies {",
+    "internal/collector/access.go:475": "\treusable, unknown := 0, 0",
+    "internal/collector/access.go:476": "\tfor _, p := range policies.Items {",
+    "internal/collector/access.go:477": "\t\tswitch {",
+    "internal/collector/access.go:478": "\t\tcase p.Reusable == nil:",
+    "internal/collector/access.go:479": "\t\t\tunknown++",
+    "internal/collector/access.go:480": "\t\tcase *p.Reusable:",
+    "internal/collector/access.go:481": "\t\t\treusable++",
+    "internal/collector/access.go:482": "\t\t}",
+    "internal/collector/access.go:483": "\t}",
+    "internal/collector/access.go:484": "\tout := \u0026Policies{}",
+    "internal/collector/access.go:485": "\tif unknown \u003e 0 {",
+    "internal/collector/access.go:486": "\t\tgaps.partial(\"/zero_trust/policies/reusable_count\", unknown, policies.Missing(\"a policy's reusable\"))",
+    "internal/collector/access.go:487": "\t\treturn out",
+    "internal/collector/access.go:488": "\t}",
+    "internal/collector/access.go:489": "\tout.ReusableCount = \u0026reusable",
+    "internal/collector/access.go:490": "\treturn out",
+    "internal/collector/access.go:491": "}",
+    "internal/collector/access.go:493": "func rollUpApplications(apps *cloudflare.AccessApps, index *groupIndex, audit bool, orgRequiresMFA *bool, gaps gapLog) *Applications {",
+    "internal/collector/access.go:494": "\tconst at = \"/zero_trust/applications\"",
+    "internal/collector/access.go:495": "\trows := make([]Application, len(apps.Items))",
+    "internal/collector/access.go:496": "",
+    "internal/collector/access.go:497": "\tvar signIn, signInUnknown, mfa, mfaUnknown, limited, limitedUnknown, infrastructure, untyped, approval, approvalUnknown int",
+    "internal/collector/access.go:498": "\tvar signInDoubt, mfaDoubt, limitedDoubt, bypassDoubt, openDoubt, sessionDoubt, approvalDoubt error",
+    "internal/collector/access.go:499": "\tbypass, open := false, false",
+    "internal/collector/access.go:500": "\tlongest := 0",
+    "internal/collector/access.go:501": "",
+    "internal/collector/access.go:502": "\tfor i, app := range apps.Items {",
+    "internal/collector/access.go:503": "\t\tvar f appFacts",
+    "internal/collector/access.go:504": "\t\tif orgRequiresMFA == nil {",
+    "internal/collector/access.go:505": "\t\t\t// The organization's own MFA setting was not read, so a policy",
+    "internal/collector/access.go:506": "\t\t\t// that leans on it cannot be settled either way.",
+    "internal/collector/access.go:507": "\t\t\tf = weigh(apps, app, false)",
+    "internal/collector/access.go:508": "\t\t\tif on := weigh(apps, app, true); f.mfa.known() \u0026\u0026 on.mfa.known() \u0026\u0026 f.mfa.yes != on.mfa.yes {",
+    "internal/collector/access.go:509": "\t\t\t\tf.mfa = unsettled(apps.Unread(\"a policy that leans on the organization's MFA setting, which was not read\"))",
+    "internal/collector/access.go:510": "\t\t\t}",
+    "internal/collector/access.go:511": "\t\t} else {",
+    "internal/collector/access.go:512": "\t\t\tf = weigh(apps, app, *orgRequiresMFA)",
+    "internal/collector/access.go:513": "\t\t}",
+    "internal/collector/access.go:514": "\t\trowAt := fmt.Sprintf(\"%s/inventory/%d\", at, i)",
+    "internal/collector/access.go:515": "",
+    "internal/collector/access.go:516": "\t\trow := Application{",
+    "internal/collector/access.go:517": "\t\t\tID: app.ID, Name: app.Name, Type: app.Type, Hostnames: hostnames(app),",
+    "internal/collector/access.go:518": "\t\t\tSignIn: f.signIn.value(), IdentityProviderLimited: f.limited.value(),",
+    "internal/collector/access.go:519": "\t\t\tAllowedIdentityProviderIDs: []string{}, ApprovalRequired: f.approval.value(),",
+    "internal/collector/access.go:520": "\t\t}",
+    "internal/collector/access.go:521": "\t\tvar policies []cloudflare.AccessPolicy",
+    "internal/collector/access.go:522": "\t\tif app.Policies != nil {",
+    "internal/collector/access.go:523": "\t\t\t// A row whose answer lacks the policies holds null there, under",
+    "internal/collector/access.go:524": "\t\t\t// the gap recorded below.",
+    "internal/collector/access.go:525": "\t\t\tpolicies, row.Policies = *app.Policies, []ApplicationPolicy{}",
+    "internal/collector/access.go:526": "\t\t}",
+    "internal/collector/access.go:527": "\t\tif app.AllowedIDPs != nil {",
+    "internal/collector/access.go:528": "\t\t\trow.AllowedIdentityProviderIDs = slices.Clone(*app.AllowedIDPs)",
+    "internal/collector/access.go:529": "\t\t}",
+    "internal/collector/access.go:530": "\t\tif f.sessionDoubt == nil {",
+    "internal/collector/access.go:531": "\t\t\trow.SessionDurationMin = \u0026f.session",
+    "internal/collector/access.go:532": "\t\t}",
+    "internal/collector/access.go:533": "\t\tif f.signIn.is(true) {",
+    "internal/collector/access.go:534": "\t\t\trow.MFARequired = f.mfa.value()",
+    "internal/collector/access.go:535": "\t\t}",
+    "internal/collector/access.go:536": "\t\tfor j, p := range policies {",
+    "internal/collector/access.go:537": "\t\t\tasks := requiresMFA(apps.Answer, p)",
+    "internal/collector/access.go:538": "\t\t\tnames := index.mapped(apps.Answer, p.Include, p.Require)",
+    "internal/collector/access.go:539": "\t\t\tpolicy := ApplicationPolicy{",
+    "internal/collector/access.go:540": "\t\t\t\tID: p.ID, Name: p.Name, Decision: p.Decision, Precedence: p.Precedence,",
+    "internal/collector/access.go:541": "\t\t\t\tRequiresMFA: asks.value(), NamesIdentityProviderGroup: names.value(),",
+    "internal/collector/access.go:542": "\t\t\t\tApprovalRequired: p.ApprovalRequired != nil \u0026\u0026 *p.ApprovalRequired,",
     "internal/collector/access.go:543": "\t\t\t}",
-    "internal/collector/access.go:544": "\t\t}",
-    "internal/collector/access.go:545": "",
-    "internal/collector/access.go:546": "\t\tswitch app.Type {",
-    "internal/collector/access.go:547": "\t\tcase \"\":",
-    "internal/collector/access.go:548": "\t\t\tuntyped++",
-    "internal/collector/access.go:549": "\t\tcase \"infrastructure\":",
-    "internal/collector/access.go:550": "\t\t\tinfrastructure++",
-    "internal/collector/access.go:551": "\t\t}",
-    "internal/collector/access.go:552": "\t\tswitch {",
-    "internal/collector/access.go:553": "\t\tcase !f.approval.known():",
-    "internal/collector/access.go:554": "\t\t\tapprovalUnknown++",
-    "internal/collector/access.go:555": "\t\t\tapprovalDoubt = f.approval.cause",
-    "internal/collector/access.go:556": "\t\tcase f.approval.yes:",
-    "internal/collector/access.go:557": "\t\t\tapproval++",
-    "internal/collector/access.go:558": "\t\t}",
-    "internal/collector/access.go:559": "\t\tif f.bypass.is(true) {",
-    "internal/collector/access.go:560": "\t\t\tbypass = true",
-    "internal/collector/access.go:561": "\t\t} else if !f.bypass.known() {",
-    "internal/collector/access.go:562": "\t\t\tbypassDoubt = f.bypass.cause",
-    "internal/collector/access.go:563": "\t\t}",
-    "internal/collector/access.go:564": "\t\tif f.open.is(true) {",
-    "internal/collector/access.go:565": "\t\t\topen = true",
-    "internal/collector/access.go:566": "\t\t} else if !f.open.known() {",
-    "internal/collector/access.go:567": "\t\t\topenDoubt = f.open.cause",
-    "internal/collector/access.go:568": "\t\t}",
-    "internal/collector/access.go:569": "\t\tif !f.signIn.known() {",
-    "internal/collector/access.go:570": "\t\t\tsignInUnknown++",
-    "internal/collector/access.go:571": "\t\t\tsignInDoubt = f.signIn.cause",
-    "internal/collector/access.go:572": "\t\t\tcontinue",
-    "internal/collector/access.go:573": "\t\t}",
-    "internal/collector/access.go:574": "\t\tif !f.signIn.yes {",
-    "internal/collector/access.go:575": "\t\t\tcontinue",
-    "internal/collector/access.go:576": "\t\t}",
-    "internal/collector/access.go:577": "\t\tsignIn++",
-    "internal/collector/access.go:578": "\t\tswitch {",
-    "internal/collector/access.go:579": "\t\tcase !f.mfa.known():",
-    "internal/collector/access.go:580": "\t\t\tmfaUnknown++",
-    "internal/collector/access.go:581": "\t\t\tmfaDoubt = f.mfa.cause",
-    "internal/collector/access.go:582": "\t\tcase f.mfa.yes:",
-    "internal/collector/access.go:583": "\t\t\tmfa++",
-    "internal/collector/access.go:584": "\t\t}",
-    "internal/collector/access.go:585": "\t\tswitch {",
-    "internal/collector/access.go:586": "\t\tcase !f.limited.known():",
-    "internal/collector/access.go:587": "\t\t\tlimitedUnknown++",
-    "internal/collector/access.go:588": "\t\t\tlimitedDoubt = f.limited.cause",
-    "internal/collector/access.go:589": "\t\tcase f.limited.yes:",
-    "internal/collector/access.go:590": "\t\t\tlimited++",
-    "internal/collector/access.go:591": "\t\t}",
-    "internal/collector/access.go:592": "\t\tif f.sessionDoubt != nil {",
-    "internal/collector/access.go:593": "\t\t\tsessionDoubt = f.sessionDoubt",
+    "internal/collector/access.go:544": "\t\t\tif p.SessionDuration != nil {",
+    "internal/collector/access.go:545": "\t\t\t\tif m, ok := minutes(*p.SessionDuration); ok {",
+    "internal/collector/access.go:546": "\t\t\t\t\tpolicy.SessionDurationMin = \u0026m",
+    "internal/collector/access.go:547": "\t\t\t\t}",
+    "internal/collector/access.go:548": "\t\t\t}",
+    "internal/collector/access.go:549": "\t\t\tif audit {",
+    "internal/collector/access.go:550": "\t\t\t\tpolicyAt := fmt.Sprintf(\"%s/policies/%d\", rowAt, j)",
+    "internal/collector/access.go:551": "\t\t\t\tif !asks.known() {",
+    "internal/collector/access.go:552": "\t\t\t\t\tgaps.notCollected(asks.cause, policyAt+\"/requires_mfa\")",
+    "internal/collector/access.go:553": "\t\t\t\t}",
+    "internal/collector/access.go:554": "\t\t\t\tif !names.known() {",
+    "internal/collector/access.go:555": "\t\t\t\t\tgaps.notCollected(names.cause, policyAt+\"/names_identity_provider_group\")",
+    "internal/collector/access.go:556": "\t\t\t\t}",
+    "internal/collector/access.go:557": "\t\t\t\tif p.Precedence == nil {",
+    "internal/collector/access.go:558": "\t\t\t\t\tgaps.notCollected(apps.Missing(\"a policy's precedence\"), policyAt+\"/precedence\")",
+    "internal/collector/access.go:559": "\t\t\t\t}",
+    "internal/collector/access.go:560": "\t\t\t}",
+    "internal/collector/access.go:561": "\t\t\trow.Policies = append(row.Policies, policy)",
+    "internal/collector/access.go:562": "\t\t}",
+    "internal/collector/access.go:563": "\t\trows[i] = row",
+    "internal/collector/access.go:564": "",
+    "internal/collector/access.go:565": "\t\tif audit {",
+    "internal/collector/access.go:566": "\t\t\tif !f.signIn.known() {",
+    "internal/collector/access.go:567": "\t\t\t\tgaps.notCollected(f.signIn.cause, rowAt+\"/sign_in\")",
+    "internal/collector/access.go:568": "\t\t\t}",
+    "internal/collector/access.go:569": "\t\t\tswitch {",
+    "internal/collector/access.go:570": "\t\t\tcase !f.signIn.known():",
+    "internal/collector/access.go:571": "\t\t\t\tgaps.notCollected(f.signIn.cause, rowAt+\"/mfa_required\")",
+    "internal/collector/access.go:572": "\t\t\tcase f.signIn.yes \u0026\u0026 !f.mfa.known():",
+    "internal/collector/access.go:573": "\t\t\t\tgaps.notCollected(f.mfa.cause, rowAt+\"/mfa_required\")",
+    "internal/collector/access.go:574": "\t\t\t}",
+    "internal/collector/access.go:575": "\t\t\tif !f.limited.known() {",
+    "internal/collector/access.go:576": "\t\t\t\tgaps.notCollected(f.limited.cause, rowAt+\"/identity_provider_limited\")",
+    "internal/collector/access.go:577": "\t\t\t}",
+    "internal/collector/access.go:578": "\t\t\tif app.Policies == nil {",
+    "internal/collector/access.go:579": "\t\t\t\tgaps.notCollected(apps.Missing(\"an application's policies\"), rowAt+\"/policies\")",
+    "internal/collector/access.go:580": "\t\t\t}",
+    "internal/collector/access.go:581": "\t\t\tif !f.approval.known() {",
+    "internal/collector/access.go:582": "\t\t\t\tgaps.notCollected(f.approval.cause, rowAt+\"/approval_required\")",
+    "internal/collector/access.go:583": "\t\t\t}",
+    "internal/collector/access.go:584": "\t\t\tif f.sessionDoubt != nil {",
+    "internal/collector/access.go:585": "\t\t\t\tgaps.notCollected(f.sessionDoubt, rowAt+\"/session_duration_min\")",
+    "internal/collector/access.go:586": "\t\t\t}",
+    "internal/collector/access.go:587": "\t\t}",
+    "internal/collector/access.go:588": "",
+    "internal/collector/access.go:589": "\t\tswitch app.Type {",
+    "internal/collector/access.go:590": "\t\tcase \"\":",
+    "internal/collector/access.go:591": "\t\t\tuntyped++",
+    "internal/collector/access.go:592": "\t\tcase \"infrastructure\":",
+    "internal/collector/access.go:593": "\t\t\tinfrastructure++",
     "internal/collector/access.go:594": "\t\t}",
-    "internal/collector/access.go:595": "\t\tlongest = max(longest, f.session)",
-    "internal/collector/access.go:596": "\t}",
-    "internal/collector/access.go:597": "",
-    "internal/collector/access.go:598": "\tout := \u0026Applications{}",
-    "internal/collector/access.go:599": "\tif audit {",
-    "internal/collector/access.go:600": "\t\ttotal := len(rows)",
-    "internal/collector/access.go:601": "\t\tout.TotalCount = \u0026total",
-    "internal/collector/access.go:602": "\t\tout.Inventory = rows",
-    "internal/collector/access.go:603": "\t}",
-    "internal/collector/access.go:604": "\tyes, no := true, false",
-    "internal/collector/access.go:605": "",
-    "internal/collector/access.go:606": "\tswitch {",
-    "internal/collector/access.go:607": "\tcase bypass:",
-    "internal/collector/access.go:608": "\t\tout.BypassPresent = \u0026yes",
-    "internal/collector/access.go:609": "\tcase bypassDoubt != nil:",
-    "internal/collector/access.go:610": "\t\tgaps.notCollected(bypassDoubt, at+\"/bypass_present\")",
-    "internal/collector/access.go:611": "\tdefault:",
-    "internal/collector/access.go:612": "\t\tout.BypassPresent = \u0026no",
-    "internal/collector/access.go:613": "\t}",
-    "internal/collector/access.go:614": "\tswitch {",
-    "internal/collector/access.go:615": "\tcase open:",
-    "internal/collector/access.go:616": "\t\tout.OpenToEveryonePresent = \u0026yes",
-    "internal/collector/access.go:617": "\tcase openDoubt != nil:",
-    "internal/collector/access.go:618": "\t\tgaps.notCollected(openDoubt, at+\"/open_to_everyone_present\")",
-    "internal/collector/access.go:619": "\tdefault:",
-    "internal/collector/access.go:620": "\t\tout.OpenToEveryonePresent = \u0026no",
-    "internal/collector/access.go:621": "\t}",
-    "internal/collector/access.go:622": "\tswitch {",
-    "internal/collector/access.go:623": "\tcase signIn \u003e 0:",
-    "internal/collector/access.go:624": "\t\tout.SignInPresent = \u0026yes",
-    "internal/collector/access.go:625": "\tcase signInUnknown \u003e 0:",
-    "internal/collector/access.go:626": "\t\tgaps.notCollected(signInDoubt, at+\"/sign_in_present\")",
-    "internal/collector/access.go:627": "\tdefault:",
-    "internal/collector/access.go:628": "\t\tout.SignInPresent = \u0026no",
-    "internal/collector/access.go:629": "\t}",
-    "internal/collector/access.go:630": "",
-    "internal/collector/access.go:631": "\tif audit {",
-    "internal/collector/access.go:632": "\t\tif untyped \u003e 0 {",
-    "internal/collector/access.go:633": "\t\t\tgaps.partial(at+\"/infrastructure_count\", untyped, apps.Missing(\"an application's type\"))",
-    "internal/collector/access.go:634": "\t\t} else {",
-    "internal/collector/access.go:635": "\t\t\tout.InfrastructureCount = \u0026infrastructure",
-    "internal/collector/access.go:636": "\t\t}",
-    "internal/collector/access.go:637": "\t\tif approvalUnknown \u003e 0 {",
-    "internal/collector/access.go:638": "\t\t\tgaps.partial(at+\"/approval_required_count\", approvalUnknown, approvalDoubt)",
-    "internal/collector/access.go:639": "\t\t} else {",
-    "internal/collector/access.go:640": "\t\t\tout.ApprovalRequiredCount = \u0026approval",
-    "internal/collector/access.go:641": "\t\t}",
-    "internal/collector/access.go:642": "\t}",
-    "internal/collector/access.go:643": "",
-    "internal/collector/access.go:644": "\tif signInUnknown \u003e 0 {",
-    "internal/collector/access.go:645": "\t\t// An application that may or may not be one people sign in to could",
-    "internal/collector/access.go:646": "\t\t// change every rollup over those that are.",
-    "internal/collector/access.go:647": "\t\tfor _, name := range []string{\"mfa_required_pct\", \"identity_provider_limited_pct\", \"session_duration_max_min\"} {",
-    "internal/collector/access.go:648": "\t\t\tgaps.partial(at+\"/\"+name, signInUnknown, signInDoubt)",
-    "internal/collector/access.go:649": "\t\t}",
-    "internal/collector/access.go:650": "\t\tif audit {",
-    "internal/collector/access.go:651": "\t\t\tfor _, name := range []string{\"sign_in_count\", \"mfa_required_count\", \"identity_provider_limited_count\"} {",
-    "internal/collector/access.go:652": "\t\t\t\tgaps.partial(at+\"/\"+name, signInUnknown, signInDoubt)",
-    "internal/collector/access.go:653": "\t\t\t}",
-    "internal/collector/access.go:654": "\t\t}",
-    "internal/collector/access.go:655": "\t\treturn out",
+    "internal/collector/access.go:595": "\t\tswitch {",
+    "internal/collector/access.go:596": "\t\tcase !f.approval.known():",
+    "internal/collector/access.go:597": "\t\t\tapprovalUnknown++",
+    "internal/collector/access.go:598": "\t\t\tapprovalDoubt = f.approval.cause",
+    "internal/collector/access.go:599": "\t\tcase f.approval.yes:",
+    "internal/collector/access.go:600": "\t\t\tapproval++",
+    "internal/collector/access.go:601": "\t\t}",
+    "internal/collector/access.go:602": "\t\tif f.bypass.is(true) {",
+    "internal/collector/access.go:603": "\t\t\tbypass = true",
+    "internal/collector/access.go:604": "\t\t} else if !f.bypass.known() {",
+    "internal/collector/access.go:605": "\t\t\tbypassDoubt = f.bypass.cause",
+    "internal/collector/access.go:606": "\t\t}",
+    "internal/collector/access.go:607": "\t\tif f.open.is(true) {",
+    "internal/collector/access.go:608": "\t\t\topen = true",
+    "internal/collector/access.go:609": "\t\t} else if !f.open.known() {",
+    "internal/collector/access.go:610": "\t\t\topenDoubt = f.open.cause",
+    "internal/collector/access.go:611": "\t\t}",
+    "internal/collector/access.go:612": "\t\tif !f.signIn.known() {",
+    "internal/collector/access.go:613": "\t\t\tsignInUnknown++",
+    "internal/collector/access.go:614": "\t\t\tsignInDoubt = f.signIn.cause",
+    "internal/collector/access.go:615": "\t\t\tcontinue",
+    "internal/collector/access.go:616": "\t\t}",
+    "internal/collector/access.go:617": "\t\tif !f.signIn.yes {",
+    "internal/collector/access.go:618": "\t\t\tcontinue",
+    "internal/collector/access.go:619": "\t\t}",
+    "internal/collector/access.go:620": "\t\tsignIn++",
+    "internal/collector/access.go:621": "\t\tswitch {",
+    "internal/collector/access.go:622": "\t\tcase !f.mfa.known():",
+    "internal/collector/access.go:623": "\t\t\tmfaUnknown++",
+    "internal/collector/access.go:624": "\t\t\tmfaDoubt = f.mfa.cause",
+    "internal/collector/access.go:625": "\t\tcase f.mfa.yes:",
+    "internal/collector/access.go:626": "\t\t\tmfa++",
+    "internal/collector/access.go:627": "\t\t}",
+    "internal/collector/access.go:628": "\t\tswitch {",
+    "internal/collector/access.go:629": "\t\tcase !f.limited.known():",
+    "internal/collector/access.go:630": "\t\t\tlimitedUnknown++",
+    "internal/collector/access.go:631": "\t\t\tlimitedDoubt = f.limited.cause",
+    "internal/collector/access.go:632": "\t\tcase f.limited.yes:",
+    "internal/collector/access.go:633": "\t\t\tlimited++",
+    "internal/collector/access.go:634": "\t\t}",
+    "internal/collector/access.go:635": "\t\tif f.sessionDoubt != nil {",
+    "internal/collector/access.go:636": "\t\t\tsessionDoubt = f.sessionDoubt",
+    "internal/collector/access.go:637": "\t\t}",
+    "internal/collector/access.go:638": "\t\tlongest = max(longest, f.session)",
+    "internal/collector/access.go:639": "\t}",
+    "internal/collector/access.go:640": "",
+    "internal/collector/access.go:641": "\tout := \u0026Applications{}",
+    "internal/collector/access.go:642": "\tif audit {",
+    "internal/collector/access.go:643": "\t\ttotal := len(rows)",
+    "internal/collector/access.go:644": "\t\tout.TotalCount = \u0026total",
+    "internal/collector/access.go:645": "\t\tout.Inventory = rows",
+    "internal/collector/access.go:646": "\t}",
+    "internal/collector/access.go:647": "\tyes, no := true, false",
+    "internal/collector/access.go:648": "",
+    "internal/collector/access.go:649": "\tswitch {",
+    "internal/collector/access.go:650": "\tcase bypass:",
+    "internal/collector/access.go:651": "\t\tout.BypassPresent = \u0026yes",
+    "internal/collector/access.go:652": "\tcase bypassDoubt != nil:",
+    "internal/collector/access.go:653": "\t\tgaps.notCollected(bypassDoubt, at+\"/bypass_present\")",
+    "internal/collector/access.go:654": "\tdefault:",
+    "internal/collector/access.go:655": "\t\tout.BypassPresent = \u0026no",
     "internal/collector/access.go:656": "\t}",
-    "internal/collector/access.go:657": "\tif audit {",
-    "internal/collector/access.go:658": "\t\tout.SignInCount = \u0026signIn",
-    "internal/collector/access.go:659": "\t}",
-    "internal/collector/access.go:660": "",
-    "internal/collector/access.go:661": "\tif mfaUnknown \u003e 0 {",
-    "internal/collector/access.go:662": "\t\tgaps.partial(at+\"/mfa_required_pct\", mfaUnknown, mfaDoubt)",
-    "internal/collector/access.go:663": "\t\tif audit {",
-    "internal/collector/access.go:664": "\t\t\tgaps.partial(at+\"/mfa_required_count\", mfaUnknown, mfaDoubt)",
-    "internal/collector/access.go:665": "\t\t}",
-    "internal/collector/access.go:666": "\t} else {",
-    "internal/collector/access.go:667": "\t\tout.MFARequiredPct = componentsdk.Percent(mfa, signIn, componentsdk.RoundDown)",
-    "internal/collector/access.go:668": "\t\tif audit {",
-    "internal/collector/access.go:669": "\t\t\tout.MFARequiredCount = \u0026mfa",
-    "internal/collector/access.go:670": "\t\t}",
-    "internal/collector/access.go:671": "\t}",
-    "internal/collector/access.go:672": "",
-    "internal/collector/access.go:673": "\tif limitedUnknown \u003e 0 {",
-    "internal/collector/access.go:674": "\t\tgaps.partial(at+\"/identity_provider_limited_pct\", limitedUnknown, limitedDoubt)",
-    "internal/collector/access.go:675": "\t\tif audit {",
-    "internal/collector/access.go:676": "\t\t\tgaps.partial(at+\"/identity_provider_limited_count\", limitedUnknown, limitedDoubt)",
-    "internal/collector/access.go:677": "\t\t}",
-    "internal/collector/access.go:678": "\t} else {",
-    "internal/collector/access.go:679": "\t\tout.IdentityProviderLimitedPct = componentsdk.Percent(limited, signIn, componentsdk.RoundDown)",
-    "internal/collector/access.go:680": "\t\tif audit {",
-    "internal/collector/access.go:681": "\t\t\tout.IdentityProviderLimitedCount = \u0026limited",
-    "internal/collector/access.go:682": "\t\t}",
-    "internal/collector/access.go:683": "\t}",
-    "internal/collector/access.go:684": "",
-    "internal/collector/access.go:685": "\tswitch {",
-    "internal/collector/access.go:686": "\tcase sessionDoubt != nil:",
-    "internal/collector/access.go:687": "\t\tgaps.notCollected(sessionDoubt, at+\"/session_duration_max_min\")",
-    "internal/collector/access.go:688": "\tcase signIn \u003e 0:",
-    "internal/collector/access.go:689": "\t\tout.SessionDurationMaxMin = \u0026longest",
-    "internal/collector/access.go:690": "\t}",
-    "internal/collector/access.go:691": "\treturn out",
-    "internal/collector/access.go:692": "}",
+    "internal/collector/access.go:657": "\tswitch {",
+    "internal/collector/access.go:658": "\tcase open:",
+    "internal/collector/access.go:659": "\t\tout.OpenToEveryonePresent = \u0026yes",
+    "internal/collector/access.go:660": "\tcase openDoubt != nil:",
+    "internal/collector/access.go:661": "\t\tgaps.notCollected(openDoubt, at+\"/open_to_everyone_present\")",
+    "internal/collector/access.go:662": "\tdefault:",
+    "internal/collector/access.go:663": "\t\tout.OpenToEveryonePresent = \u0026no",
+    "internal/collector/access.go:664": "\t}",
+    "internal/collector/access.go:665": "\tswitch {",
+    "internal/collector/access.go:666": "\tcase signIn \u003e 0:",
+    "internal/collector/access.go:667": "\t\tout.SignInPresent = \u0026yes",
+    "internal/collector/access.go:668": "\tcase signInUnknown \u003e 0:",
+    "internal/collector/access.go:669": "\t\tgaps.notCollected(signInDoubt, at+\"/sign_in_present\")",
+    "internal/collector/access.go:670": "\tdefault:",
+    "internal/collector/access.go:671": "\t\tout.SignInPresent = \u0026no",
+    "internal/collector/access.go:672": "\t}",
+    "internal/collector/access.go:673": "",
+    "internal/collector/access.go:674": "\tif audit {",
+    "internal/collector/access.go:675": "\t\tif untyped \u003e 0 {",
+    "internal/collector/access.go:676": "\t\t\tgaps.partial(at+\"/infrastructure_count\", untyped, apps.Missing(\"an application's type\"))",
+    "internal/collector/access.go:677": "\t\t} else {",
+    "internal/collector/access.go:678": "\t\t\tout.InfrastructureCount = \u0026infrastructure",
+    "internal/collector/access.go:679": "\t\t}",
+    "internal/collector/access.go:680": "\t\tif approvalUnknown \u003e 0 {",
+    "internal/collector/access.go:681": "\t\t\tgaps.partial(at+\"/approval_required_count\", approvalUnknown, approvalDoubt)",
+    "internal/collector/access.go:682": "\t\t} else {",
+    "internal/collector/access.go:683": "\t\t\tout.ApprovalRequiredCount = \u0026approval",
+    "internal/collector/access.go:684": "\t\t}",
+    "internal/collector/access.go:685": "\t}",
+    "internal/collector/access.go:686": "",
+    "internal/collector/access.go:687": "\tif signInUnknown \u003e 0 {",
+    "internal/collector/access.go:688": "\t\t// An application that may or may not be one people sign in to could",
+    "internal/collector/access.go:689": "\t\t// change every rollup over those that are.",
+    "internal/collector/access.go:690": "\t\tfor _, name := range []string{\"mfa_required_pct\", \"identity_provider_limited_pct\", \"session_duration_max_min\"} {",
+    "internal/collector/access.go:691": "\t\t\tgaps.partial(at+\"/\"+name, signInUnknown, signInDoubt)",
+    "internal/collector/access.go:692": "\t\t}",
+    "internal/collector/access.go:693": "\t\tif audit {",
+    "internal/collector/access.go:694": "\t\t\tfor _, name := range []string{\"sign_in_count\", \"mfa_required_count\", \"identity_provider_limited_count\"} {",
+    "internal/collector/access.go:695": "\t\t\t\tgaps.partial(at+\"/\"+name, signInUnknown, signInDoubt)",
+    "internal/collector/access.go:696": "\t\t\t}",
+    "internal/collector/access.go:697": "\t\t}",
+    "internal/collector/access.go:698": "\t\treturn out",
+    "internal/collector/access.go:699": "\t}",
+    "internal/collector/access.go:700": "\tif audit {",
+    "internal/collector/access.go:701": "\t\tout.SignInCount = \u0026signIn",
+    "internal/collector/access.go:702": "\t}",
+    "internal/collector/access.go:703": "",
+    "internal/collector/access.go:704": "\tif mfaUnknown \u003e 0 {",
+    "internal/collector/access.go:705": "\t\tgaps.partial(at+\"/mfa_required_pct\", mfaUnknown, mfaDoubt)",
+    "internal/collector/access.go:706": "\t\tif audit {",
+    "internal/collector/access.go:707": "\t\t\tgaps.partial(at+\"/mfa_required_count\", mfaUnknown, mfaDoubt)",
+    "internal/collector/access.go:708": "\t\t}",
+    "internal/collector/access.go:709": "\t} else {",
+    "internal/collector/access.go:710": "\t\tout.MFARequiredPct = componentsdk.Percent(mfa, signIn, componentsdk.RoundDown)",
+    "internal/collector/access.go:711": "\t\tif audit {",
+    "internal/collector/access.go:712": "\t\t\tout.MFARequiredCount = \u0026mfa",
+    "internal/collector/access.go:713": "\t\t}",
+    "internal/collector/access.go:714": "\t}",
+    "internal/collector/access.go:715": "",
+    "internal/collector/access.go:716": "\tif limitedUnknown \u003e 0 {",
+    "internal/collector/access.go:717": "\t\tgaps.partial(at+\"/identity_provider_limited_pct\", limitedUnknown, limitedDoubt)",
+    "internal/collector/access.go:718": "\t\tif audit {",
+    "internal/collector/access.go:719": "\t\t\tgaps.partial(at+\"/identity_provider_limited_count\", limitedUnknown, limitedDoubt)",
+    "internal/collector/access.go:720": "\t\t}",
+    "internal/collector/access.go:721": "\t} else {",
+    "internal/collector/access.go:722": "\t\tout.IdentityProviderLimitedPct = componentsdk.Percent(limited, signIn, componentsdk.RoundDown)",
+    "internal/collector/access.go:723": "\t\tif audit {",
+    "internal/collector/access.go:724": "\t\t\tout.IdentityProviderLimitedCount = \u0026limited",
+    "internal/collector/access.go:725": "\t\t}",
+    "internal/collector/access.go:726": "\t}",
+    "internal/collector/access.go:727": "",
+    "internal/collector/access.go:728": "\tswitch {",
+    "internal/collector/access.go:729": "\tcase sessionDoubt != nil:",
+    "internal/collector/access.go:730": "\t\tgaps.notCollected(sessionDoubt, at+\"/session_duration_max_min\")",
+    "internal/collector/access.go:731": "\tcase signIn \u003e 0:",
+    "internal/collector/access.go:732": "\t\tout.SessionDurationMaxMin = \u0026longest",
+    "internal/collector/access.go:733": "\t}",
+    "internal/collector/access.go:734": "\treturn out",
+    "internal/collector/access.go:735": "}",
     "internal/collector/collector.go:21": "\ttoken, err := client.VerifyToken(signIn.Context())",
     "internal/collector/collector.go:23": "\tif err != nil {",
     "internal/collector/collector.go:30": "\trec := componentsdk.Records(ctx)",
