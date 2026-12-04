@@ -41,10 +41,10 @@
             "string",
             "null"
           ],
-          "description": "The account's name. Null when the name holds an email address and the level is below internal, and otherwise only with a gap.",
+          "description": "The account's name. Null when the name contains an email address and the level is below internal, and otherwise only with a gap.",
           "x-epack-label": "Account name",
           "x-epack-summary": "The account's name. Cloudflare names a new account after its owner's email address until someone renames it.",
-          "x-epack-null": "The name holds an email address, which is written only at the internal level."
+          "x-epack-null": "The name contains an email address, which is only written at the internal level."
         },
         "two_factor_required": {
           "type": [
@@ -111,19 +111,19 @@
                 "null"
               ],
               "minimum": 0,
-              "description": "The lifetime of a session held through the device client, in minutes.",
+              "description": "The lifetime of a session through the device client, in minutes.",
               "x-epack-label": "Device client session length",
-              "x-epack-summary": "How long a session held through Cloudflare's device client lasts, in minutes.",
+              "x-epack-summary": "How long a session through Cloudflare's device client lasts, in minutes.",
               "x-epack-method": "Reads the organization's warp_auth_session_duration and converts it to whole minutes, rounded down.",
               "x-epack-null": "The organization sets no device client session length.",
               "x-epack-goal": "lower"
             },
             "mfa_required_for_all_apps": {
               "type": "boolean",
-              "description": "Whether Access itself asks for MFA on every application by default. Cloudflare leaves the setting out of its answer while it is off, which reads as false.",
+              "description": "Whether Access itself asks for MFA on every application by default. Cloudflare omits the setting from its response while it is off, and the collector reports false.",
               "x-epack-label": "MFA required on every application",
               "x-epack-summary": "Whether Access itself asks for a second factor on every application by default. A policy can still turn it off for one application.",
-              "x-epack-method": "Reads the organization's mfa_required_for_all_apps setting, which Cloudflare leaves out while it is off.",
+              "x-epack-method": "Reads the organization's mfa_required_for_all_apps setting, which Cloudflare omits while it is off.",
               "x-epack-goal": true
             },
             "mfa_methods": {
@@ -172,9 +172,9 @@
         },
         "identity_providers": {
           "type": "object",
-          "description": "The identity providers Access signs users in with. An external provider is any but one-time PIN and Cloudflare's own sign-in, the two Cloudflare builds in. Left out, with a gap, when the list could not be read.",
+          "description": "The identity providers Access signs users in with. An external provider is any provider other than one-time PIN and Cloudflare's own sign-in, which are the two built-in ones. Left out, with a gap, when the list could not be read.",
           "x-epack-label": "Identity providers",
-          "x-epack-summary": "The identity providers Access signs users in with, and how many of them keep users in step through SCIM.",
+          "x-epack-summary": "The identity providers Access signs users in with, and how many of them keep users in sync through SCIM.",
           "additionalProperties": false,
           "required": [
             "types",
@@ -188,7 +188,7 @@
             "total_count": {
               "type": "integer",
               "minimum": 0,
-              "description": "Identity providers configured for Access, Cloudflare's two built-in sign-ins included. Left out below the audit level.",
+              "description": "Identity providers configured for Access, including Cloudflare's two built-in sign-ins. Left out below the audit level.",
               "x-epack-label": "Identity providers",
               "x-epack-summary": "How many identity providers Access has, counting one-time PIN and Cloudflare's own sign-in.",
               "x-epack-level": "audit",
@@ -248,7 +248,7 @@
               ],
               "description": "Whether any external identity provider has SCIM turned on. Null only with a gap.",
               "x-epack-label": "SCIM in use",
-              "x-epack-summary": "Whether any external identity provider keeps Access's users in step through SCIM.",
+              "x-epack-summary": "Whether any external identity provider keeps Access's users in sync through SCIM.",
               "x-epack-method": "Reads each external identity provider's scim_config.enabled setting."
             },
             "scim_enabled_count": {
@@ -280,7 +280,7 @@
               "maximum": 100,
               "description": "Share of external identity providers with SCIM turned on, rounded down.",
               "x-epack-label": "Providers with SCIM",
-              "x-epack-summary": "Share of external identity providers that keep Access's users in step through SCIM. Cloudflare does not say which kinds of provider can use SCIM, so every external provider counts.",
+              "x-epack-summary": "Share of external identity providers that keep Access's users in sync through SCIM. Cloudflare's API does not show which kinds of provider support SCIM, so every external provider is counted.",
               "x-epack-method": "Reads each external identity provider's scim_config.enabled setting and takes the share that have it on.",
               "x-epack-denominator": "external_count",
               "x-epack-numerator": "scim_enabled_count",
@@ -390,7 +390,7 @@
                   },
                   "type": {
                     "type": "string",
-                    "description": "The kind of provider, by Cloudflare's own name. Empty, with a gap, when the answer lacks it.",
+                    "description": "The kind of provider, by Cloudflare's own name. Empty, with a gap, when the response does not include it.",
                     "x-epack-label": "Provider kind",
                     "x-epack-summary": "The kind of identity provider, such as okta, saml or onetimepin."
                   },
@@ -399,7 +399,7 @@
                       "boolean",
                       "null"
                     ],
-                    "description": "Whether the provider is any but one-time PIN and Cloudflare's own sign-in. Null only with a gap.",
+                    "description": "Whether the provider is external, meaning it is not one-time PIN or Cloudflare's own sign-in. Null only with a gap.",
                     "x-epack-label": "External",
                     "x-epack-summary": "Whether this is an identity provider other than Cloudflare's two built-in sign-ins."
                   },
@@ -410,7 +410,7 @@
                     ],
                     "description": "Whether SCIM is turned on for the provider. Null only with a gap.",
                     "x-epack-label": "SCIM on",
-                    "x-epack-summary": "Whether this provider keeps Access's users in step through SCIM."
+                    "x-epack-summary": "Whether this provider keeps Access's users in sync through SCIM."
                   },
                   "scim_user_deprovision": {
                     "type": [
@@ -437,9 +437,9 @@
         },
         "applications": {
           "type": "object",
-          "description": "The Access applications. The percentages are over the applications people sign in to: those with an allow policy or a bypass policy. Left out, with a gap, when the list could not be read.",
+          "description": "The Access applications. The percentages are over the applications people sign in to, which are those with an allow policy or a bypass policy. Left out, with a gap, when the list could not be read.",
           "x-epack-label": "Access applications",
-          "x-epack-summary": "The applications Access stands in front of, and how people are let in to them.",
+          "x-epack-summary": "The applications Access protects, and how people are let in to them.",
           "additionalProperties": false,
           "required": [
             "sign_in_present",
@@ -475,7 +475,7 @@
             "sign_in_count": {
               "type": "integer",
               "minimum": 0,
-              "description": "Applications people sign in to: those with an allow policy or a bypass policy. Left out below the audit level.",
+              "description": "Applications people sign in to, which are those with an allow policy or a bypass policy. Left out below the audit level.",
               "x-epack-label": "Applications people sign in to",
               "x-epack-summary": "How many applications a person can reach, through an allow policy or a bypass policy.",
               "x-epack-level": "audit",
@@ -515,7 +515,7 @@
               "maximum": 100,
               "description": "Share of the applications people sign in to that require MFA, rounded down. An application requires MFA when each of its allow policies asks for an MFA authentication method, or when the organization requires MFA on every application and no allow policy turns it off. An application with a bypass policy does not.",
               "x-epack-label": "Applications requiring MFA",
-              "x-epack-summary": "Share of applications where every person who gets in has used a second factor. An application with a bypass policy counts as not requiring it, since a bypass lets requests through with no sign-in.",
+              "x-epack-summary": "Share of applications where every person who gets in has used a second factor. An application with a bypass policy counts as not requiring it, because a bypass lets requests through without sign-in.",
               "x-epack-method": "Reads each application's policies and the organization's MFA setting. An application counts when it has no bypass policy and each allow policy either requires the mfa authentication method or leaves the organization's MFA requirement on.",
               "x-epack-denominator": "sign_in_count",
               "x-epack-numerator": "mfa_required_count",
@@ -542,7 +542,7 @@
               ],
               "description": "Whether any application has a bypass policy, which lets requests through with no sign-in. Null only with a gap.",
               "x-epack-label": "Bypass policy present",
-              "x-epack-summary": "Whether any application has a bypass policy. A bypass policy lets matching requests through with no sign-in at all.",
+              "x-epack-summary": "Whether any application has a bypass policy. A bypass policy lets matching requests through without any sign-in.",
               "x-epack-method": "Reads each application's policies and looks for one whose decision is bypass.",
               "x-epack-goal": false
             },
@@ -584,7 +584,7 @@
               ],
               "minimum": 0,
               "maximum": 100,
-              "description": "Share of the applications people sign in to that accept only chosen identity providers, rounded down. An application that names none accepts every identity provider the organization has, one-time PIN included.",
+              "description": "Share of the applications people sign in to that accept only chosen identity providers, rounded down. An application that names none accepts every identity provider the organization has, including one-time PIN.",
               "x-epack-label": "Applications limited to chosen providers",
               "x-epack-summary": "Share of applications that accept sign-ins only from identity providers chosen for them. Any other application accepts every identity provider the organization has.",
               "x-epack-method": "Reads each application's allowed_idps list and takes the share where it names at least one provider.",
@@ -624,7 +624,7 @@
               "minimum": 0,
               "description": "Applications that front SSH, RDP or other infrastructure targets. Left out below the audit level.",
               "x-epack-label": "Infrastructure applications",
-              "x-epack-summary": "How many applications stand in front of infrastructure such as SSH or RDP hosts.",
+              "x-epack-summary": "How many applications protect infrastructure such as SSH or RDP hosts.",
               "x-epack-level": "audit",
               "x-epack-rollup": {
                 "rows": "inventory",
@@ -693,9 +693,9 @@
                     "items": {
                       "type": "string"
                     },
-                    "description": "The hostnames the application answers on. Empty for an infrastructure application.",
+                    "description": "The hostnames the application is served on. Empty for an infrastructure application.",
                     "x-epack-label": "Hostnames",
-                    "x-epack-summary": "The hostnames the application answers on."
+                    "x-epack-summary": "The hostnames the application is served on."
                   },
                   "session_duration_min": {
                     "type": [
@@ -712,7 +712,7 @@
                       "boolean",
                       "null"
                     ],
-                    "description": "Whether a person can reach the application: it has an allow policy or a bypass policy. Null only with a gap.",
+                    "description": "Whether a person can reach the application, which requires an allow policy or a bypass policy. Null only with a gap.",
                     "x-epack-label": "People sign in",
                     "x-epack-summary": "Whether a person can reach this application, through an allow policy or a bypass policy."
                   },
@@ -724,7 +724,7 @@
                     "description": "Whether every person who reaches the application has used MFA.",
                     "x-epack-label": "MFA required",
                     "x-epack-summary": "Whether every person who gets in to this application has used a second factor.",
-                    "x-epack-null": "Nobody signs in to the application: it has neither an allow policy nor a bypass policy.",
+                    "x-epack-null": "No one signs in to the application, because it has no allow policy and no bypass policy.",
                     "x-epack-goal": true
                   },
                   "identity_provider_limited": {
@@ -759,7 +759,7 @@
                       "array",
                       "null"
                     ],
-                    "description": "The application's policies, in order. Empty for an application with no policy, which nobody can reach. Null only with a gap.",
+                    "description": "The application's policies, in order. Empty for an application with no policy, which no one can reach. Null only with a gap.",
                     "x-epack-label": "Policies",
                     "x-epack-summary": "The policies that decide who gets in to this application, in order.",
                     "items": {
@@ -817,9 +817,9 @@
                             "boolean",
                             "null"
                           ],
-                          "description": "Whether a rule of the policy names a group at an identity provider, directly or through an Access group. Null only with a gap.",
+                          "description": "Whether a rule of the policy names an identity provider group, directly or through an Access group. Null only with a gap.",
                           "x-epack-label": "Names a provider group",
-                          "x-epack-summary": "Whether this policy picks people by a group at an identity provider."
+                          "x-epack-summary": "Whether this policy selects people by an identity provider group."
                         },
                         "session_duration_min": {
                           "type": [
@@ -872,9 +872,9 @@
         },
         "groups": {
           "type": "object",
-          "description": "The Access groups, which policies pick people by. Left out, with a gap, when the list could not be read.",
+          "description": "The Access groups, which policies use to select people. Left out, with a gap, when the list could not be read.",
           "x-epack-label": "Access groups",
-          "x-epack-summary": "The Access groups policies pick people by, and how many are built from groups at an identity provider.",
+          "x-epack-summary": "The Access groups that policies use to select people, and how many are built from identity provider groups.",
           "additionalProperties": false,
           "required": [
             "groups_present",
@@ -886,7 +886,7 @@
               "description": "Whether the account has any Access group.",
               "x-epack-label": "Access groups present",
               "x-epack-summary": "Whether the account has any Access group.",
-              "x-epack-method": "Reads the Access group list and checks whether it holds any."
+              "x-epack-method": "Reads the Access group list and checks whether it has any."
             },
             "total_count": {
               "type": "integer",
@@ -903,9 +903,9 @@
             "identity_provider_mapped_count": {
               "type": "integer",
               "minimum": 0,
-              "description": "Access groups with a rule that names a group at an identity provider. Left out below the audit level.",
+              "description": "Access groups with a rule that names an identity provider group. Left out below the audit level.",
               "x-epack-label": "Groups from a provider",
-              "x-epack-summary": "How many Access groups pick people by a group at an identity provider.",
+              "x-epack-summary": "How many Access groups select people by an identity provider group.",
               "x-epack-level": "audit",
               "x-epack-rollup": {
                 "rows": "inventory",
@@ -923,7 +923,7 @@
               "maximum": 100,
               "description": "Share of Access groups with a rule that names a group, team, attribute or claim at an identity provider, rounded down. Any other group lists its people itself, such as by email address.",
               "x-epack-label": "Groups from a provider",
-              "x-epack-summary": "Share of Access groups that pick people by a group at an identity provider, so that leaving the group there removes the access here. Any other group lists its people itself.",
+              "x-epack-summary": "Share of Access groups that select people by an identity provider group, so that removing someone from that group removes their access. Any other group lists its people itself.",
               "x-epack-method": "Reads each Access group's rules and takes the share with a rule that names an Okta, Microsoft Entra or Google Workspace group, a GitHub organization, a SAML attribute or an OIDC claim.",
               "x-epack-denominator": "total_count",
               "x-epack-numerator": "identity_provider_mapped_count",
@@ -979,9 +979,9 @@
                       "boolean",
                       "null"
                     ],
-                    "description": "Whether a rule of the group names a group at an identity provider, directly or through another Access group. Null only with a gap.",
+                    "description": "Whether a rule of the group names an identity provider group, directly or through another Access group. Null only with a gap.",
                     "x-epack-label": "Names a provider group",
-                    "x-epack-summary": "Whether this group picks people by a group at an identity provider."
+                    "x-epack-summary": "Whether this group selects people by an identity provider group."
                   }
                 }
               }
@@ -1050,7 +1050,7 @@
               "x-epack-numerator": "inactive_count",
               "x-epack-present": "seats_present",
               "x-epack-rounding": "ceil",
-              "x-epack-null": "Nobody holds a seat.",
+              "x-epack-null": "No one holds a seat.",
               "x-epack-rollup": {
                 "rows": "inventory",
                 "where": "/inactive",
@@ -1121,7 +1121,7 @@
                   },
                   "name": {
                     "type": "string",
-                    "description": "The user's name. Left out below the internal level, and when Cloudflare holds none.",
+                    "description": "The user's name. Left out below the internal level, and when Cloudflare has none.",
                     "x-epack-label": "Name",
                     "x-epack-summary": "The seat holder's name.",
                     "x-epack-level": "internal"
@@ -1148,7 +1148,7 @@
               "description": "Whether the account has any Access service token.",
               "x-epack-label": "Service tokens present",
               "x-epack-summary": "Whether the account has any Access service token.",
-              "x-epack-method": "Reads the service token list and checks whether it holds any."
+              "x-epack-method": "Reads the service token list and checks whether it has any."
             },
             "total_count": {
               "type": "integer",
@@ -1293,7 +1293,7 @@
                       "null"
                     ],
                     "format": "date-time",
-                    "description": "When the token expires. A token that never expires holds a date about a hundred years out.",
+                    "description": "When the token expires. A token that never expires has a date about a hundred years in the future.",
                     "x-epack-label": "Expires",
                     "x-epack-summary": "When this service token expires."
                   },
@@ -1463,7 +1463,7 @@
                   },
                   "approver_email": {
                     "type": "string",
-                    "description": "The approver's email address. Left out below the internal level, and while nobody has decided.",
+                    "description": "The approver's email address. Left out below the internal level, and until an approver has decided.",
                     "x-epack-label": "Approver",
                     "x-epack-summary": "The email address of the person who decided the request.",
                     "x-epack-level": "internal"
@@ -1475,7 +1475,7 @@
         },
         "tunnels": {
           "type": "object",
-          "description": "The account's Cloudflare Tunnels. The hostname values cover the public hostnames of the tunnels whose configuration Cloudflare holds: a tunnel configured on the origin machine has no rules the collector can read. Left out, with a gap, when the list could not be read.",
+          "description": "The account's Cloudflare Tunnels. The hostname values cover the public hostnames of the tunnels whose configuration Cloudflare stores. A tunnel configured on the origin machine has no rules the collector can read. Left out, with a gap, when the list could not be read.",
           "x-epack-label": "Tunnels",
           "x-epack-summary": "The tunnels that connect private services to Cloudflare, and whether their hostnames can be reached only through Access.",
           "additionalProperties": false,
@@ -1491,7 +1491,7 @@
               "description": "Whether the account has any tunnel that has not been deleted.",
               "x-epack-label": "Tunnels present",
               "x-epack-summary": "Whether the account has any tunnel.",
-              "x-epack-method": "Reads the list of tunnels that have not been deleted and checks whether it holds any."
+              "x-epack-method": "Reads the list of tunnels that have not been deleted and checks whether it has any."
             },
             "total_count": {
               "type": "integer",
@@ -1508,9 +1508,9 @@
             "remotely_managed_count": {
               "type": "integer",
               "minimum": 0,
-              "description": "Tunnels whose configuration Cloudflare holds. Left out below the audit level.",
+              "description": "Tunnels whose configuration Cloudflare stores. Left out below the audit level.",
               "x-epack-label": "Remotely managed tunnels",
-              "x-epack-summary": "How many tunnels have their configuration held by Cloudflare.",
+              "x-epack-summary": "How many tunnels have their configuration stored by Cloudflare.",
               "x-epack-level": "audit",
               "x-epack-rollup": {
                 "rows": "inventory",
@@ -1526,9 +1526,9 @@
               ],
               "minimum": 0,
               "maximum": 100,
-              "description": "Share of tunnels whose configuration Cloudflare holds, rounded down. Any other tunnel is configured on the origin machine, where the collector cannot read its rules.",
+              "description": "Share of tunnels whose configuration Cloudflare stores, rounded down. Any other tunnel is configured on the origin machine, where the collector cannot read its rules.",
               "x-epack-label": "Remotely managed tunnels",
-              "x-epack-summary": "Share of tunnels whose configuration Cloudflare holds, so that it can be read and reviewed. Any other tunnel is configured on the machine it runs on.",
+              "x-epack-summary": "Share of tunnels whose configuration Cloudflare stores, so that it can be read and reviewed. Any other tunnel is configured on the machine it runs on.",
               "x-epack-method": "Reads each tunnel's config_src and takes the share set to cloudflare.",
               "x-epack-denominator": "total_count",
               "x-epack-numerator": "remotely_managed_count",
@@ -1577,7 +1577,7 @@
               ],
               "minimum": 0,
               "maximum": 100,
-              "description": "Share of the public hostnames on remotely managed tunnels whose ingress rule forwards a request only with a valid Access token, rounded down. A hostname without that rule can be reached by anything that finds the tunnel's address, whatever Access application sits in front of it.",
+              "description": "Share of the public hostnames on remotely managed tunnels whose ingress rule forwards a request only with a valid Access token, rounded down. A hostname without that rule can be reached by anything that finds the tunnel's address, even when an Access application covers it.",
               "x-epack-label": "Hostnames that require Access",
               "x-epack-summary": "Share of tunnel hostnames where the tunnel itself checks for a valid Access token before it forwards a request.",
               "x-epack-method": "Reads each remotely managed tunnel's ingress rules and takes the share of hostnames whose rule sets originRequest.access.required.",
@@ -1591,7 +1591,7 @@
               "type": "array",
               "description": "One row per tunnel. Left out below the audit level.",
               "x-epack-label": "Tunnel list",
-              "x-epack-summary": "Each tunnel, with where its configuration is held and its ingress rules.",
+              "x-epack-summary": "Each tunnel, with where its configuration is stored and its ingress rules.",
               "x-epack-level": "audit",
               "items": {
                 "type": "object",
@@ -1625,18 +1625,18 @@
                   },
                   "config_source": {
                     "type": "string",
-                    "description": "Where the tunnel's configuration is held: cloudflare, or local for the origin machine.",
+                    "description": "Where the tunnel's configuration is stored: cloudflare, or local for the origin machine.",
                     "x-epack-label": "Configured in",
-                    "x-epack-summary": "Where the tunnel's configuration is held."
+                    "x-epack-summary": "Where the tunnel's configuration is stored."
                   },
                   "remotely_managed": {
                     "type": [
                       "boolean",
                       "null"
                     ],
-                    "description": "Whether Cloudflare holds the tunnel's configuration. Null only with a gap.",
+                    "description": "Whether Cloudflare stores the tunnel's configuration. Null only with a gap.",
                     "x-epack-label": "Remotely managed",
-                    "x-epack-summary": "Whether Cloudflare holds this tunnel's configuration."
+                    "x-epack-summary": "Whether Cloudflare stores this tunnel's configuration."
                   },
                   "ingress": {
                     "type": [
@@ -1646,7 +1646,7 @@
                     "description": "The tunnel's ingress rules, in order. Null for a tunnel configured on the origin machine, and, with a gap, for one whose configuration could not be read.",
                     "x-epack-label": "Ingress rules",
                     "x-epack-summary": "The rules that say where this tunnel sends each hostname's requests.",
-                    "x-epack-null": "The tunnel is configured on the origin machine, so Cloudflare holds no rules for it.",
+                    "x-epack-null": "The tunnel is configured on the origin machine, so Cloudflare has no rules for it.",
                     "items": {
                       "type": "object",
                       "additionalProperties": false,
@@ -1661,9 +1661,9 @@
                             "string",
                             "null"
                           ],
-                          "description": "The public hostname the rule answers for.",
+                          "description": "The public hostname the rule applies to.",
                           "x-epack-label": "Hostname",
-                          "x-epack-summary": "The public hostname this rule answers for.",
+                          "x-epack-summary": "The public hostname this rule applies to.",
                           "x-epack-null": "The rule catches every other request."
                         },
                         "service_scheme": {
@@ -1758,7 +1758,7 @@
     },
     "members": {
       "type": "object",
-      "description": "The account's accepted members. A local member can sign in without SSO: their email domain has no enabled, verified SSO connector. An admin holds the Administrator or Super Administrator permission group on the whole account. Left out, with a gap, when the members could not be read.",
+      "description": "The account's accepted members. A local member can sign in without SSO, because their email domain has no enabled, verified SSO connector. An admin has the Administrator or Super Administrator permission group on the whole account. Left out, with a gap, when the members could not be read.",
       "x-epack-label": "Members",
       "x-epack-summary": "The people who can sign in to the Cloudflare account, how many of them are admins, and how many use two-factor authentication.",
       "additionalProperties": false,
@@ -1802,9 +1802,9 @@
         "pending_invitation_count": {
           "type": "integer",
           "minimum": 0,
-          "description": "Invitations nobody has accepted. Left out below the audit level.",
+          "description": "Invitations that have not been accepted. Left out below the audit level.",
           "x-epack-label": "Pending invitations",
-          "x-epack-summary": "How many invitations to the account nobody has accepted yet.",
+          "x-epack-summary": "How many invitations to the account have not been accepted yet.",
           "x-epack-level": "audit",
           "x-epack-rollup": {
             "rows": "inventory",
@@ -1923,9 +1923,9 @@
           ],
           "minimum": 0,
           "maximum": 100,
-          "description": "Share of local members with two-factor authentication, by any method, rounded down. Cloudflare counts a code sent by email as two-factor, and does not say which method a member uses.",
+          "description": "Share of local members with two-factor authentication, by any method, rounded down. Cloudflare counts a code sent by email as two-factor, and its API does not report which method a member uses.",
           "x-epack-label": "Local members with two-factor",
-          "x-epack-summary": "Share of the members who can sign in without SSO that have two-factor authentication on. Cloudflare does not say which method each uses, and counts an emailed code.",
+          "x-epack-summary": "Share of the members who can sign in without SSO that have two-factor authentication on. Cloudflare's API does not report which method each member uses, and an emailed code counts.",
           "x-epack-method": "Reads each local member's two_factor_authentication_enabled value and takes the share that have it on.",
           "x-epack-denominator": "local_count",
           "x-epack-numerator": "two_factor_enabled_count",
@@ -1952,9 +1952,9 @@
         "super_admin_count": {
           "type": "integer",
           "minimum": 0,
-          "description": "Members who hold Super Administrator on the whole account. Left out below the audit level.",
+          "description": "Members with Super Administrator on the whole account. Left out below the audit level.",
           "x-epack-label": "Super admins",
-          "x-epack-summary": "How many members can do anything in the account, changing who its members are included.",
+          "x-epack-summary": "How many members can do anything in the account, including changing its members.",
           "x-epack-level": "audit",
           "x-epack-rollup": {
             "rows": "inventory",
@@ -1982,7 +1982,7 @@
         "admin_count": {
           "type": "integer",
           "minimum": 0,
-          "description": "Members who hold Administrator or Super Administrator on the whole account. Left out below the audit level.",
+          "description": "Members with Administrator or Super Administrator on the whole account. Left out below the audit level.",
           "x-epack-label": "Admins",
           "x-epack-summary": "How many members are admins.",
           "x-epack-level": "audit",
@@ -2008,7 +2008,7 @@
           "maximum": 100,
           "description": "Admins as a share of members, rounded up.",
           "x-epack-label": "Admins among members",
-          "x-epack-summary": "Share of members who are admins: they hold Administrator or Super Administrator on the whole account.",
+          "x-epack-summary": "Share of members who are admins, meaning they have Administrator or Super Administrator on the whole account.",
           "x-epack-method": "Reads each member's policies and takes the share with Administrator or Super Administrator on the whole account.",
           "x-epack-denominator": "total_count",
           "x-epack-numerator": "admin_count",
@@ -2204,7 +2204,7 @@
               },
               "status": {
                 "type": "string",
-                "description": "accepted for a member, pending for an invitation nobody has accepted.",
+                "description": "accepted for a member, pending for an invitation that has not been accepted.",
                 "x-epack-label": "Status",
                 "x-epack-summary": "Whether this person has accepted their invitation."
               },
@@ -2213,9 +2213,9 @@
                 "items": {
                   "type": "string"
                 },
-                "description": "The permission groups the member holds, by Cloudflare's own names.",
+                "description": "The permission groups the member has, by Cloudflare's own names.",
                 "x-epack-label": "Permission groups",
-                "x-epack-summary": "The permission groups this member holds."
+                "x-epack-summary": "The permission groups this member has."
               },
               "scoped": {
                 "type": [
@@ -2231,7 +2231,7 @@
                   "boolean",
                   "null"
                 ],
-                "description": "Whether the member holds Administrator or Super Administrator on the whole account. Null only with a gap.",
+                "description": "Whether the member has Administrator or Super Administrator on the whole account. Null only with a gap.",
                 "x-epack-label": "Admin",
                 "x-epack-summary": "Whether this member is an admin."
               },
@@ -2240,9 +2240,9 @@
                   "boolean",
                   "null"
                 ],
-                "description": "Whether the member holds Super Administrator on the whole account. Null only with a gap.",
+                "description": "Whether the member has Super Administrator on the whole account. Null only with a gap.",
                 "x-epack-label": "Super admin",
-                "x-epack-summary": "Whether this member can do anything in the account, changing its members included."
+                "x-epack-summary": "Whether this member can do anything in the account, including changing its members."
               },
               "two_factor_enabled": {
                 "type": [
@@ -2272,7 +2272,7 @@
               },
               "name": {
                 "type": "string",
-                "description": "The member's name. Left out below the internal level, and when Cloudflare holds none.",
+                "description": "The member's name. Left out below the internal level, and when Cloudflare has none.",
                 "x-epack-label": "Name",
                 "x-epack-summary": "The member's name.",
                 "x-epack-level": "internal"
@@ -2300,7 +2300,7 @@
           ],
           "description": "Whether any connector is enabled with a verified email domain. Null only with a gap.",
           "x-epack-label": "SSO set up",
-          "x-epack-summary": "Whether the dashboard has SSO in force for at least one email domain.",
+          "x-epack-summary": "Whether the dashboard has SSO enabled for at least one email domain.",
           "x-epack-method": "Reads the SSO connectors and looks for one that is enabled and whose email domain Cloudflare has verified.",
           "x-epack-goal": true
         },
@@ -2338,7 +2338,7 @@
                 ],
                 "description": "Whether the connector is enabled. Null only with a gap.",
                 "x-epack-label": "Enabled",
-                "x-epack-summary": "Whether this connector is in force.",
+                "x-epack-summary": "Whether this connector is enabled.",
                 "x-epack-method": "Reads the connector's enabled setting."
               },
               "verification_status": {
@@ -2359,7 +2359,7 @@
       "type": "object",
       "description": "The API tokens the account owns. The percentages are over the active ones. A token a member makes under their own user, and a Global API Key, appear in no list the collector can read. Left out, with a gap, when the list could not be read.",
       "x-epack-label": "Account API tokens",
-      "x-epack-summary": "The API tokens the account owns. Tokens that members make for themselves are not in any list Cloudflare gives an account.",
+      "x-epack-summary": "The API tokens the account owns. Tokens that members create for themselves are not in any list an account can read.",
       "additionalProperties": false,
       "required": [
         "active_present",
@@ -2550,7 +2550,7 @@
           "minimum": 0,
           "description": "Active tokens that can change something. Left out below the audit level.",
           "x-epack-label": "Tokens with write access",
-          "x-epack-summary": "How many active tokens can change something, not only read.",
+          "x-epack-summary": "How many active tokens can make changes.",
           "x-epack-level": "audit",
           "x-epack-rollup": {
             "rows": "inventory",
@@ -2574,8 +2574,8 @@
           "maximum": 100,
           "description": "Share of active tokens that can change something, rounded up.",
           "x-epack-label": "Tokens with write access",
-          "x-epack-summary": "Share of active tokens that can change something, not only read.",
-          "x-epack-method": "Reads each active token's permission groups and takes the share that hold one whose name ends in Write.",
+          "x-epack-summary": "Share of active tokens that can make changes.",
+          "x-epack-method": "Reads each active token's permission groups and takes the share that have one whose name ends in Write.",
           "x-epack-denominator": "total_count",
           "x-epack-numerator": "write_access_count",
           "x-epack-present": "active_present",
@@ -2752,9 +2752,9 @@
                   "boolean",
                   "null"
                 ],
-                "description": "Whether the token holds a permission group that can change something. Null only with a gap.",
+                "description": "Whether the token has a permission group that can change something. Null only with a gap.",
                 "x-epack-label": "Write access",
-                "x-epack-summary": "Whether this token can change something, not only read."
+                "x-epack-summary": "Whether this token can make changes."
               },
               "rotation_overdue": {
                 "type": [
@@ -2771,9 +2771,9 @@
                 "items": {
                   "type": "string"
                 },
-                "description": "The permission groups the token holds, by Cloudflare's own names.",
+                "description": "The permission groups the token has, by Cloudflare's own names.",
                 "x-epack-label": "Permission groups",
-                "x-epack-summary": "The permission groups this token holds."
+                "x-epack-summary": "The permission groups this token has."
               },
               "creator_email": {
                 "type": "string",
@@ -2789,7 +2789,7 @@
     },
     "events": {
       "type": "object",
-      "description": "What changed in the account over the window, from its audit log. A change is an entry a person or a token made, as opposed to one Cloudflare wrote for itself. A value is left out, with a gap, when the log could not be read or held more than one run reads.",
+      "description": "What changed in the account over the window, from its audit log. A change is an entry a person or a token made. An entry Cloudflare writes itself is not a change. A value is left out, with a gap, when the log could not be read or had more entries than one run reads.",
       "x-epack-label": "Audit-log events",
       "x-epack-summary": "What the account's audit log shows over the window: member and token changes, revoked sessions, and how changes were made.",
       "additionalProperties": false,
@@ -2813,10 +2813,10 @@
             "boolean",
             "null"
           ],
-          "description": "Whether anything in the window, a read included, was done with a Global API Key, which carries a person's full access. Null only with a gap.",
+          "description": "Whether anything in the window, including a read, was done with a Global API Key, which carries a person's full access. Null only with a gap.",
           "x-epack-label": "Global API Key used",
           "x-epack-summary": "Whether anyone used a Global API Key in the window. Such a key carries its owner's full access and cannot be limited.",
-          "x-epack-method": "Asks the audit log for the newest entry in the window whose actor signed in with a Global API Key, reads included.",
+          "x-epack-method": "Asks the audit log for the newest entry in the window whose actor signed in with a Global API Key, including reads.",
           "x-epack-goal": false
         },
         "changes_present": {
@@ -2827,7 +2827,7 @@
           "description": "Whether a person or a token changed anything in the window. Null only with a gap.",
           "x-epack-label": "Changes present",
           "x-epack-summary": "Whether a person or a token changed anything in the account in the window.",
-          "x-epack-method": "Reads the audit log's entries over the window, reads left out, and looks for one a person or a token made."
+          "x-epack-method": "Reads the audit log's entries over the window, excluding reads, and looks for one a person or a token made."
         },
         "change_count": {
           "type": "integer",
@@ -2909,7 +2909,7 @@
         "token_change_count": {
           "type": "integer",
           "minimum": 0,
-          "description": "Account tokens created, changed, rolled or deleted. Cloudflare writes a second entry of its own for each, which is not counted. Left out below the audit level.",
+          "description": "Account tokens created, changed, rolled or deleted. Cloudflare also writes its own entry for each, which is not counted. Left out below the audit level.",
           "x-epack-label": "Token changes",
           "x-epack-summary": "How many times an account API token was created, changed, rolled or deleted.",
           "x-epack-level": "audit",
@@ -2985,13 +2985,13 @@
               },
               "resource_type": {
                 "type": "string",
-                "description": "The kind of resource, in Cloudflare's own words. Empty when Cloudflare gives none.",
+                "description": "The kind of resource, in Cloudflare's own words. Empty when Cloudflare returns none.",
                 "x-epack-label": "Resource kind",
                 "x-epack-summary": "The kind of resource the event touched."
               },
               "resource_id": {
                 "type": "string",
-                "description": "The ID of the resource. Empty when Cloudflare gives none.",
+                "description": "The ID of the resource. Empty when Cloudflare returns none.",
                 "x-epack-label": "Resource ID",
                 "x-epack-summary": "The ID of the resource the event touched."
               },
@@ -3052,7 +3052,7 @@
           "description": "Whether the account has any zone.",
           "x-epack-label": "Zones present",
           "x-epack-summary": "Whether the account has any zone.",
-          "x-epack-method": "Reads the account's list of zones and checks whether it holds any."
+          "x-epack-method": "Reads the account's list of zones and checks whether it has any."
         },
         "total_count": {
           "type": "integer",
@@ -3362,7 +3362,7 @@
           "maximum": 100,
           "description": "Share of active zones whose DNSSEC status is active, rounded down. A zone still waiting for its DS record at the registrar is pending and does not count.",
           "x-epack-label": "Zones with DNSSEC",
-          "x-epack-summary": "Share of zones whose DNS answers are signed, so a resolver can tell a forged answer.",
+          "x-epack-summary": "Share of zones whose DNS answers are signed, so a resolver can detect a forged answer.",
           "x-epack-method": "Reads each active zone's DNSSEC status and takes the share that is active.",
           "x-epack-denominator": "active_count",
           "x-epack-numerator": "dnssec_count",
@@ -3551,7 +3551,7 @@
                 "boolean",
                 "null"
               ],
-              "description": "Whether any active zone overrides the HTTP DDoS managed ruleset to catch or stop less: a sensitivity below the default, logging in place of blocking, or a rule turned off. Null only with a gap.",
+              "description": "Whether any active zone overrides the HTTP DDoS managed ruleset to detect or block less: a sensitivity below the default, logging in place of blocking, or a rule turned off. Null only with a gap.",
               "x-epack-label": "DDoS protection weakened",
               "x-epack-summary": "Whether any zone has turned down Cloudflare's HTTP DDoS protection from its default.",
               "x-epack-method": "Reads each active zone's ddos_l7 entry point and looks for an enabled rule that overrides the managed ruleset's sensitivity, action or rules to something weaker.",
@@ -3694,7 +3694,7 @@
                     ],
                     "description": "Whether the header allows browsers to preload the zone as HTTPS only. Null only with a gap.",
                     "x-epack-label": "HSTS preload",
-                    "x-epack-summary": "Whether the zone allows browsers to build it in as HTTPS only.",
+                    "x-epack-summary": "Whether the zone allows browsers to preload it as HTTPS only.",
                     "x-epack-method": "Taken from strict_transport_security.preload in the zone's security_header setting."
                   }
                 },
@@ -3730,7 +3730,7 @@
                   "string",
                   "null"
                 ],
-                "description": "The zone's DNSSEC state, in Cloudflare's own words: active, pending, disabled, pending-disabled or error. Only active means the zone's answers are signed and its parent zone holds the DS record. Null for a zone Cloudflare does not serve, and otherwise only with a gap.",
+                "description": "The zone's DNSSEC state, in Cloudflare's own words: active, pending, disabled, pending-disabled or error. Only active means the zone's answers are signed and its parent zone has the DS record. Null for a zone Cloudflare does not serve, and otherwise only with a gap.",
                 "x-epack-label": "DNSSEC status",
                 "x-epack-summary": "Whether the zone's DNS answers are signed, in Cloudflare's own words.",
                 "x-epack-method": "Reads the zone's DNSSEC status.",
@@ -3791,7 +3791,7 @@
                   "boolean",
                   "null"
                 ],
-                "description": "Whether the zone overrides the HTTP DDoS managed ruleset to catch or stop less. Null for a zone Cloudflare does not serve, and otherwise only with a gap.",
+                "description": "Whether the zone overrides the HTTP DDoS managed ruleset to detect or block less. Null for a zone Cloudflare does not serve, and otherwise only with a gap.",
                 "x-epack-label": "DDoS protection weakened",
                 "x-epack-summary": "Whether the zone has turned down Cloudflare's HTTP DDoS protection from its default.",
                 "x-epack-goal": false,
@@ -3812,7 +3812,7 @@
       "properties": {
         "logpush": {
           "type": "object",
-          "description": "The Logpush jobs on the account and on each of its zones. Listing them takes the Logs Write permission group, which Cloudflare has no read-only form of. Left out, with a gap, when the token does not hold it.",
+          "description": "The Logpush jobs on the account and on each of its zones. Listing them requires the Logs Write permission group, because Cloudflare has no read-only one. Left out, with a gap, when the token does not have it.",
           "x-epack-label": "Logpush",
           "x-epack-summary": "Which of the account's logs are exported to storage the customer controls.",
           "additionalProperties": false,
@@ -3851,7 +3851,7 @@
                 "boolean",
                 "null"
               ],
-              "description": "Whether an enabled job on the account exports the audit_logs dataset, which holds the account's audit log. Null only with a gap.",
+              "description": "Whether an enabled job on the account exports the audit_logs dataset, which contains the account's audit log. Null only with a gap.",
               "x-epack-label": "Audit log exported",
               "x-epack-summary": "Whether the account's audit log is exported, so it can be kept longer than Cloudflare keeps it.",
               "x-epack-method": "Reads the account's Logpush jobs and looks for an enabled one whose dataset is audit_logs.",
@@ -3943,7 +3943,7 @@
               "description": "Whether the account has any R2 bucket.",
               "x-epack-label": "Buckets present",
               "x-epack-summary": "Whether the account has any R2 bucket.",
-              "x-epack-method": "Reads the account's list of R2 buckets and checks whether it holds any."
+              "x-epack-method": "Reads the account's list of R2 buckets and checks whether it has any."
             },
             "locked_count": {
               "type": "integer",
@@ -3966,7 +3966,7 @@
               ],
               "minimum": 0,
               "maximum": 100,
-              "description": "Share of R2 buckets with at least one enabled lock rule, rounded down. A rule can cover part of a bucket, by prefix, so a locked bucket is one where some lock is in force.",
+              "description": "Share of R2 buckets with at least one enabled lock rule, rounded down. A rule can cover part of a bucket, by prefix, so a locked bucket is one where at least one lock rule applies.",
               "x-epack-label": "Locked buckets",
               "x-epack-summary": "Share of storage buckets with a lock rule switched on, which keeps objects from being deleted early.",
               "x-epack-method": "Reads each bucket's lock rules and takes the share of buckets with an enabled one.",
@@ -4116,9 +4116,9 @@
     },
     "inventory": {
       "type": "object",
-      "description": "What the account holds. A part whose list could not be read is left out, with a gap.",
+      "description": "The account's resources. A part whose list could not be read is left out, with a gap.",
       "x-epack-label": "Inventory",
-      "x-epack-summary": "What the account holds: its DNS records, Workers scripts, storage buckets, KV namespaces and D1 databases.",
+      "x-epack-summary": "The account's DNS records, Workers scripts, storage buckets, KV namespaces and D1 databases.",
       "additionalProperties": false,
       "properties": {
         "dns": {
@@ -4137,7 +4137,7 @@
               "minimum": 0,
               "description": "DNS records on the zones Cloudflare serves. Left out below the audit level.",
               "x-epack-label": "DNS records",
-              "x-epack-summary": "How many DNS records the account's active zones hold.",
+              "x-epack-summary": "How many DNS records the account's active zones have.",
               "x-epack-level": "audit",
               "x-epack-rollup": {
                 "rows": "records",
@@ -4244,7 +4244,7 @@
                     "type": "string",
                     "description": "The record's name.",
                     "x-epack-label": "Name",
-                    "x-epack-summary": "The hostname the record answers for."
+                    "x-epack-summary": "The hostname the record is for."
                   },
                   "type": {
                     "type": "string",
@@ -4272,9 +4272,9 @@
                   },
                   "content": {
                     "type": "string",
-                    "description": "What the record points to or holds. Left out below the internal level.",
+                    "description": "What the record points to or contains. Left out below the internal level.",
                     "x-epack-label": "Content",
-                    "x-epack-summary": "What the record points to or holds.",
+                    "x-epack-summary": "What the record points to or contains.",
                     "x-epack-level": "internal"
                   }
                 }
@@ -4568,9 +4568,9 @@
       "properties": {
         "insights": {
           "type": "object",
-          "description": "The account's Security Insights findings, which Cloudflare's scanner raises for risky settings and exposures. A finding is open when nobody has archived it and the last scan still found it. Left out, with a gap, when the findings could not be listed.",
+          "description": "The account's Security Insights findings, which Cloudflare's scanner raises for risky settings and exposures. A finding is open when it has not been archived and the last scan still found it. Left out, with a gap, when the findings could not be listed.",
           "x-epack-label": "Security Insights",
-          "x-epack-summary": "What Cloudflare's own security scanner has found in the account and not yet seen resolved.",
+          "x-epack-summary": "What Cloudflare's security scanner has found in the account that is not yet resolved.",
           "additionalProperties": false,
           "required": [
             "open_present",
@@ -4630,9 +4630,9 @@
             },
             "findings": {
               "type": "array",
-              "description": "One row per finding nobody has archived. Left out below the audit level.",
+              "description": "One row per finding that has not been archived. Left out below the audit level.",
               "x-epack-label": "Findings",
-              "x-epack-summary": "Each finding Cloudflare's security scanner has raised and nobody has archived.",
+              "x-epack-summary": "Each finding Cloudflare's security scanner has raised that has not been archived.",
               "x-epack-level": "audit",
               "items": {
                 "type": "object",
@@ -4647,7 +4647,7 @@
                 "properties": {
                   "id": {
                     "type": "string",
-                    "description": "The finding's ID in Cloudflare. Left out below the internal level, since it can hold the name of what the finding is about.",
+                    "description": "The finding's ID in Cloudflare. Left out below the internal level, because it can contain the name of what the finding is about.",
                     "x-epack-label": "Finding ID",
                     "x-epack-summary": "The finding's ID in Cloudflare.",
                     "x-epack-level": "internal"
@@ -4696,11 +4696,11 @@
                     "format": "date-time",
                     "description": "The since time Cloudflare gives the finding. Null only with a gap.",
                     "x-epack-label": "Open since",
-                    "x-epack-summary": "The time Cloudflare gives for how long this finding has stood."
+                    "x-epack-summary": "The start time Cloudflare reports for this finding."
                   },
                   "subject": {
                     "type": "string",
-                    "description": "What the finding is about, such as a domain. Left out below the internal level, since it can name a person or an address.",
+                    "description": "What the finding is about, such as a domain. Left out below the internal level, because it can name a person or an address.",
                     "x-epack-label": "Subject",
                     "x-epack-summary": "What this finding is about.",
                     "x-epack-level": "internal"
@@ -4795,7 +4795,7 @@
               "x-epack-label": "Zones with saved endpoints",
               "x-epack-summary": "How many zones have an API endpoint saved.",
               "x-epack-level": "audit",
-              "x-epack-method": "Counted from each active zone's list of saved operations, taking the zones that hold any."
+              "x-epack-method": "Counted from each active zone's list of saved operations, taking the zones that have any."
             },
             "zones_with_endpoints_pct": {
               "type": [
@@ -4807,7 +4807,7 @@
               "description": "Share of active zones with at least one API endpoint saved to Endpoint Management, rounded down.",
               "x-epack-label": "Zones with saved endpoints",
               "x-epack-summary": "Share of zones that keep an inventory of their API endpoints in Cloudflare.",
-              "x-epack-method": "Reads each active zone's list of saved operations and takes the share of zones that hold any.",
+              "x-epack-method": "Reads each active zone's list of saved operations and takes the share of zones that have any.",
               "x-epack-denominator": "/zones/active_count",
               "x-epack-numerator": "zones_with_endpoints_count",
               "x-epack-present": "/zones/active_present",
