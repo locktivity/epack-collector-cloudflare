@@ -34,6 +34,13 @@ func Methods() map[string]map[string]string {
 	return map[string]map[string]string{"evidencepack/access-posture@v1": byField}
 }
 
+// Levels is levels.json. It describes the trust, audit, and internal levels
+// and the permission groups each one needs. --describe prints it in the
+// collector's manifest.
+//
+//go:embed levels.json
+var Levels []byte
+
 // Config is the schema in config.json, which the SDK checks the collector's
 // config against before Run.
 //
