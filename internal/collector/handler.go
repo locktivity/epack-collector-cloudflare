@@ -31,6 +31,7 @@ func Spec(version, commit string) componentsdk.CollectorSpec {
 		Writes:       []string{accessSchema},
 		TraceMap:     schema.TraceMap,
 		ConfigSchema: schema.Config,
+		Levels:       schema.Levels,
 	}
 }
 
