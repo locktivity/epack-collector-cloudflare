@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+## v0.1.2
+
+- The collector is built on Go 1.27.5.
+- The collector is built with Go 1.27.5, which fixes GO-2026-7038 in encoding/json and GO-2026-7049, GO-2026-7051 and GO-2026-7052 in net/http.
+
 ## v0.1.1
 
 - Each release includes `epack-collector-cloudflare.manifest.json`, the output of `--describe`. It lists every field the collector can write, with its level, its topic and a link to Cloudflare's documentation.
