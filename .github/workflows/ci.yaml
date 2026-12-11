@@ -16,7 +16,7 @@ jobs:
   # conformance, and govulncheck. On a pull request it also compares each
   # scenario's output with the latest release's.
   collector:
-    uses: locktivity/epack/.github/workflows/collector-ci.yaml@5be0f40de62566d9141a612583c0bd783aefe160 # main, reuses a passed run for a release
+    uses: locktivity/epack/.github/workflows/collector-ci.yaml@c8c4a1cf64b394fc1c6b5008cc62c4f3ad7d715c # v0.14.2
     with:
       name: cloudflare
       conformance-secrets: CLOUDFLARE_API_TOKEN
