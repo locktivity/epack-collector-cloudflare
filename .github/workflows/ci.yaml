@@ -9,13 +9,14 @@ on:
 
 permissions:
   contents: read
+  actions: read
 
 jobs:
   # Tests, including the collectortest suite, lint, release builds,
   # conformance, and govulncheck. On a pull request it also compares each
   # scenario's output with the latest release's.
   collector:
-    uses: locktivity/epack/.github/workflows/collector-ci.yaml@b61468306c235407043e40fa79fc146dbbbaad99 # v0.14.0
+    uses: locktivity/epack/.github/workflows/collector-ci.yaml@5be0f40de62566d9141a612583c0bd783aefe160 # main, reuses a passed run for a release
     with:
       name: cloudflare
       conformance-secrets: CLOUDFLARE_API_TOKEN
