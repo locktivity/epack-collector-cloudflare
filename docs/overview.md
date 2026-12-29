@@ -70,9 +70,9 @@ The coverage reference lists what the collector reads of the Cloudflare API, and
 - The reason a person gives when asking for temporary access.
 - The contents of logs, the objects in a bucket, the keys in a KV namespace and the rows of a database.
 
-These are collected only at the `internal` level:
+The names and email addresses of members and seat holders are collected from the `audit` level, so that a reviewer can check who has access. These are collected only at the `internal` level:
 
-- The names and email addresses of members, seat holders and approvers.
+- The email addresses of the people who request and approve temporary access, who created each API token, and who made the changes in the audit log.
 - The addresses of infrastructure targets, and the addresses audit-log events came from.
 - The contents of DNS records.
 - What each Security Insights finding is about.

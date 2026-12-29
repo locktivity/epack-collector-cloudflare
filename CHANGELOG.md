@@ -1,7 +1,8 @@
 # Changelog
 
-## Unreleased
+## v0.1.3
 
+- Each member's and each seat holder's name and email address are now written at the `audit` level, so that an access review can match them to people. They were written only at `internal` before. The token needs no new permission groups.
 - The collector is built on epack v0.14.3.
 
 ## v0.1.2

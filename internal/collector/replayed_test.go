@@ -606,3 +606,52 @@ func TestAccountNameThatHoldsAnAddressIsWrittenOnlyAtTheInternalLevel(t *testing
 		t.Errorf("a name with no address is %v at trust, want %q", got, kitAccountName)
 	}
 }
+
+// An access review matches each member and seat holder to a person, so their
+// addresses are written from the audit level. Who took an action, such as
+// making a token, stays at the internal level.
+func TestMembersAndSeatHoldersAreNamedFromTheAuditLevel(t *testing.T) {
+	named := map[string]func(*collectortest.Response, map[string]any){
+		cloudflare.OpListMembers: func(_ *collectortest.Response, envelope map[string]any) {
+			for _, m := range envelope["result"].([]any) {
+				user, _ := m.(map[string]any)["user"].(map[string]any)
+				if user != nil {
+					user["first_name"], user["last_name"] = "Ada", "Doe"
+				}
+			}
+		},
+		cloudflare.OpListAccessUsers: func(_ *collectortest.Response, envelope map[string]any) {
+			for _, u := range envelope["result"].([]any) {
+				u.(map[string]any)["name"] = "Ada Doe"
+			}
+		},
+	}
+	rows := func(level string, path ...string) []any {
+		details, _ := replayRewrittenAt(t, level, named)
+		list, _ := at(t, details, path...).([]any)
+		if len(list) == 0 {
+			t.Fatalf("at %s, %v has no rows", level, path)
+		}
+		return list
+	}
+	for _, level := range []string{"audit", "internal"} {
+		for _, path := range [][]string{{"members", "inventory"}, {"zero_trust", "seats", "inventory"}} {
+			for i, row := range rows(level, path...) {
+				if email, _ := row.(map[string]any)["email"].(string); email == "" {
+					t.Errorf("at %s, row %d of %v has no email address", level, i, path)
+				}
+				pending := row.(map[string]any)["status"] == cloudflare.MemberPending
+				if name := row.(map[string]any)["name"]; name != "Ada Doe" && !pending {
+					t.Errorf("at %s, row %d of %v has the name %v, want Ada Doe", level, i, path, name)
+				}
+			}
+		}
+	}
+	for level, want := range map[string]bool{"audit": false, "internal": true} {
+		for i, row := range rows(level, "api_tokens", "inventory") {
+			if _, got := row.(map[string]any)["creator_email"]; got != want {
+				t.Errorf("at %s, token %d has a creator_email: %v, want %v", level, i, got, want)
+			}
+		}
+	}
+}

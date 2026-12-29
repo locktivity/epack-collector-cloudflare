@@ -174,8 +174,7 @@ type Seats struct {
 	Inventory     []Seat `json:"inventory,omitzero"`
 }
 
-// Seat is one row of the seats inventory. The holder's email and name are
-// left out below the internal level.
+// Seat is one row of the seats inventory.
 type Seat struct {
 	ID                  string  `json:"id"`
 	AccessSeat          bool    `json:"access_seat"`
@@ -313,8 +312,7 @@ type Members struct {
 }
 
 // Member is one row of the members inventory: an accepted member or a
-// pending invitation. The email and name are left out below the internal
-// level.
+// pending invitation.
 type Member struct {
 	ID               string   `json:"id"`
 	Status           string   `json:"status"`

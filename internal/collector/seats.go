@@ -46,7 +46,6 @@ func readSeats(ctx context.Context, level componentsdk.Level, client *cloudflare
 		return nil
 	}
 	audit := level.AtLeast(componentsdk.LevelAudit)
-	internal := level.AtLeast(componentsdk.LevelInternal)
 
 	rows := []Seat{}
 	var seats, seatUnknown, inactive, loginUnknown int
@@ -63,10 +62,7 @@ func readSeats(ctx context.Context, level componentsdk.Level, client *cloudflare
 			continue
 		}
 		seats++
-		row := Seat{ID: u.ID, AccessSeat: *u.AccessSeat, GatewaySeat: *u.GatewaySeat, LastSuccessfulLogin: rfc3339(u.LastSuccessfulLogin)}
-		if internal {
-			row.Email, row.Name = u.Email, u.Name
-		}
+		row := Seat{ID: u.ID, AccessSeat: *u.AccessSeat, GatewaySeat: *u.GatewaySeat, LastSuccessfulLogin: rfc3339(u.LastSuccessfulLogin), Email: u.Email, Name: u.Name}
 		rowAt := fmt.Sprintf("%s/inventory/%d", at, len(rows))
 		var last time.Time
 		ok := false
@@ -86,6 +82,9 @@ func readSeats(ctx context.Context, level componentsdk.Level, client *cloudflare
 			if stale {
 				inactive++
 			}
+		}
+		if audit && row.Email == "" {
+			gaps.notCollected(users.Missing("a user's email"), rowAt+"/email")
 		}
 		if audit && row.Inactive == nil {
 			gaps.notCollected(loginDoubt, rowAt+"/last_successful_login")

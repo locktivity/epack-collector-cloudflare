@@ -21,7 +21,7 @@
   },
   "audit": {
     "question": "Where is the gap?",
-    "summary": "Adds the account's ID, the count behind each percentage, and the rows behind each count. There are rows for members with their roles, account API tokens with their permission groups, counted audit-log events, and Zero Trust identity providers, applications with their policies, groups, seats, service tokens, requests for temporary access, tunnels and infrastructure targets. There are also rows for Logpush jobs, notification policies, R2 buckets, DNS records, Workers scripts, KV namespaces, D1 databases and Security Insights findings. People appear by ID. The access posture adds the count behind each percentage.",
+    "summary": "Adds the account's ID, the count behind each percentage, and the rows behind each count. There are rows for members with their names, email addresses and roles, account API tokens with their permission groups, counted audit-log events, and Zero Trust identity providers, applications with their policies, groups, seats with the names and email addresses of their holders, service tokens, requests for temporary access, tunnels and infrastructure targets. There are also rows for Logpush jobs, notification policies, R2 buckets, DNS records, Workers scripts, KV namespaces, D1 databases and Security Insights findings. The access posture adds the count behind each percentage.",
     "access": [
       "Workers Scripts Read",
       "Workers KV Storage Read",
@@ -30,7 +30,7 @@
   },
   "internal": {
     "question": "Who or what specifically?",
-    "summary": "Adds what identifies a person or a host. For people, that is the names and email addresses of members and seat holders, the email addresses of requesters, approvers and token creators, and the email address and IP address behind each audit-log event. For hosts and resources, it is the addresses of infrastructure targets, the email addresses and webhook names notification policies send to, and the contents of DNS records. It also adds each Security Insights finding's ID and subject, and the account's name when it contains an email address.",
+    "summary": "Adds the email addresses of the people who request and approve temporary access and who created each token, and the email address and IP address of each audit-log event. It also adds the addresses of infrastructure targets, the email addresses and webhook names notification policies send to, the contents of DNS records, each Security Insights finding's ID and subject, and the account's name when it contains an email address.",
     "access": []
   }
 }

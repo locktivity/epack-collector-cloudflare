@@ -14,7 +14,7 @@ collectors:
 
 ## With inventories
 
-The `audit` level adds the count behind each percentage and a row for each member, token, application, zone and other item. People appear by ID:
+The `audit` level adds the count behind each percentage and a row for each member, token, application, zone and other item. The member and seat rows have each person's name and email address:
 
 ```yaml
 collectors:

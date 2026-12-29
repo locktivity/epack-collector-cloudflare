@@ -73,6 +73,8 @@ func (l gapLog) present(t tally, pointer string) *bool {
 // memberFacts is what one member's answer settles.
 type memberFacts struct {
 	superAdmin, admin, scoped, twoFactor, sso verdict
+	// emailErr is why the member's email address is not known.
+	emailErr error
 }
 
 // ssoDomains are the email domains with an enabled, verified SSO connector,
@@ -157,7 +159,8 @@ func weighMember(members *cloudflare.Members, m cloudflare.Member, accountID str
 	_, domain, _ := strings.Cut(memberEmail(m), "@")
 	switch {
 	case domain == "":
-		f.sso = unsettled(members.Missing("a member's email"))
+		f.emailErr = members.Missing("a member's email")
+		f.sso = unsettled(f.emailErr)
 	case sso.err != nil:
 		f.sso = unsettled(sso.err)
 	default:
@@ -238,7 +241,6 @@ func readMembers(ctx context.Context, level componentsdk.Level, client *cloudfla
 		return nil, nil
 	}
 	audit := level.AtLeast(componentsdk.LevelAudit)
-	internal := level.AtLeast(componentsdk.LevelInternal)
 
 	facts := make([]memberFacts, len(accepted.Items))
 	rows := make([]Member, 0, len(accepted.Items))
@@ -274,7 +276,7 @@ func readMembers(ctx context.Context, level componentsdk.Level, client *cloudfla
 		if localAdmin.is(true) {
 			localAdminMFA.add(f.twoFactor)
 		}
-		rows = append(rows, memberRow(m, f, internal))
+		rows = append(rows, memberRow(m, f))
 		if audit {
 			gaps.memberRow(fmt.Sprintf("%s/inventory/%d", at, i), f)
 		}
@@ -341,7 +343,7 @@ func readMembers(ctx context.Context, level componentsdk.Level, client *cloudfla
 			for _, m := range pending.Items {
 				f := weighMember(pending, m, accountID, sso)
 				gaps.memberRow(fmt.Sprintf("%s/inventory/%d", at, len(rows)), f)
-				rows = append(rows, memberRow(m, f, internal))
+				rows = append(rows, memberRow(m, f))
 			}
 		}
 		out.Inventory = rows
@@ -361,13 +363,17 @@ func (l gapLog) memberRow(rowAt string, f memberFacts) {
 			l.notCollected(v.cause, rowAt+"/"+v.name)
 		}
 	}
+	if f.emailErr != nil {
+		l.notCollected(f.emailErr, rowAt+"/email")
+	}
 }
 
-func memberRow(m cloudflare.Member, f memberFacts, internal bool) Member {
+func memberRow(m cloudflare.Member, f memberFacts) Member {
 	row := Member{
 		ID: m.ID, Status: m.Status, Roles: []string{},
 		SuperAdmin: f.superAdmin.value(), Admin: f.admin.value(), Scoped: f.scoped.value(),
 		TwoFactorEnabled: f.twoFactor.value(), SSO: f.sso.value(),
+		Email: memberEmail(m),
 	}
 	for _, p := range m.Policies {
 		for _, pg := range p.PermissionGroups {
@@ -377,17 +383,14 @@ func memberRow(m cloudflare.Member, f memberFacts, internal bool) Member {
 		}
 	}
 	slices.Sort(row.Roles)
-	if internal {
-		row.Email = memberEmail(m)
-		if m.User != nil {
-			var parts []string
-			for _, part := range []*string{m.User.FirstName, m.User.LastName} {
-				if part != nil && *part != "" {
-					parts = append(parts, *part)
-				}
+	if m.User != nil {
+		var parts []string
+		for _, part := range []*string{m.User.FirstName, m.User.LastName} {
+			if part != nil && *part != "" {
+				parts = append(parts, *part)
 			}
-			row.Name = strings.Join(parts, " ")
 		}
+		row.Name = strings.Join(parts, " ")
 	}
 	return row
 }
